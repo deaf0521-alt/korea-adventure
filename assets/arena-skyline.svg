@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#173354" stop-opacity="0"/><stop offset="1" stop-color="#113451" stop-opacity=".85"/></linearGradient>
+ <pattern id="win" width="12" height="15" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="4" height="6" rx="1" fill="#ffe5a0"/></pattern>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#4e9cb4"/><stop offset="1" stop-color="#163655"/></linearGradient>
+ <linearGradient id="face"><stop stop-color="#6688a9"/><stop offset="1" stop-color="#244765"/></linearGradient>
+</defs>
+<path d="M0 190 55 146 98 164 155 119 214 158 265 130 315 168 370 132 418 157 485 111 550 151 600 136V240H0Z" fill="#7697ab" opacity=".65"/>
+<g fill="url(#face)" stroke="#254763" stroke-width="2">
+ <path d="M18 211v-64l22-9 19 9v64z"/><path d="M65 214v-86l19-10 25 10v86z"/>
+ <path d="M119 213v-66l23-12 23 12v66z"/><path d="M176 213v-99l22-12 23 12v99z"/>
+ <path d="M238 215v-72l19-10 22 10v72z"/><path d="M314 215v-97l17-13 22 13v97z"/>
+ <path d="M362 213v-75l24-12 20 12v75z"/><path d="M424 213v-95l20-12 24 12v95z"/>
+ <path d="M485 213v-68l20-12 24 12v68z"/><path d="M545 213v-89l22-13 22 13v89z"/>
+</g>
+<g fill="url(#win)" opacity=".72">
+ <path d="M22 151h32v56H22zM69 132h35v75H69zM123 152h37v55h-37zM180 119h36v88h-36zM242 148h32v59h-32zM318 122h30v85h-30zM366 143h35v64h-35zM428 123h35v84h-35zM489 150h35v57h-35zM549 130h35v77h-35z"/>
+</g>
+<path d="M0 211Q145 202 300 216T600 207V300H0Z" fill="url(#water)"/>
+<g fill="none" stroke="#bde8ef" opacity=".45" stroke-width="2"><path d="M0 235q40-6 80 0m18 12q42-5 84 0m203-15q44-5 88 0m-171 38q55-5 110 0m95-14q42-5 86 0M15 280q50-7 100 0"/></g>
+<g fill="none" stroke="#e1f5ff" stroke-width="3"><path d="M0 203Q75 198 147 163Q218 199 300 203"/><path d="M0 207H300M147 159v59"/><path d="M27 202v5m24-11v11m25-18v18m25-28v28m24-39v39m45-39v39m24-27v27m25-18v18m26-11v11m25-6v6" stroke-width="1.5"/></g>
+<path d="M0 0h600v300H0z" fill="url(#sky)" opacity=".22"/>
+</svg>

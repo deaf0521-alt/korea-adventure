@@ -1,0 +1,27 @@
+# Render Blueprint — 코리아 어드벤처 (Flask + Gunicorn + SQLite)
+services:
+  - type: web
+    name: korea-adventure
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    # SQLite 동시성 안전을 위해 단일 워커 + 4 스레드
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.5"
+      - key: DATA_DIR
+        value: ./data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+    # 유료 Disk를 붙여 SQLite 데이터를 영구 보존하려면(플랜을 starter 이상으로 올린 뒤):
+    # disks:
+    #   - name: marble-data
+    #     mountPath: /var/data
+    #     sizeGB: 1
+    # 그리고 envVars의 DATA_DIR 값을 /var/data 로 바꾸세요.
