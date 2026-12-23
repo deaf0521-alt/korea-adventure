@@ -2721,6 +2721,61 @@ html.intro-open, html.intro-open body { overflow: hidden; }
 .dice-pair.rolling { filter: drop-shadow(0 0 12px #5edcff88); }
 .tile.selectable { outline: 2px solid #00bcd4; }
 button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
+
+/* ===== v7.0 Adventure upgrades: hop tokens, flash FX, shop buildings, BGM button ===== */
+#btnBgm { font-size: 14px; min-width: 32px; transition: transform .15s, opacity .2s, filter .2s; }
+#btnBgm:active { transform: scale(.9); }
+#btnBgm.off { opacity: .38; filter: grayscale(.85); }
+@media (max-width: 520px) {
+  .brand-title { font-size: clamp(15px, 4.0vw, 22px); }
+  .lang-chip { min-width: 24px; min-height: 30px; padding: 0 2px; }
+  .lang-chip .lc-flag { font-size: 9px; }
+  .lang-chip .lc-code { font-size: 6.5px; }
+  .top-pill { min-height: 30px; min-width: 30px; padding: 0 4px; }
+  #btnTilt { min-width: 36px; }
+  #btnBgm, #btnSound { min-width: 30px; font-size: 13px; }
+  .topbar-actions { gap: 3px; }
+  #btnIntro .tp-lbl { display: none; }
+}
+.tile.fx-on { overflow: visible !important; z-index: 8; }
+.fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 9; overflow: visible; }
+.fx-ring { position: absolute; inset: -2px; border-radius: 8px; border: 2.5px solid var(--fx, #ffd23f); box-shadow: 0 0 12px 3px var(--fx, #ffd23f), inset 0 0 10px var(--fx, #ffd23f); animation: fxRing .62s cubic-bezier(.15,.75,.35,1) forwards; }
+@keyframes fxRing {
+  0% { transform: scale(.35); opacity: 1; }
+  45% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1.62); opacity: 0; }
+}
+.fx-wash { position: absolute; inset: 0; border-radius: 7px; background: radial-gradient(circle, var(--fx, #fff7c2) 0%, transparent 72%); opacity: 0; animation: fxWash .55s ease-out forwards; mix-blend-mode: screen; }
+@keyframes fxWash { 0% { opacity: .95; } 30% { opacity: .55; } 100% { opacity: 0; } }
+.fx-spark { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--fx, #ffe066); box-shadow: 0 0 8px 2px var(--fx, #ffe066); animation: fxSpark .6s ease-out forwards; }
+@keyframes fxSpark {
+  0% { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+}
+.fx-star { position: absolute; left: 50%; top: 50%; font-size: clamp(8px, 2.2vw, 12px); line-height: 1; animation: fxStar .72s ease-out forwards; }
+@keyframes fxStar {
+  0% { transform: translate(-50%, -50%) scale(.4) rotate(0deg); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(160deg); opacity: 0; }
+}
+.board-flash { position: absolute; inset: 0; border-radius: 18px; pointer-events: none; z-index: 40; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.85), rgba(255,226,120,.28) 55%, transparent 78%); animation: boardFlash .42s ease-out forwards; }
+@keyframes boardFlash { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+/* 3D hop token (flies over the board from tile to tile) */
+.hop-token { position: absolute; left: 0; top: 0; border-radius: 50%; border: 1.5px solid #fff; display: grid; place-items: center; z-index: 45; pointer-events: none; will-change: transform; box-shadow: 0 4px 8px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.6); }
+.hop-token .token-face { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; line-height: 1; }
+.hop-token .hop-shadow { position: absolute; left: 12%; right: 12%; bottom: -5px; height: 5px; border-radius: 50%; background: rgba(0,0,0,.42); z-index: -1; }
+.hop-token .hop-trail { position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 10px 2px var(--hop, #ffe066); opacity: .65; }
+.token.land-pop .token-face { animation: landPop .34s cubic-bezier(.2,1.6,.4,1); }
+@keyframes landPop {
+  0% { transform: scale(1.35) translateY(-4px); filter: brightness(1.6); }
+  55% { transform: scale(.9) translateY(1px); }
+  100% { transform: scale(1) translateY(0); filter: brightness(1); }
+}
+.token.fx-glow .token-face { animation: tokenGlow .55s ease-out; }
+@keyframes tokenGlow {
+  0% { transform: scale(1.22); filter: brightness(1.9) drop-shadow(0 0 6px #ffe066); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
@@ -2737,6 +2792,7 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
       <div class="lang-chips" id="langBar"></div>
       <button class="top-pill" id="btnTilt" type="button" title="3D / 2D" aria-pressed="true"><span class="tp-ico">📐</span><span id="tiltLabel">3D</span></button>
       <button class="top-pill" id="btnSound" type="button" title="Sound">🔊</button>
+      <button class="top-pill" id="btnBgm" type="button" title="배경음악 켜기/끄기" aria-pressed="true">🎵</button>
       <button class="top-pill" id="btnIntro" type="button" title="오프닝 인트로 다시 보기">🎬<span class="tp-lbl">인트로</span></button>
     </div>
   </header>
@@ -17196,6 +17252,9 @@ const I18N = {
   heroTitle: ['★ 코리아 어드벤처 ★', '★ Korea Adventure ★', '★ コリア・アドベンチャー ★', '★ 韩国大冒险 ★'],
   heroSub: ['대한민국 한바퀴', 'Korea Grand Tour', '韓国一周', '韩国一圈'],
   btnSoundTitle: ['효과음 켜기/끄기', 'Sound on/off', '効果音オン/オフ', '音效开关'],
+  btnBgmTitle: ['모험 배경음악 켜기/끄기', 'Adventure music on/off', '冒険BGMオン/オフ', '冒险背景音乐开关'],
+  inspectSpecialty: ['지역 명물: <b>{s}</b>', 'Local specialty: <b>{s}</b>', 'ご当地名物：<b>{s}</b>', '当地特产：<b>{s}</b>'],
+  buySpecialty: ['🍜 이 동네 명물: <b>{s}</b>', '🍜 Local specialty: <b>{s}</b>', '🍜 この街の名物：<b>{s}</b>', '🍜 当地特产：<b>{s}</b>'],
   badgeCity: ['보유 도시', 'Cities owned', '保有都市', '拥有城市'],
   badgeResort: ['보유 관광지', 'Resorts owned', '保有観光地', '拥有景点'],
   badgeMission: ['수집 미션', 'Missions', '収集ミッション', '收集任务'],
@@ -17251,7 +17310,7 @@ const I18N = {
   angelToast: ['👼 천사 카드 발동! 통행료 면제!', '👼 Angel card! Toll waived!', '👼 天使カード発動！通行料免除！', '👼 天使卡发动！免通行费！'],
   angelLog: ['{icon} {name}: 👼 천사 카드로 {tile} 통행료 {toll} 면제!', '{icon} {name}: 👼 Angel card waived {tile} toll {toll}!', '{icon} {name}: 👼 天使カードで{tile}通行料{toll}免除！', '{icon} {name}: 👼 天使卡免除{tile}通行费{toll}！'],
   tollReason: ['{tile} 통행료', '{tile} toll', '{tile} 通行料', '{tile} 通行费'],
-  aiBuyLog: ['🏠 {icon} {name}: {tile} 인수/건설 ({cost})', '🏠 {icon} {name}: Bought/built {tile} ({cost})', '🏠 {icon} {name}: {tile}を取得・建設（{cost}）', '🏠 {icon} {name}: 购入/建设{tile}（{cost}）'],
+  aiBuyLog: ['🏠 {icon} {name}: {tile} 인수/오픈 ({cost})', '🏠 {icon} {name}: Bought/opened {tile} ({cost})', '🏠 {icon} {name}: {tile}を取得・開店（{cost}）', '🏠 {icon} {name}: 购入/开店{tile}（{cost}）'],
   shortageLog: ['{icon} {name}: {tile} 잔액 부족으로 패스', '{icon} {name}: Skipped {tile} (not enough cash)', '{icon} {name}: {tile}は資金不足でパス', '{icon} {name}: 现金不足跳过{tile}'],
   emergencySellLog: ['{icon} {name}: {tile} 긴급 매각 (+{x})', '{icon} {name}: Emergency sold {tile} (+{x})', '{icon} {name}: {tile}を緊急売却（+{x}）', '{icon} {name}: 紧急出售{tile}（+{x}）'],
   bankruptToast: ['💥 {name} 파산!', '💥 {name} is bankrupt!', '💥 {name}破産！', '💥 {name}破产！'],
@@ -17259,9 +17318,9 @@ const I18N = {
   payLog: ['💸 {icon} {name} → {to} {reason} {x} 지불', '💸 {icon} {name} → {to}: paid {reason} {x}', '💸 {icon} {name} → {to} {reason} {x}を支払い', '💸 {icon} {name} → {to} 支付{reason} {x}'],
   bankName: ['은행', 'Bank', '銀行', '银行'],
   aiUpgradeToast: ['🗼 {name} {tile} 랜드마크 건설!', '🗼 {name} built a landmark in {tile}!', '🗼 {name} {tile}にランドマーク建設！', '🗼 {name}在{tile}建成地标！'],
-  aiUpgradeLog: ['{lv} {icon} {name}: {tile} 증축! (-{cost})', '{lv} {icon} {name}: Upgraded {tile}! (-{cost})', '{lv} {icon} {name}: {tile}増築！（-{cost}）', '{lv} {icon} {name}: 扩建{tile}！（-{cost}）'],
+  aiUpgradeLog: ['{lv} {icon} {name}: {tile} 업그레이드! (-{cost})', '{lv} {icon} {name}: Upgraded {tile}! (-{cost})', '{lv} {icon} {name}: {tile}アップグレード！（-{cost}）', '{lv} {icon} {name}: 升级{tile}！（-{cost}）'],
   buildDoneToast: ['🗼 {tile} 랜드마크 완성!', '🗼 {tile} landmark complete!', '🗼 {tile}ランドマーク完成！', '🗼 {tile}地标完成！'],
-  buildLog: ['{lv} {icon} {name}: {tile} 건설 (-{cost})', '{lv} {icon} {name}: Built {tile} (-{cost})', '{lv} {icon} {name}: {tile}建設（-{cost}）', '{lv} {icon} {name}: 建设{tile}（-{cost}）'],
+  buildLog: ['{lv} {icon} {name}: {tile} 오픈 (-{cost})', '{lv} {icon} {name}: Opened {tile} (-{cost})', '{lv} {icon} {name}: {tile}開店（-{cost}）', '{lv} {icon} {name}: {tile}开业（-{cost}）'],
   buyDoneLog: ['🏠 {icon} {name}: {tile} 구매 완료 (-{cost})', '🏠 {icon} {name}: Bought {tile} (-{cost})', '🏠 {icon} {name}: {tile}購入完了（-{cost}）', '🏠 {icon} {name}: 购入{tile}（-{cost}）'],
   takeoverToastAI: ['⚡ {name} {tile} 인수 성공!', '⚡ {name} took over {tile}!', '⚡ {name} {tile}買収成功！', '⚡ {name}成功收购{tile}！'],
   takeoverLogAI: ['⚡ {icon} {name}: {owner}의 {tile} 인수! ({cost})', "⚡ {icon} {name}: Took over {owner}'s {tile}! ({cost})", '⚡ {icon} {name}: {owner}の{tile}を買収！（{cost}）', '⚡ {icon} {name}: 收购{owner}的{tile}！（{cost}）'],
@@ -17317,19 +17376,19 @@ const I18N = {
   buyModalTitle: ['📍 {tile} 구매', '📍 Buy {tile}', '📍 {tile}を購入', '📍 购买{tile}'],
   buyCash: ['현재 보유 현금: <b>{cash}</b> · 기본 통행료: <b>{toll}</b>', 'Cash: <b>{cash}</b> · Base toll: <b>{toll}</b>', '所持金：<b>{cash}</b> · 基本通行料：<b>{toll}</b>', '持有现金：<b>{cash}</b> · 基础通行费：<b>{toll}</b>'],
   buyBtn: ['{cost} 구매', 'Buy {cost}', '{cost}で購入', '以{cost}购买'],
-  lv1: ['별장 🏠', 'Villa 🏠', '別荘 🏠', '别墅 🏠'],
-  lv2: ['빌딩 🏢', 'Building 🏢', 'ビル 🏢', '大楼 🏢'],
-  lv3: ['호텔 🏨', 'Hotel 🏨', 'ホテル 🏨', '酒店 🏨'],
-  lv4: ['랜드마크 🗼', 'Landmark 🗼', 'ランドマーク 🗼', '地标 🗼'],
-  upgradeTitle: ['🏗️ {tile} 증축', '🏗️ Upgrade {tile}', '🏗️ {tile}を増築', '🏗️ 扩建{tile}'],
+  lv1: ['맛집 🍜', 'Local Eatery 🍜', 'ご当地グルメ 🍜', '特色美食 🍜'],
+  lv2: ['특산물 가게 🛍️', 'Specialty Shop 🛍️', '特産品ショップ 🛍️', '特产商店 🛍️'],
+  lv3: ['명물 본점 🏪', 'Flagship Store 🏪', '名物本店 🏪', '招牌总店 🏪'],
+  lv4: ['랜드마크 👑', 'Landmark 👑', 'ランドマーク 👑', '地标 👑'],
+  upgradeTitle: ['✨ {tile} 업그레이드', '✨ Upgrade {tile}', '✨ {tile}をアップグレード', '✨ 升级 {tile}'],
   upgradeAsk: ['<b>{lv}</b>으로 업그레이드할까요?', 'Upgrade to <b>{lv}</b>?', '<b>{lv}</b>にアップグレードしますか？', '要升级为<b>{lv}</b>吗？'],
   upgradeLmNote: ['<br><span style="color:#ff4757;font-weight:700;">※ 랜드마크는 상대가 인수할 수 없습니다!</span>', '<br><span style="color:#ff4757;font-weight:700;">※ A landmark cannot be taken over!</span>', '<br><span style="color:#ff4757;font-weight:700;">※ ランドマークは相手に買収されません！</span>', '<br><span style="color:#ff4757;font-weight:700;">※ 地标无法被对手收购！</span>'],
-  upgradeBtn: ['{cost} 건설', 'Build {cost}', '{cost}で建設', '以{cost}建设'],
+  upgradeBtn: ['{cost} 오픈', 'Open {cost}', '{cost}で開店', '以{cost}开店'],
   takeoverTitle: ['⚡ {tile} 인수하기', '⚡ Take Over {tile}', '⚡ {tile}を買収', '⚡ 收购{tile}'],
   takeoverAsk: ['{owner}의 땅을 <b>{cost}</b>에 빼앗아 올까요? (보유 현금: {cash})', "Take {owner}'s land for <b>{cost}</b>? (Cash: {cash})", '{owner}の土地を<b>{cost}</b>で買収しますか？（所持金：{cash}）', '要以<b>{cost}</b>收购{owner}的土地吗？（持有现金：{cash}）'],
   takeoverBtn: ['{cost} 인수!', 'Take for {cost}!', '{cost}で買収！', '以{cost}收购！'],
   onlineBuyCash: ['보유 현금: <b>{cash}</b>', 'Cash: <b>{cash}</b>', '所持金：<b>{cash}</b>', '持有现金：<b>{cash}</b>'],
-  onlineUpgradeAsk: ['다음 단계로 건설할까요? ({cost})', 'Build the next level? ({cost})', '次の段階に建設しますか？（{cost}）', '要建设下一阶段吗？（{cost}）'],
+  onlineUpgradeAsk: ['다음 단계로 업그레이드할까요? ({cost})', 'Upgrade to the next level? ({cost})', '次の段階にアップグレードしますか？（{cost}）', '要升级到下一阶段吗？（{cost}）'],
   onlineTakeoverAsk: ['<b>{cost}</b>에 상대 땅을 인수할까요?', 'Take over the rival land for <b>{cost}</b>?', '<b>{cost}</b>で相手の土地を買収しますか？', '要以<b>{cost}</b>收购对方土地吗？'],
   askIslandTitle: ['🏝️ 무인도 탈출', '🏝️ Escape Island', '🏝️ 無人島脱出', '🏝️ 逃出无人岛'],
   askIslandAsk: ['{x}을 내고 바로 무인도에서 탈출할까요?', 'Pay {x} to leave the island right away?', '{x}を払ってすぐ無人島を脱出しますか？', '支付{x}立即离开无人岛吗？'],
@@ -17363,10 +17422,10 @@ const I18N = {
   dexTitle: ['🐾 캐릭터 도감', '🐾 Character Dex', '🐾 キャラクター図鑑', '🐾 角色图鉴'],
   rulesTitle: ['📖 코리아 어드벤처 핵심 룰', '📖 Korea Adventure Core Rules', '📖 コリア・アドベンチャー基本ルール', '📖 韩国大冒险核心规则'],
   rulesBody: [
-    '1. <b>더블(Double)</b>: 주사위 2개가 같으면 한 번 더! (3연속 더블은 무인도)<br>2. <b>건설 &amp; 랜드마크</b>: 별장🏠→빌딩🏢→호텔🏨→랜드마크🗼(인수 불가!)<br>3. <b>인수하기</b>: 상대 땅에 걸리면 통행료 지불 후 1.8배로 땅을 뺏을 수 있어요!<br>4. <b>즉시 승리 조건</b>:<br>&nbsp;&nbsp;• 상대 전원 <b>파산</b><br>&nbsp;&nbsp;• <b>트리플 독점</b> (3개 컬러 그룹 독점)<br>&nbsp;&nbsp;• <b>라인 독점</b> (보드 한 줄 전체 독점)<br>&nbsp;&nbsp;• <b>관광지 독점</b> (각 도시 관광지 4곳)<br>5. <b>캐릭터 스킬</b>: 34종 캐릭터(3D 8종 + 도시 마스코트 26종)마다 고유 능력이 발동됩니다!<br>6. <b>🎯 게이지</b>: 게이지를 원하는 구간에서 멈추면 주사위 확률이 보정됩니다! (낮은 눈 2~5 / 중간 6~8 / 높은 눈 9~12 / 황금 더블)<br>7. <b>🏝️ 무인도</b>: 보석금 20만 원을 내고 즉시 탈출하거나 더블을 기다려요!<br>8. <b>⚙️ 라운드</b>: 10 / 15 / 20 / 30 / 무제한 중 선택!',
-    '1. <b>Double</b>: matching dice → roll again! (3 doubles in a row → island)<br>2. <b>Build &amp; Landmark</b>: Villa🏠→Building🏢→Hotel🏨→Landmark🗼 (cannot be taken over!)<br>3. <b>Takeover</b>: land on a rival\'s tile, pay the toll, then take it for 1.8× its value!<br>4. <b>Instant Win</b>:<br>&nbsp;&nbsp;• All rivals <b>bankrupt</b><br>&nbsp;&nbsp;• <b>Triple color monopoly</b> (3 full color groups)<br>&nbsp;&nbsp;• <b>Line monopoly</b> (a whole side of the board)<br>&nbsp;&nbsp;• <b>Resort monopoly</b> (all 4 resorts of the city)<br>5. <b>Character Skills</b>: all 34 characters (8 3D + 26 city mascots) have a unique ability!<br>6. <b>🎯 Gauge</b>: stop the sweeping gauge in your zone to adjust dice odds! (Low 2–5 / Mid 6–8 / High 9–12 / Golden Double)<br>7. <b>🏝️ Island</b>: pay a 200K bail to escape instantly, or wait for doubles!<br>8. <b>⚙️ Rounds</b>: choose 10 / 15 / 20 / 30 / Unlimited!',
-    '1. <b>ダブル</b>：サイコロ2個が同じならもう一度！（3回連続は無人島）<br>2. <b>建設 &amp; ランドマーク</b>：別荘🏠→ビル🏢→ホテル🏨→ランドマーク🗼（買収不可！）<br>3. <b>買収</b>：相手の土地で通行料を払った後、1.8倍で奪えます！<br>4. <b>即勝利条件</b>：<br>&nbsp;&nbsp;• 相手全員が<b>破産</b><br>&nbsp;&nbsp;• <b>トリプル独占</b>（カラー3組を独占）<br>&nbsp;&nbsp;• <b>ライン独占</b>（ボードの1辺を独占）<br>&nbsp;&nbsp;• <b>観光地独占</b>（各都市の観光地4か所）<br>5. <b>キャラクタースキル</b>：34種のキャラクター（3D 8種＋都市マスコット26種）ごとに固有の能力が発動！<br>6. <b>🎯 ゲージ</b>：好きなゾーンで止めるとサイコロ確率が補正！（低め 2〜5 / 中間 6〜8 / 高め 9〜12 / 黄金ダブル）<br>7. <b>🏝️ 無人島</b>：保釈金20万で即脱出、またはダブルを待とう！<br>8. <b>⚙️ ラウンド</b>：10 / 15 / 20 / 30 / 無制限から選択！',
-    '1. <b>双骰</b>：两颗骰子相同可再掷一次！（连续3次双骰去无人岛）<br>2. <b>建设与地标</b>：别墅🏠→大楼🏢→酒店🏨→地标🗼（无法被收购！）<br>3. <b>收购</b>：落在对方土地上，付通行费后可按1.8倍收购！<br>4. <b>立即胜利条件</b>：<br>&nbsp;&nbsp;• 对手全部<b>破产</b><br>&nbsp;&nbsp;• <b>三色垄断</b>（独占3个色组）<br>&nbsp;&nbsp;• <b>一线垄断</b>（独占棋盘一整边）<br>&nbsp;&nbsp;• <b>景点垄断</b>（独占该城市4处景点）<br>5. <b>角色技能</b>：34种角色（3D 8种＋城市吉祥物26种）各有专属能力！<br>6. <b>🎯 计量条</b>：在想要的区间停下可修正骰子概率！（小点 2~5 / 中点 6~8 / 大点 9~12 / 黄金双骰）<br>7. <b>🏝️ 无人岛</b>：交20万保释金立即离开，或等待双骰！<br>8. <b>⚙️ 回合</b>：可选 10 / 15 / 20 / 30 / 无限！'
+    '1. <b>더블(Double)</b>: 주사위 2개가 같으면 한 번 더! (3연속 더블은 무인도)<br>2. <b>건설 &amp; 랜드마크</b>: 맛집🍜→특산물 가게🛍️→명물 본점🏪→랜드마크👑(인수 불가!)<br>3. <b>인수하기</b>: 상대 땅에 걸리면 통행료 지불 후 1.8배로 땅을 뺏을 수 있어요!<br>4. <b>즉시 승리 조건</b>:<br>&nbsp;&nbsp;• 상대 전원 <b>파산</b><br>&nbsp;&nbsp;• <b>트리플 독점</b> (3개 컬러 그룹 독점)<br>&nbsp;&nbsp;• <b>라인 독점</b> (보드 한 줄 전체 독점)<br>&nbsp;&nbsp;• <b>관광지 독점</b> (각 도시 관광지 4곳)<br>5. <b>캐릭터 스킬</b>: 34종 캐릭터(3D 8종 + 도시 마스코트 26종)마다 고유 능력이 발동됩니다!<br>6. <b>🎯 게이지</b>: 게이지를 원하는 구간에서 멈추면 주사위 확률이 보정됩니다! (낮은 눈 2~5 / 중간 6~8 / 높은 눈 9~12 / 황금 더블)<br>7. <b>🏝️ 무인도</b>: 보석금 20만 원을 내고 즉시 탈출하거나 더블을 기다려요!<br>8. <b>⚙️ 라운드</b>: 10 / 15 / 20 / 30 / 무제한 중 선택!',
+    '1. <b>Double</b>: matching dice → roll again! (3 doubles in a row → island)<br>2. <b>Build &amp; Landmark</b>: Local Eatery🍜→Specialty Shop🛍️→Flagship Store🏪→Landmark👑 (cannot be taken over!)<br>3. <b>Takeover</b>: land on a rival\'s tile, pay the toll, then take it for 1.8× its value!<br>4. <b>Instant Win</b>:<br>&nbsp;&nbsp;• All rivals <b>bankrupt</b><br>&nbsp;&nbsp;• <b>Triple color monopoly</b> (3 full color groups)<br>&nbsp;&nbsp;• <b>Line monopoly</b> (a whole side of the board)<br>&nbsp;&nbsp;• <b>Resort monopoly</b> (all 4 resorts of the city)<br>5. <b>Character Skills</b>: all 34 characters (8 3D + 26 city mascots) have a unique ability!<br>6. <b>🎯 Gauge</b>: stop the sweeping gauge in your zone to adjust dice odds! (Low 2–5 / Mid 6–8 / High 9–12 / Golden Double)<br>7. <b>🏝️ Island</b>: pay a 200K bail to escape instantly, or wait for doubles!<br>8. <b>⚙️ Rounds</b>: choose 10 / 15 / 20 / 30 / Unlimited!',
+    '1. <b>ダブル</b>：サイコロ2個が同じならもう一度！（3回連続は無人島）<br>2. <b>建設 &amp; ランドマーク</b>：ご当地グルメ🍜→特産品ショップ🛍️→名物本店🏪→ランドマーク👑（買収不可！）<br>3. <b>買収</b>：相手の土地で通行料を払った後、1.8倍で奪えます！<br>4. <b>即勝利条件</b>：<br>&nbsp;&nbsp;• 相手全員が<b>破産</b><br>&nbsp;&nbsp;• <b>トリプル独占</b>（カラー3組を独占）<br>&nbsp;&nbsp;• <b>ライン独占</b>（ボードの1辺を独占）<br>&nbsp;&nbsp;• <b>観光地独占</b>（各都市の観光地4か所）<br>5. <b>キャラクタースキル</b>：34種のキャラクター（3D 8種＋都市マスコット26種）ごとに固有の能力が発動！<br>6. <b>🎯 ゲージ</b>：好きなゾーンで止めるとサイコロ確率が補正！（低め 2〜5 / 中間 6〜8 / 高め 9〜12 / 黄金ダブル）<br>7. <b>🏝️ 無人島</b>：保釈金20万で即脱出、またはダブルを待とう！<br>8. <b>⚙️ ラウンド</b>：10 / 15 / 20 / 30 / 無制限から選択！',
+    '1. <b>双骰</b>：两颗骰子相同可再掷一次！（连续3次双骰去无人岛）<br>2. <b>建设与地标</b>：特色美食🍜→特产商店🛍️→招牌总店🏪→地标👑（无法被收购！）<br>3. <b>收购</b>：落在对方土地上，付通行费后可按1.8倍收购！<br>4. <b>立即胜利条件</b>：<br>&nbsp;&nbsp;• 对手全部<b>破产</b><br>&nbsp;&nbsp;• <b>三色垄断</b>（独占3个色组）<br>&nbsp;&nbsp;• <b>一线垄断</b>（独占棋盘一整边）<br>&nbsp;&nbsp;• <b>景点垄断</b>（独占该城市4处景点）<br>5. <b>角色技能</b>：34种角色（3D 8种＋城市吉祥物26种）各有专属能力！<br>6. <b>🎯 计量条</b>：在想要的区间停下可修正骰子概率！（小点 2~5 / 中点 6~8 / 大点 9~12 / 黄金双骰）<br>7. <b>🏝️ 无人岛</b>：交20万保释金立即离开，或等待双骰！<br>8. <b>⚙️ 回合</b>：可选 10 / 15 / 20 / 30 / 无限！'
   ],
   // ---- full-option upgrade: 3D tilt / dice gauge / rounds / island bail / 34 characters ----
   tilt3d: ['3D 입체', '3D Tilt', '3D 立体', '3D 立体'],
@@ -17460,14 +17519,14 @@ const I18N = {
   defIsland: ['🏝️ 무인도 탈출 — 더블 또는 보석금 {x}!', '🏝️ Escape the island — doubles or {x} bail!', '🏝️ 無人島脱出 — ダブルか保釈金{x}！', '🏝️ 离开无人岛 — 双骰或{x}保释金！'],
   defMonopoly: ['🗝️ {tile} 구매로 {color} 독점! ({cost})', '🗝️ Buy {tile} to complete the {color} monopoly! ({cost})', '🗝️ {tile}を買って{color}独占！（{cost}）', '🗝️ 买下{tile}即可{color}垄断！（{cost}）'],
   defResort: ['🏖️ {tile} 확보하면 관광지 독점! ({cost})', '🏖️ Grab {tile} for the resort monopoly! ({cost})', '🏖️ {tile}で観光地独占！（{cost}）', '🏖️ 拿下{tile}即可垄断景点！（{cost}）'],
-  defBuild: ['🏗️ {tile} {lv} 건설 추천 ({cost})', '🏗️ Recommend building {tile} {lv} ({cost})', '🏗️ {tile} {lv}建設おすすめ（{cost}）', '🏗️ 推荐在{tile}建造{lv}（{cost}）'],
+  defBuild: ['🍽️ {tile} {lv} 추천 ({cost})', '🍽️ Recommend {tile} → {lv} ({cost})', '🍽️ {tile} {lv}がおすすめ（{cost}）', '🍽️ 推荐{tile}升为{lv}（{cost}）'],
   defGoal: ['🎯 다음 목표: {tile} 확보 ({cost})', '🎯 Next goal: grab {tile} ({cost})', '🎯 次の目標：{tile}を確保（{cost}）', '🎯 下一个目标：拿下{tile}（{cost}）'],
   defLowCash: ['💰 현금 {cash} — 통행료 회수에 집중!', '💰 Cash {cash} — focus on collecting tolls!', '💰 現金{cash} — 通行料回収に集中！', '💰 现金{cash} — 专注收通行费！'],
   defRoll: ['🎲 주사위를 굴려 좋은 땅을 노리세요!', '🎲 Roll the dice and aim for good tiles!', '🎲 サイコロを振って良い土地を狙おう！', '🎲 掷骰子瞄准好地！'],
   defBuyYes: ['🟢 인수 추천! {tile} 확보 ({cost})', '🟢 Good buy! Grab {tile} ({cost})', '🟢 購入おすすめ！{tile}を確保（{cost}）', '🟢 推荐购买！拿下{tile}（{cost}）'],
   defBuyNo: ['🔴 현금이 빠듯 — {tile}는 패스! (현금 {cash})', '🔴 Cash is tight — skip {tile}! (cash {cash})', '🔴 現金が厳しい — {tile}はパス！（現金{cash}）', '🔴 现金紧张 — 建议跳过{tile}！（现金{cash}）'],
-  defUpgradeYes: ['🟢 {tile} {lv} 건설 추천 ({cost})', '🟢 Build it! {tile} → {lv} ({cost})', '🟢 {tile}を{lv}に建設おすすめ（{cost}）', '🟢 推荐建造！{tile}升至{lv}（{cost}）'],
-  defUpgradeNo: ['🔴 현금을 남기세요 — {tile} 건설은 보류!', '🔴 Keep some cash — hold off on {tile}!', '🔴 現金を残そう — {tile}の建設は保留！', '🔴 留点现金 — {tile}建造暂缓！'],
+  defUpgradeYes: ['🟢 {tile} {lv} 추천 ({cost})', '🟢 Open it! {tile} → {lv} ({cost})', '🟢 {tile}を{lv}に開店おすすめ（{cost}）', '🟢 推荐升级！{tile}升为{lv}（{cost}）'],
+  defUpgradeNo: ['🔴 현금을 남기세요 — {tile} 업그레이드는 보류!', '🔴 Keep some cash — hold off on upgrading {tile}!', '🔴 現金を残そう — {tile}のアップグレードは保留！', '🔴 留点现金 — {tile}升级暂缓！'],
   defTakeoverYes: ['🟢 {tile} 인수 찬스! ({cost})', '🟢 Takeover chance: {tile}! ({cost})', '🟢 {tile}買収チャンス！（{cost}）', '🟢 收购机会：{tile}！（{cost}）'],
   defTakeoverNo: ['🔴 인수 비용이 부담 — {tile}은 지켜보세요', '🔴 Takeover is pricey — watch {tile} for now', '🔴 買収費用が重い — {tile}は様子見', '🔴 收购太贵 — 先观望{tile}'],
   defBailYes: ['🟢 보석금 {x} 내고 바로 탈출!', '🟢 Pay {x} bail and escape now!', '🟢 保釈金{x}を払って今すぐ脱出！', '🟢 交{x}保释金立即离开！'],
@@ -17478,9 +17537,9 @@ const I18N = {
   defAirport: ['✈️ 공항 초대권 — 이동할 칸을 선택!', '✈️ Airport ticket — choose where to fly!', '✈️ 空港招待券 — 移動先を選択！', '✈️ 机场邀请券 — 选择目的地！'],
   defLobby: ['🚪 방 코드 {code} — 친구를 기다리는 중…', '🚪 Room {code} — waiting for friends…', '🚪 ルーム{code} — 友達を待機中…', '🚪 房间{code} — 等待朋友加入…'],
   defSetup: ['🎮 새 게임 설정을 골라 보세요!', '🎮 Pick your new game settings!', '🎮 新ゲームの設定を選ぼう！', '🎮 选择新游戏设置！'],
-  lvShort1: ['별장', 'Villa', '別荘', '别墅'],
-  lvShort2: ['빌딩', 'Building', 'ビル', '大楼'],
-  lvShort3: ['호텔', 'Hotel', 'ホテル', '酒店'],
+  lvShort1: ['맛집', 'Local Eatery', 'ご当地グルメ', '特色美食'],
+  lvShort2: ['특산물 가게', 'Specialty Shop', '特産品ショップ', '特产商店'],
+  lvShort3: ['명물 본점', 'Flagship Store', '名物本店', '招牌总店'],
   lvShort4: ['랜드마크', 'Landmark', 'ランドマーク', '地标'],
 };
 
@@ -17587,7 +17646,7 @@ const CHARS = [
     short: ["수원이", "Suwoni", "スウォニ", "秀原儿"],
     name: ["수원 수원이", "Suwoni of Suwon", "水原のスウォニ", "水原的秀原儿"],
     area: ["수원", "Suwon", "水原", "水原"],
-    skill: ["증축·랜드마크 비용 20% 할인", "20% off upgrade & landmark cost", "増築・ランドマーク費用 20%割引", "扩建·地标费用 20% 折扣"],
+    skill: ["업그레이드·랜드마크 비용 20% 할인", "20% off upgrade & landmark cost", "アップグレード・ランドマーク費用 20%割引", "升级·地标费用 20% 折扣"],
     passive: { upgradeMult: 0.8 } },
   { id: "ulsan", img: null, emoji: "🐋", color: "#2b78c5", icon: "🐋", grade: "R",
     short: ["해울이", "Haeuli", "ヘウリ", "海蔚儿"],
@@ -17641,7 +17700,7 @@ const CHARS = [
     short: ["백제이", "Baekjei", "ペクチェイ", "百济儿"],
     name: ["부여 백제이", "Baekjei of Buyeo", "扶余のペクチェイ", "扶余的百济儿"],
     area: ["부여", "Buyeo", "扶余", "扶余"],
-    skill: ["매입·증축 비용 10% 할인", "10% off buying & upgrading", "購入・増築費用 10%割引", "购买·扩建费用 10% 折扣"],
+    skill: ["매입·업그레이드 비용 10% 할인", "10% off buying & upgrading", "購入・アップグレード費用 10%割引", "购买·升级费用 10% 折扣"],
     passive: { buildMult: 0.9 } },
   { id: "gongju", img: null, emoji: "🐻", color: "#8a6d3b", icon: "🐻", grade: "SR",
     short: ["곰돌이", "Gomdoli", "コムドリ", "小熊儿"],
@@ -17786,6 +17845,275 @@ function playBeep(freq, dur = 0.08, type = 'sine', vol = 0.12) {
     }
   } catch (_) {}
 }
+
+// ================= v7.0 Adventure BGM (Web Audio API · no external files) =================
+let bgmOn = true;
+try { bgmOn = localStorage.getItem('marble_bgm') !== 'off'; } catch (_) {}
+const BGM = { playing: false, timer: null, step: 0, nextT: 0, master: null, noise: null, tempo: 118 };
+const BGM_MELODY = [
+  78, 81, 83, 81, 78, 76, 74, 0,
+  71, 74, 78, 76, 74, 71, 69, 0,
+  74, 79, 81, 83, 86, 83, 81, 79,
+  81, 78, 76, 73, 76, 78, 76, 0
+];
+const BGM_CHORDS = [
+  { bass: 38, tones: [62, 66, 69, 74] },  // D
+  { bass: 35, tones: [59, 62, 66, 71] },  // Bm
+  { bass: 43, tones: [55, 59, 62, 67] },  // G
+  { bass: 45, tones: [57, 61, 64, 69] }   // A
+];
+const BGM_STEP = 60 / 118 / 2; // eighth note at 118 BPM
+function bgmSupported() { try { return !!(window.AudioContext || window.webkitAudioContext); } catch (_) { return false; } }
+function bgmMidi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function bgmEnsure() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (!BGM.master) {
+      BGM.master = audioCtx.createGain();
+      BGM.master.gain.value = 0.5;
+      BGM.master.connect(audioCtx.destination);
+    }
+    if (!BGM.noise) {
+      const len = Math.floor(audioCtx.sampleRate * 0.25);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      BGM.noise = buf;
+    }
+    return audioCtx;
+  } catch (_) { return null; }
+}
+function bgmTone(t, midi, dur, type, vol, opts) {
+  try {
+    const ctx = audioCtx; if (!ctx || !BGM.master) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(bgmMidi(midi), t);
+    const atk = (opts && opts.atk) || 0.012;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    if (opts && opts.cutoff) {
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(opts.cutoff, t);
+      g.connect(f); f.connect(BGM.master);
+    } else g.connect(BGM.master);
+    o.start(t); o.stop(t + dur + 0.02);
+    o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (_) {} };
+  } catch (_) {}
+}
+function bgmDrum(t, kind) {
+  try {
+    const ctx = audioCtx; if (!ctx || !BGM.master) return;
+    if (kind === 'kick') {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(130, t);
+      o.frequency.exponentialRampToValueAtTime(46, t + 0.13);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.1, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o.connect(g); g.connect(BGM.master);
+      o.start(t); o.stop(t + 0.18);
+      o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (_) {} };
+    } else if (BGM.noise) {
+      const src = ctx.createBufferSource(); src.buffer = BGM.noise;
+      const g = ctx.createGain(), f = ctx.createBiquadFilter();
+      f.type = 'highpass'; f.frequency.setValueAtTime(kind === 'hat' ? 5200 : 1600, t);
+      g.gain.setValueAtTime(kind === 'hat' ? 0.02 : 0.036, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'hat' ? 0.035 : 0.09));
+      src.connect(f); f.connect(g); g.connect(BGM.master);
+      src.start(t); src.stop(t + 0.12);
+      src.onended = () => { try { src.disconnect(); f.disconnect(); g.disconnect(); } catch (_) {} };
+    }
+  } catch (_) {}
+}
+function bgmPlayStep(step, t) {
+  const s = step % 32;
+  const bar = Math.floor(s / 8);
+  const inBar = s % 8;
+  const ch = BGM_CHORDS[bar];
+  if (inBar % 2 === 0) bgmTone(t, ch.bass + (inBar === 4 ? 7 : 0), 0.26, 'triangle', 0.115, { atk: 0.008 });
+  const arp = [0, 1, 2, 3, 2, 1, 2, 1][inBar];
+  bgmTone(t, ch.tones[arp], 0.2, 'triangle', 0.048, { atk: 0.006 });
+  const mel = BGM_MELODY[s];
+  if (mel) bgmTone(t, mel, 0.3, 'square', 0.026, { atk: 0.01, cutoff: 2400 });
+  if (inBar === 0) ch.tones.forEach(n => bgmTone(t, n - 12, BGM_STEP * 8 * 0.95, 'sawtooth', 0.016, { atk: 0.35, cutoff: 780 }));
+  if (inBar === 0 || inBar === 4) bgmDrum(t, 'kick');
+  if (inBar % 2 === 1) bgmDrum(t, 'hat');
+  if (inBar === 2 || inBar === 6) bgmDrum(t, 'snare');
+}
+function bgmSchedule() {
+  if (!BGM.playing || !audioCtx || !BGM.master) return;
+  try {
+    const now = audioCtx.currentTime;
+    if (BGM.nextT < now - 0.2) BGM.nextT = now + 0.05;
+    let guard = 0;
+    while (BGM.nextT < now + 0.22 && guard++ < 16) {
+      bgmPlayStep(BGM.step, BGM.nextT);
+      BGM.step = (BGM.step + 1) % 32;
+      BGM.nextT += BGM_STEP;
+    }
+  } catch (_) {}
+}
+function startBgm() {
+  try {
+    if (BGM.playing || !soundOn || !bgmOn) return;
+    if (!bgmEnsure()) return;
+    BGM.playing = true;
+    BGM.nextT = audioCtx.currentTime + 0.08;
+    BGM.timer = setInterval(bgmSchedule, 60);
+    bgmSchedule();
+  } catch (_) {}
+}
+function stopBgm() {
+  BGM.playing = false;
+  if (BGM.timer) { clearInterval(BGM.timer); BGM.timer = null; }
+}
+function updateBgmButton() {
+  const b = document.getElementById('btnBgm');
+  if (!b) return;
+  const active = bgmOn && soundOn;
+  b.classList.toggle('off', !active);
+  b.setAttribute('aria-pressed', active ? 'true' : 'false');
+}
+function unlockAdventureAudio() {
+  if (soundOn && bgmOn) startBgm();
+}
+try {
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, unlockAdventureAudio, { passive: true }));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopBgm();
+    else if (soundOn && bgmOn) startBgm();
+  });
+} catch (_) {}
+
+// ================= v7.0 Flash FX · 3D hop movement =================
+const FX_KINDS = {
+  step:     { color: '#fff3b0', sparks: 4, stars: 0, flash: false },
+  land:     { color: '#ffe066', sparks: 8, stars: 1, flash: true },
+  buy:      { color: '#4ade80', sparks: 9, stars: 2, flash: true },
+  upgrade:  { color: '#ffb020', sparks: 10, stars: 3, flash: true },
+  landmark: { color: '#ffd23f', sparks: 14, stars: 5, flash: true },
+  takeover: { color: '#ff5a5f', sparks: 10, stars: 2, flash: true },
+  toll:     { color: '#ff6b6b', sparks: 6, stars: 0, flash: false },
+  chance:   { color: '#5edcff', sparks: 9, stars: 2, flash: true },
+  festival: { color: '#ff7ad9', sparks: 10, stars: 3, flash: true },
+  start:    { color: '#7dd3fc', sparks: 8, stars: 1, flash: true }
+};
+function boardFlash() {
+  try {
+    if (reducedMotion.matches) return;
+    const grid = document.getElementById('boardGrid'); if (!grid) return;
+    const el = document.createElement('div'); el.className = 'board-flash';
+    grid.appendChild(el);
+    setTimeout(() => { try { el.remove(); } catch (_) {} }, 460);
+  } catch (_) {}
+}
+function flashTile(idx, kind) {
+  try {
+    if (reducedMotion.matches) return;
+    const tileEl = document.querySelector(`.tile[data-idx="${idx}"]`);
+    if (!tileEl) return;
+    const k = FX_KINDS[kind] || FX_KINDS.land;
+    const old = tileEl.querySelector('.fx-layer'); if (old) old.remove();
+    const layer = document.createElement('div');
+    layer.className = 'fx-layer'; layer.style.setProperty('--fx', k.color);
+    layer.innerHTML = `<div class="fx-wash"></div><div class="fx-ring"></div><div class="fx-ring" style="animation-delay:.12s"></div>`;
+    for (let i = 0; i < k.sparks; i++) {
+      const a = (Math.PI * 2 * i) / k.sparks + Math.random() * 0.5;
+      const r = 22 + Math.random() * 16;
+      const sp = document.createElement('div'); sp.className = 'fx-spark';
+      sp.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px');
+      sp.style.setProperty('--dy', (Math.sin(a) * r - 8).toFixed(1) + 'px');
+      sp.style.animationDelay = (Math.random() * 0.08).toFixed(2) + 's';
+      layer.appendChild(sp);
+    }
+    for (let i = 0; i < k.stars; i++) {
+      const st = document.createElement('div'); st.className = 'fx-star'; st.textContent = i % 2 ? '✨' : '⭐';
+      const a = Math.random() * Math.PI * 2, r = 14 + Math.random() * 12;
+      st.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px');
+      st.style.setProperty('--dy', (Math.sin(a) * r - 10).toFixed(1) + 'px');
+      st.style.animationDelay = (0.05 + Math.random() * 0.12).toFixed(2) + 's';
+      layer.appendChild(st);
+    }
+    tileEl.appendChild(layer);
+    tileEl.classList.add('fx-on');
+    setTimeout(() => { try { layer.remove(); tileEl.classList.remove('fx-on'); } catch (_) {} }, 900);
+    if (k.flash) boardFlash();
+  } catch (_) {}
+}
+function glowToken(playerId) {
+  try {
+    if (reducedMotion.matches) return;
+    const el = document.querySelector(`.token[data-pid="${playerId}"]`);
+    if (!el) return;
+    el.classList.remove('fx-glow'); void el.offsetWidth; el.classList.add('fx-glow');
+    setTimeout(() => { try { el.classList.remove('fx-glow'); } catch (_) {} }, 620);
+  } catch (_) {}
+}
+function tokenLocalCenter(idx, pid) {
+  const grid = document.getElementById('boardGrid');
+  const tileEl = grid && grid.querySelector(`.tile[data-idx="${idx}"]`);
+  const layer = tileEl && tileEl.querySelector('.tokens-layer');
+  const tk = layer && layer.querySelector(`.token[data-pid="${pid}"]`);
+  if (!tileEl || !layer || !tk) return null;
+  return {
+    x: tileEl.offsetLeft + layer.offsetLeft + tk.offsetLeft + tk.offsetWidth / 2,
+    y: tileEl.offsetTop + layer.offsetTop + tk.offsetTop + tk.offsetHeight / 2,
+    w: tk.offsetWidth, h: tk.offsetHeight
+  };
+}
+function hopPlayerTo(p, fromCenter, toIdx, stepNo, total) {
+  return new Promise(resolve => {
+    try {
+      const grid = document.getElementById('boardGrid');
+      const dst = grid && grid.querySelector(`#tok-${toIdx} .token[data-pid="${p.id}"]`);
+      const a = fromCenter || null;
+      const b = tokenLocalCenter(toIdx, p.id);
+      if (!grid || !dst || !a || !b || reducedMotion.matches) { resolve(); return; }
+      const hop = document.createElement('div');
+      hop.className = 'hop-token';
+      hop.style.width = b.w + 'px'; hop.style.height = b.h + 'px';
+      hop.style.background = p.color || '#1e90ff';
+      hop.style.setProperty('--hop', p.color || '#ffe066');
+      hop.innerHTML = `<span class="hop-trail"></span><span class="hop-shadow"></span><span class="token-face" style="background:${p.color || '#1e90ff'}">${pAvatarHtml(p)}</span>`;
+      grid.appendChild(hop);
+      dst.style.visibility = 'hidden';
+      const dur = Math.max(150, 250 - (total || 1) * 6);
+      const lift = Math.max(14, Math.min(34, 16 + b.w * 0.7));
+      const dir = b.x >= a.x ? 1 : -1;
+      const t0 = performance.now();
+      const frame = (now) => {
+        try {
+          const t = Math.min(1, (now - t0) / dur);
+          const x = a.x + (b.x - a.x) * t;
+          const y = a.y + (b.y - a.y) * t;
+          const arc = Math.sin(Math.PI * t);
+          const liftPx = arc * lift;
+          const sc = 1 + 0.3 * arc;
+          const rot = dir * 10 * arc;
+          hop.style.transform = `translate(${(x - b.w / 2).toFixed(1)}px, ${(y - liftPx - b.h / 2).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+          const sh = hop.querySelector('.hop-shadow');
+          if (sh) { sh.style.transform = `translateY(${liftPx.toFixed(1)}px) scale(${(1 - 0.45 * arc).toFixed(2)})`; sh.style.opacity = (0.6 - 0.35 * arc).toFixed(2); }
+          if (t < 1) requestAnimationFrame(frame);
+          else { hop.remove(); dst.style.visibility = ''; resolve(); }
+        } catch (_) { try { hop.remove(); dst.style.visibility = ''; } catch (e) {} resolve(); }
+      };
+      requestAnimationFrame(frame);
+    } catch (_) { resolve(); }
+  });
+}
+function hopSound(i, total) {
+  try {
+    const lift = 1 + (i % 3) * 0.07;
+    playBeep(520 * lift, 0.045, 'triangle', 0.07);
+    if (i === total - 1) setTimeout(() => { try { playBeep(784, 0.09, 'triangle', 0.09); } catch (_) {} }, 120);
+  } catch (_) {}
+}
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let onlineActionInFlight = false;
 
@@ -17865,6 +18193,8 @@ function applyStaticText() {
   if (gbtn) gbtn.title = tr('btnGauge');
   const sbtn = document.getElementById('btnSound');
   if (sbtn) { sbtn.title = tr('btnSoundTitle'); }
+  const bbtn = document.getElementById('btnBgm');
+  if (bbtn) { bbtn.title = tr('btnBgmTitle'); bbtn.setAttribute('aria-label', tr('btnBgmTitle')); }
   const navL = document.getElementById('cityNavL');
   if (navL) { navL.title = tr('cityNavPrev'); navL.setAttribute('aria-label', tr('cityNavPrev')); }
   const navR = document.getElementById('cityNavR');
@@ -18303,6 +18633,45 @@ function pAvatarHtml(p) {
 }
 function roundLimitText(m) { return m > 0 ? String(m) : '∞'; }
 
+// ================= v7.0 local food & specialty for each city board =================
+const CITY_SPECIALTIES = {
+  busan: ['돼지국밥·어묵·건어물', 'Pork soup · fish cake · dried fish', 'テジクッパン・練り物・干物', '猪肉汤饭·鱼糕·鱼干'],
+  seoul: ['떡볶이·광장시장 빈대떡', 'Tteokbokki · Gwangjang mung-bean pancakes', 'トッポッキ・広蔵市場のチヂミ', '炒年糕·广藏市场绿豆煎饼'],
+  jeonju: ['비빔밥·콩나물국밥·한옥마을 먹거리', 'Bibimbap · bean-sprout soup', 'ビビンバ・豆もやしクッパ', '拌饭·豆芽汤饭'],
+  jeju: ['흑돼지·감귤·해녀 해산물', 'Black pork · tangerines · haenyeo seafood', '黒豚・みかん・海女の海産物', '黑猪肉·柑橘·海女海鲜'],
+  gyeongju: ['경주빵·황남빵·한정식', 'Gyeongju bread · hanjeongsik', '慶州パン・韓定食', '庆州面包·韩定食'],
+  gangneung: ['강릉커피·초당두부·물회', 'Gangneung coffee · tofu · cold fish soup', '江陵コーヒー・豆腐・水刺', '江陵咖啡·豆腐·生鱼片汤'],
+  yeosu: ['게장백반·돌산갓김치·삼치구이', 'Crab set · gat-kimchi · grilled mackerel', 'カンジャンケジャン・カキキムチ・サワラ焼き', '酱蟹套餐·芥菜泡菜·烤鲅鱼'],
+  incheon: ['짜장면·차이나타운 만두', 'Jjajangmyeon · Chinatown dumplings', 'ジャジャンミョン・チャイナタウン餃子', '炸酱面·唐人街饺子'],
+  daegu: ['막창구이·평양냉면·사과', 'Grilled entrails · cold noodles · apples', 'ホルモン焼き・冷麺・りんご', '烤肠·冷面·苹果'],
+  daejeon: ['칼국수·두부두루치기·빵', 'Noodle soup · tofu stew · bakery bread', 'カルグクス・豆腐炒め・パン', '刀削面·豆腐炒菜·面包'],
+  sokcho: ['오징어순대·물회·닭강정', 'Squid sundae · cold fish soup · fried chicken', 'イカスンデ・水刺・タッカンジョン', '鱿鱼米肠·生鱼片汤·炸鸡块'],
+  gwangju: ['송정떡갈비·상추튀김·보리밥', 'Tteokgalbi · fried lettuce · barley rice', 'トッカルビ・サンチュ天ぷら・麦ごはん', '松汀饼排骨·炸生菜·大麦饭'],
+  suwon: ['왕갈비·수원통닭·떡', 'King galbi · whole chicken · rice cakes', '水原カルビ・丸鶏・餅', '水原王排骨·整鸡·年糕'],
+  ulsan: ['과메기·언양불고기·한우', 'Semi-dried herring · Eonyang bulgogi', 'クァメギ・オンヤン焼肉', '半干鲱鱼·彦阳烤肉'],
+  chuncheon: ['닭갈비·막국수', 'Spicy chicken stir-fry · buckwheat noodles', 'タッカルビ・マッククス', '辣炒鸡排·荞麦冷面'],
+  andong: ['안동찜닭·간고등어·소주', 'Jjimdak · salted mackerel · soju', 'アンドン蒸し鶏・塩サバ・焼酎', '安东炖鸡·腌青花鱼·烧酒'],
+  tongyeong: ['충무김밥·꿀빵·굴', 'Chungmu gimbap · honey bread · oysters', '忠武キンパ・蜂蜜パン・カキ', '忠武紫菜包饭·蜂蜜面包·牡蛎'],
+  geoje: ['멍게비빔밥·유자·대구', 'Sea squirt bibimbap · citron · cod', 'ホヤビビンバ・ユズ・タラ', '海鞘拌饭·柚子·鳕鱼'],
+  pohang: ['과메기·물회·대게', 'Semi-dried herring · cold fish soup · snow crab', 'クァメギ・水刺・ズワイガニ', '半干鲱鱼·生鱼片汤·雪蟹'],
+  mokpo: ['홍어삼합·세발낙지·해산물', 'Skate samhap · small octopus', 'ガンギエイ三合・テナガタコ', '鳐鱼三合·长爪章鱼'],
+  suncheon: ['벌교꼬막·낙안읍성 한정식', 'Cockles · hanjeongsik', 'ベルギョのカキ・韓定食', '筏桥泥蚶·韩定食'],
+  buyeo: ['연잎밥·서동주먹밥', 'Lotus-leaf rice · fist rice balls', '蓮の葉ご飯・おにぎり', '荷叶饭·饭团'],
+  gongju: ['공주알밤·밤빵·제민천 먹거리', 'Chestnuts · chestnut bread', '栗・栗パン', '栗子·栗子面包'],
+  danyang: ['마늘구이·흑마늘·쏘가리', 'Grilled garlic · black garlic', 'ニンニク焼き・黒ニンニク', '烤蒜·黑蒜'],
+  jecheon: ['약쑥·한방닭백숙', 'Medicinal mugwort · herbal chicken', '薬艾・韓方鶏白湯', '药艾·药膳鸡'],
+  wonju: ['원주한우·산채비빔밥', 'Hanwoo · wild-veggie bibimbap', '韓牛・山菜ビビンバ', '韩牛·山野菜拌饭'],
+  yangyang: ['송이·오징어·막국수', 'Pine mushrooms · squid · buckwheat noodles', '松茸・イカ・マッククス', '松茸·鱿鱼·荞麦冷面'],
+  namhae: ['보리굴비·유자·마늘', 'Barley dried croaker · citron · garlic', 'ボリグルビ・ユズ・ニンニク', '麦黄花鱼·柚子·大蒜'],
+  jinju: ['진주냉면·육회비빔밥', 'Jinju cold noodles · beef tartare bibimbap', '晋州冷麺・ユッケビビンバ', '晋州冷面·生牛肉拌饭'],
+  changwon: ['마산아구찜·창원불고기', 'Spicy monkfish · bulgogi', 'アンコウ蒸し・プルコギ', '辣炖安康鱼·烤肉']
+};
+function citySpecialty() {
+  try {
+    const row = BOARD && CITY_SPECIALTIES[BOARD.id];
+    return row ? L(row) : '';
+  } catch (_) { return ''; }
+}
 // ================= v5.0 3D cartoon visual kit =================
 const CITY_ICONS = {
   busan: '🌉', seoul: '🏯', jeonju: '🏮', jeju: '🍊', gyeongju: '🏛️', gangneung: '☕',
@@ -18333,48 +18702,57 @@ function winGrid(x0, y0, cols, rows, w, h, gx, gy, fill) {
   }
   return out;
 }
-// 3D cartoon buildings that rise on owned city tiles: lv1 villa, lv2 villas, lv3 hotel, lv4 landmark tower
+// v7.0 buildings that rise on owned city tiles: lv1 local eatery, lv2 specialty shop, lv3 flagship store, lv4 landmark
 function bldSvg(lv, color) {
   const c = color || '#e0492f';
-  const sh = '<ellipse cx="19" cy="26" rx="15" ry="2.3" fill="rgba(15,23,42,.24)"/>';
   if (lv === 1) {
+    // 맛집 : striped food stall with a steaming bowl sign
     return `<svg class="bld-svg bld-1" viewBox="0 0 30 26" aria-hidden="true">`
-      + `<ellipse cx="15" cy="24" rx="12" ry="2.2" fill="rgba(15,23,42,.24)"/>`
-      + `<rect x="6" y="12" width="18" height="10" rx="1.6" fill="#fff8e7"/>`
-      + `<polygon points="15,2.6 3.4,13.2 26.6,13.2" fill="${c}"/>`
-      + `<rect x="18.8" y="4.8" width="2.7" height="5.6" rx=".6" fill="#b97a4c"/>`
-      + `<rect x="13" y="16" width="4" height="6" rx=".6" fill="#8a5a2e"/>`
-      + `<rect x="8" y="14" width="3.6" height="3.6" rx=".5" fill="#a9e0ff"/>`
-      + `<rect x="18.4" y="14" width="3.6" height="3.6" rx=".5" fill="#a9e0ff"/>`
+      + `<ellipse cx="15" cy="24.4" rx="11.5" ry="2" fill="rgba(15,23,42,.24)"/>`
+      + `<rect x="6.4" y="12.8" width="17.2" height="9.8" rx="1.8" fill="#fff8e7"/>`
+      + `<polygon points="15,2.8 3.2,13 26.8,13" fill="${c}"/>`
+      + `<polygon points="15,2.8 8.4,13 12.4,13" fill="#ffffff" fill-opacity=".5"/>`
+      + `<polygon points="15,2.8 17.6,13 21.6,13" fill="#ffffff" fill-opacity=".5"/>`
+      + `<circle cx="15" cy="2.9" r="1.5" fill="#ffd23f"/>`
+      + `<path d="M9.6 17.4h10.8a5.4 3.5 0 0 1-10.8 0z" fill="#ff8a3d"/>`
+      + `<rect x="8.8" y="16.8" width="12.4" height="1.6" rx=".8" fill="#ffd23f"/>`
+      + `<path d="M12.4 15.6c.9-.8.9-1.7 0-2.5M15.2 15.6c.9-.8.9-1.7 0-2.5M18 15.6c.9-.8.9-1.7 0-2.5" stroke="#ffffff" stroke-width=".8" stroke-linecap="round" fill="none"/>`
+      + `<rect x="13.2" y="19.4" width="3.6" height="3.2" rx=".5" fill="#8a5a2e"/>`
       + `</svg>`;
   }
   if (lv === 2) {
+    // 특산물 가게 : wide awning shop with crates of local goods
     return `<svg class="bld-svg bld-2" viewBox="0 0 36 26" aria-hidden="true">`
-      + `<ellipse cx="18" cy="24" rx="15.5" ry="2.2" fill="rgba(15,23,42,.24)"/>`
-      + `<rect x="2.2" y="14" width="12.8" height="8.6" rx="1.3" fill="#fff8e7"/>`
-      + `<polygon points="8.6,7 1,14.8 16.2,14.8" fill="${c}"/>`
-      + `<rect x="6.4" y="16.6" width="4.6" height="6" rx=".5" fill="#8a5a2e"/>`
-      + `<rect x="17.6" y="10.6" width="16" height="12" rx="1.3" fill="#fff8e7"/>`
-      + `<polygon points="25.6,3 16.2,11.5 35,11.5" fill="#3d8fe0"/>`
-      + winGrid(19.4, 13.4, 2, 2, 3.3, 3.2, 5.2, 1.9)
-      + `<rect x="23.8" y="16.6" width="4" height="6" rx=".5" fill="#8a5a2e"/>`
+      + `<ellipse cx="18" cy="24.4" rx="15.5" ry="2.1" fill="rgba(15,23,42,.24)"/>`
+      + `<rect x="4.6" y="10.6" width="26.8" height="12.4" rx="1.4" fill="#fff8e7"/>`
+      + `<rect x="3.8" y="8" width="28.4" height="3.8" rx="1" fill="${c}"/>`
+      + `<rect x="8" y="8" width="4" height="3.8" fill="#ffffff" fill-opacity=".45"/>`
+      + `<rect x="16" y="8" width="4" height="3.8" fill="#ffffff" fill-opacity=".45"/>`
+      + `<rect x="24" y="8" width="4" height="3.8" fill="#ffffff" fill-opacity=".45"/>`
+      + `<rect x="12.4" y="4.2" width="11.2" height="3.4" rx=".8" fill="#ffd23f"/>`
+      + `<circle cx="18" cy="5.9" r="1" fill="${c}"/>`
+      + `<rect x="7" y="13.8" width="7" height="5.2" rx=".6" fill="#a9e0ff"/>`
+      + `<rect x="17.4" y="13.8" width="4.8" height="9" rx=".5" fill="#8a5a2e"/>`
+      + `<rect x="24.6" y="18.2" width="5.4" height="4.6" rx=".6" fill="#d9a45b"/>`
+      + `<circle cx="26.1" cy="17.4" r="1.3" fill="#ff8a3d"/><circle cx="28.6" cy="17.4" r="1.3" fill="#7ed957"/>`
       + `</svg>`;
   }
   if (lv === 3) {
+    // 명물 본점 : two-storey flagship store with signboard, flag & lanterns
     return `<svg class="bld-svg bld-3" viewBox="0 0 38 28" aria-hidden="true">`
-      + `<ellipse cx="19" cy="26" rx="16" ry="2.3" fill="rgba(15,23,42,.24)"/>`
-      + `<rect x="2.4" y="11.4" width="13.2" height="13.4" rx="1.2" fill="#eef5ff"/>`
-      + `<rect x="1.6" y="8.8" width="14.8" height="2.9" rx="1" fill="${c}"/>`
-      + winGrid(4.2, 13.4, 2, 3, 3.2, 2.6, 3.6, 1.3)
-      + `<rect x="7.4" y="20.2" width="3.4" height="4.6" rx=".5" fill="#8a5a2e"/>`
-      + `<rect x="19.4" y="5.2" width="14.6" height="19.6" rx="1.2" fill="#fff3da"/>`
-      + `<rect x="18.5" y="2.8" width="16.4" height="2.9" rx="1" fill="#3d8fe0"/>`
-      + `<circle cx="26.7" cy="1.5" r="1.5" fill="#ffd23f"/>`
-      + winGrid(21.2, 7.4, 2, 3, 3.2, 2.6, 4.2, 1.5)
-      + `<rect x="24.9" y="19.4" width="3.6" height="5.4" rx=".5" fill="#8a5a2e"/>`
+      + `<ellipse cx="19" cy="26.2" rx="16" ry="2.2" fill="rgba(15,23,42,.24)"/>`
+      + `<rect x="7.4" y="9" width="23.2" height="16.4" rx="1.4" fill="#fff3da"/>`
+      + `<rect x="6.2" y="6.2" width="25.6" height="3.8" rx="1.1" fill="${c}"/>`
+      + `<rect x="9.6" y="2.8" width="18.8" height="3.4" rx=".8" fill="#ffd23f"/>`
+      + `<circle cx="19" cy="4.5" r="1.1" fill="${c}"/>`
+      + winGrid(9.8, 11.8, 3, 2, 4.2, 2.6, 1.7, 1.6)
+      + `<rect x="16.2" y="18.8" width="5.6" height="6.6" rx=".6" fill="#8a5a2e"/>`
+      + `<rect x="2.4" y="4" width=".9" height="13" fill="#8a5a2e"/>`
+      + `<polygon points="3.3,4.2 9.2,5.6 3.3,7.2" fill="${c}"/>`
+      + `<circle cx="12" cy="8.1" r="1.2" fill="#ff4757"/><circle cx="26" cy="8.1" r="1.2" fill="#ff4757"/>`
       + `</svg>`;
   }
-  // lv 4 : landmark tower
+  // lv 4 : landmark tower (cannot be taken over)
   return `<svg class="bld-svg bld-4" viewBox="0 0 34 30" aria-hidden="true">`
     + `<ellipse cx="17" cy="27.8" rx="13.5" ry="2.3" fill="rgba(15,23,42,.24)"/>`
     + `<rect x="6.5" y="20" width="21" height="7.6" rx="1.4" fill="#e9f1fb"/>`
@@ -18482,6 +18860,11 @@ function renderAll() {
     const tok = document.getElementById(`tok-${idx}`);
     if (!ring) return;
     const tileEl = ring.parentElement;
+    if (t.type === 'city') {
+      const lvNow = t.level || 0;
+      const sp = citySpecialty();
+      tileEl.title = plainName(t) + ' · ' + tr('lv' + (lvNow > 0 ? lvNow : 1)) + (sp ? ' · ' + sp : '');
+    }
 
     const existingMult = tileEl.querySelector('.tile-mult');
     if (existingMult) existingMult.remove();
@@ -18521,6 +18904,7 @@ function renderAll() {
       if (!p.bankrupt && p.pos === idx) {
         const dot = document.createElement('div');
         dot.className = 'token';
+        dot.dataset.pid = String(p.id);
         dot.style.background = p.color;
         dot.style.borderColor = '#fff';
         dot.innerHTML = `<span class="token-face" style="background:${p.color}">${pAvatarHtml(p)}</span>`;
@@ -18894,6 +19278,9 @@ function applyOnlineState(d) {
     if (!p.missions) p.missions = { sea: false, landmark: false, takeover: false };
     if (p.uid === state.myUid && p.char) state.myChar = p.char;
   });
+  const prevPosByUid = {};
+  (state.players || []).forEach(p => { if (p && p.uid) prevPosByUid[p.uid] = p.pos; });
+  const prevTilesSnap = TILES.map(t => (t.owner != null ? t.owner + ':' + (t.level || 0) : ''));
   state.players = st.players;
   if (Array.isArray(st.tiles) && st.tiles.length === TILES.length) {
     st.tiles.forEach((nt, idx) => {
@@ -18929,6 +19316,17 @@ function applyOnlineState(d) {
   }
 
   renderAll();
+  try {
+    if (!reducedMotion.matches) {
+      st.players.forEach(p => {
+        if (p.uid && prevPosByUid[p.uid] !== undefined && prevPosByUid[p.uid] !== p.pos && !p.bankrupt) flashTile(p.pos, 'land');
+      });
+      TILES.forEach((t, idx) => {
+        const nowSnap = (t.owner != null ? t.owner + ':' + (t.level || 0) : '');
+        if (prevTilesSnap[idx] !== nowSnap && t.owner != null) flashTile(idx, (t.level || 0) === 4 ? 'landmark' : 'buy');
+      });
+    }
+  } catch (_) {}
   if (!state.pollTimer) {
     state.pollTimer = setInterval(pollOnlineRoom, 1600);
   }
@@ -19043,8 +19441,10 @@ function handleOnlinePending(st) {
           return `<div class="build-opt ${selLv === lv ? 'selected' : ''} ${cur.cash < c ? 'disabled' : ''}" data-lv="${lv}"><b>${esc(tr('lv' + lv))}</b><span style="font-size:12px;color:#5c6b7f;">${mFull(c)}</span></div>`;
         }).join('') + `</div>`;
       }
+      const spOn = (t.type === 'city' && citySpecialty()) ? `<div style="font-size:12px;color:#5c6b7f;margin:2px 0 4px;">${esc(tr('buySpecialty', { s: citySpecialty() }))}</div>` : '';
       openModal(tr('buyModalTitle', { tile: plainName(t) }), col, `
         <div>${tr('onlineBuyCash', { cash: mFull(cur.cash) })}</div>
+        ${spOn}
         ${optsHtml}
         <div class="modal-actions">
           <button class="btn-secondary" id="obNo">${esc(tr('passBtn'))}</button>
@@ -19258,6 +19658,7 @@ async function handleRoll(forcedDice = null, zone = null) {
       p.islandTurns = islandTurnsFor(p);
       state.doubleStreak = 0;
       renderAll();
+      flashTile(8, 'land');
       endTurn(false);
       return;
     }
@@ -19306,9 +19707,14 @@ function onBailClick() {
 }
 
 async function movePlayerSteps(p, steps, isDouble = false) {
+  const fast = reducedMotion.matches;
   for (let i = 0; i < steps; i++) {
+    const from = p.pos;
+    const hopFrom = fast ? null : tokenLocalCenter(from, p.id);
     p.pos = (p.pos + 1) % 32;
+    let passedStart = false;
     if (p.pos === 0) {
+      passedStart = true;
       const sal = salaryFor(p);
       p.cash += sal;
       playBeep(740, 0.09);
@@ -19319,16 +19725,21 @@ async function movePlayerSteps(p, steps, isDouble = false) {
         p.cash += sb;
         addFeed(tr('logPassStartBonus', { icon: p.icon, name: p.name, start: plainName(TILES[0]), x: mFull(sb) }));
       }
-    } else {
-      playBeep(440 + i * 18, 0.04);
     }
     renderAll();
-    const token = document.querySelector('#tok-' + p.pos + ' .token');
-    if (token && !reducedMotion.matches) {
-      token.classList.add('step-flash');
-      setTimeout(() => token.classList.remove('step-flash'), 220);
+    if (!fast) {
+      hopSound(i, steps);
+      await hopPlayerTo(p, hopFrom, p.pos, i, steps);
+      const last = i === steps - 1;
+      flashTile(p.pos, passedStart ? 'start' : (last ? 'land' : 'step'));
+      if (last) glowToken(p.id);
+      const dst = document.querySelector(`#tok-${p.pos} .token[data-pid="${p.id}"]`);
+      if (dst) {
+        dst.classList.remove('land-pop'); void dst.offsetWidth; dst.classList.add('land-pop');
+        setTimeout(() => { try { dst.classList.remove('land-pop'); } catch (_) {} }, 360);
+      }
+      await new Promise(r => setTimeout(r, 24));
     }
-    await new Promise(r => setTimeout(r, reducedMotion.matches ? 0 : 115));
   }
   await resolveLanding(p, isDouble);
 }
@@ -19340,15 +19751,18 @@ async function resolveLanding(p, isDouble) {
   if (t.type === 'start') {
     const stopBonus = 20 + pvNum(p, 'startBonus', 0);
     p.cash += stopBonus;
+    flashTile(p.pos, 'start'); glowToken(p.id);
     addFeed(tr('stopStart', { icon: p.icon, name: p.name, start: tName, x: mFull(stopBonus) }));
   } else if (t.type === 'island') {
     p.islandTurns = islandTurnsFor(p);
+    flashTile(p.pos, 'toll');
     showToast(tr('islandArriveToast'));
     addFeed(tr('islandArriveLog', { icon: p.icon, name: p.name }));
     endTurn(false);
     return;
   } else if (t.type === 'airport') {
     p.airportReady = true;
+    flashTile(p.pos, 'chance'); glowToken(p.id);
     showToast(tr('airportReadyToast', { airport: tName }));
     addFeed(tr('airportReadyLog', { icon: p.icon, name: p.name, airport: tName }));
     const ab = pvNum(p, 'airportBonus', 0);
@@ -19363,6 +19777,7 @@ async function resolveLanding(p, isDouble) {
       if (p.isAI) {
         const best = myCities.sort((a, b) => calcTileToll(b) - calcTileToll(a))[0];
         best.mult = Math.min(4, (best.mult || 1) * 2);
+        renderAll(); flashTile(best.id, 'festival');
         showToast(tr('festivalAiToast', { tile: plainName(best), mult: best.mult }));
         addFeed(tr('festivalAiLog', { icon: p.icon, name: p.name, tile: plainName(best), festival: tName, mult: best.mult }));
         grantFestivalBonus(p);
@@ -19433,6 +19848,7 @@ async function triggerChance(p) {
     { title: tr('chanceStormTitle', { x: mFull(stormAmt) }), fn: async () => { await chargePlayer(p, stormAmt, null, tr('chanceStormReason')); } }
   ];
   const pick = cards[Math.floor(Math.random() * cards.length)];
+  flashTile(p.pos, 'chance');
   showToast(pick.title);
   if (bonusExtra && (pick === cards[1] || pick === cards[2])) {
     addFeed(`${p.icon} ${p.name}: ` + tr('skillChanceBonus', { x: mFull(bonusExtra) }));
@@ -19457,11 +19873,13 @@ async function chargePlayer(p, amount, toPlayer, reason) {
     p.bankrupt = true;
     showToast(tr('bankruptToast', { name: p.name }));
     addFeed(tr('bankruptLog', { icon: p.icon, name: p.name, reason, x: mFull(amount) }));
+    flashTile(p.pos, 'toll');
   } else {
     p.cash -= amount;
     if (toPlayer) toPlayer.cash += amount;
     playBeep(260, 0.12, 'sawtooth', 0.08);
     addFeed(tr('payLog', { icon: p.icon, name: p.name, to: toPlayer ? toPlayer.name : tr('bankName'), reason, x: mFull(amount) }));
+    if (!reducedMotion.matches) { flashTile(p.pos, 'toll'); glowToken(p.id); }
   }
   renderAll();
 }
@@ -19492,6 +19910,7 @@ function offerBuy(p, t) {
       t.level = t.type === 'city' ? 1 : 0;
       playBeep(620, 0.1);
       addFeed(tr('aiBuyLog', { icon: p.icon, name: p.name, tile: plainName(t), cost: mFull(openCost) }));
+      renderAll(); flashTile(t.id, 'buy'); glowToken(p.id);
     }
     return Promise.resolve();
   }
@@ -19514,8 +19933,10 @@ function offerBuy(p, t) {
           </div>`;
         }).join('') + `</div>`;
       }
+      const spLine = (t.type === 'city' && citySpecialty()) ? `<div style="font-size:12px;color:#5c6b7f;margin:2px 0 4px;">${esc(tr('buySpecialty', { s: citySpecialty() }))}</div>` : '';
       openModal(tr('buyModalTitle', { tile: plainName(t) }), col, `
         <div>${tr('buyCash', { cash: mFull(p.cash), toll: mFull(t.toll) })}</div>
+        ${spLine}
         ${optsHtml}
         <div class="modal-actions">
           <button class="btn-secondary" id="buyPass">${esc(tr('dontBuyBtn'))}</button>
@@ -19534,6 +19955,7 @@ function offerBuy(p, t) {
         addFeed(tr('buyDoneLog', { icon: p.icon, name: p.name, tile: plainName(t), cost: mFull(cost) }));
         closeModal();
         renderAll();
+        flashTile(t.id, 'buy'); glowToken(p.id);
         resolve();
       };
     };
@@ -19552,6 +19974,7 @@ function offerUpgrade(p, t) {
       t.level = nextLv;
       if (nextLv === 4) showToast(tr('aiUpgradeToast', { name: p.name, tile: plainName(t) }));
       addFeed(tr('aiUpgradeLog', { lv: lvNames[nextLv], icon: p.icon, name: p.name, tile: plainName(t), cost: mFull(cost) }));
+      renderAll(); flashTile(t.id, nextLv === 4 ? 'landmark' : 'upgrade'); glowToken(p.id);
     }
     return Promise.resolve();
   }
@@ -19576,6 +19999,7 @@ function offerUpgrade(p, t) {
       addFeed(tr('buildLog', { lv: lvNames[nextLv], icon: p.icon, name: p.name, tile: plainName(t), cost: mFull(cost) }));
       closeModal();
       renderAll();
+      flashTile(t.id, nextLv === 4 ? 'landmark' : 'upgrade'); glowToken(p.id);
       resolve();
     };
   });
@@ -19598,6 +20022,7 @@ function offerTakeover(p, t, owner) {
       t.owner = p.id;
       showToast(tr('takeoverToastAI', { name: p.name, tile: plainName(t) }));
       addFeed(tr('takeoverLogAI', { icon: p.icon, name: p.name, owner: owner.name, tile: plainName(t), cost: mFull(takeoverCost) }));
+      renderAll(); flashTile(t.id, 'takeover'); glowToken(p.id);
     }
     return Promise.resolve();
   }
@@ -19628,6 +20053,7 @@ function offerTakeover(p, t, owner) {
       addFeed(tr('takeoverLog', { icon: p.icon, name: p.name, tile: plainName(t), cost: mFull(takeoverCost) }));
       closeModal();
       renderAll();
+      flashTile(t.id, 'takeover'); glowToken(p.id);
       resolve();
     };
   });
@@ -19667,6 +20093,7 @@ function onTileClick(idx) {
       addFeed(tr('festivalAppliedLog', { icon: p.icon, name: p.name, tile: plainName(t), mult: t.mult }));
       grantFestivalBonus(p);
       renderAll();
+      flashTile(idx, 'festival'); glowToken(p.id);
       if (!checkGameEnd()) endTurn(state.doubleStreak > 0);
     }
     return;
@@ -19683,8 +20110,10 @@ function onTileClick(idx) {
   if (t.type === 'city' || t.type === 'resort') {
     const ownerStr = t.owner != null && state.players[t.owner] ? `${state.players[t.owner].icon} ${state.players[t.owner].name}` : tr('inspectOwnerNone');
     const col = t.group ? COLOR_GROUPS[t.group].hex : '#009fb7';
+    const spNow = (t.type === 'city' && citySpecialty()) ? `<div>${tr('inspectSpecialty', { s: esc(citySpecialty()) })}</div>` : '';
     openModal(`📍 ${plainName(t)}`, col, `
       <div>${tr('inspectMascot', { m: esc(L(BOARD.mascot)) })}</div>
+      ${spNow}
       <div>${tr('inspectOwner', { o: esc(ownerStr) })}</div>
       <div>${tr('inspectPrice', { x: mFull(t.price) })}</div>
       <div>${tr('inspectToll', { x: mFull(calcTileToll(t)), mult: t.mult > 1 ? esc(tr('inspectFest', { m: t.mult })) : '' })}</div>
@@ -19753,9 +20182,23 @@ document.getElementById('btnNewGame').onclick = () => { pendingSetupChar = null;
 document.getElementById('btnSound').onclick = () => {
   soundOn = !soundOn;
   try { localStorage.setItem('marble_sound', soundOn ? 'on' : 'off'); } catch (_) {}
-  if (soundOn) playBeep(660, .12);
+  if (soundOn) { playBeep(660, .12); if (bgmOn) startBgm(); } else stopBgm();
   document.getElementById('btnSound').textContent = soundOn ? '🔊' : '🔇';
+  updateBgmButton();
 };
+(function bindBgmButton() {
+  const b = document.getElementById('btnBgm');
+  if (!b) return;
+  if (!bgmSupported()) { b.style.display = 'none'; return; }
+  b.title = tr('btnBgmTitle');
+  b.onclick = () => {
+    bgmOn = !bgmOn;
+    try { localStorage.setItem('marble_bgm', bgmOn ? 'on' : 'off'); } catch (_) {}
+    if (bgmOn && soundOn) { startBgm(); playBeep(620, .08, 'triangle', .08); } else stopBgm();
+    updateBgmButton();
+  };
+  updateBgmButton();
+})();
 document.getElementById('btnHistory').onclick = () => {
   const rec = loadRecord();
   const recStr = tr('recordWins', { w: rec.wins, l: rec.losses });
@@ -20133,6 +20576,7 @@ function updateDefBar() {
 // ---------- boot ----------
 document.getElementById('btnSound').textContent = soundOn ? '🔊' : '🔇';
 applyStaticText();
+updateBgmButton();
 applyTilt();
 setCityBoard(currentCity);
 if (state.myChar && !CHAR_MAP[state.myChar]) state.myChar = 'boogi';

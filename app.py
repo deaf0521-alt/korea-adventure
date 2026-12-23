@@ -32,6 +32,11 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
 def index():
     return send_from_directory(ROOT, "index.html")
 
+
+@app.get("/index.html")
+def index_html():
+    return send_from_directory(ROOT, "index.html")
+
 @app.get("/healthz")
 def healthz():
     return jsonify(ok=True, app="korea-adventure")
@@ -197,8 +202,8 @@ LOG = {
                      "🌪️ {icon} {name}: 台風修理費 -{x}！", "🌪️ {icon} {name}: 台风维修费 -{x}！"],
     "buy": ["🏠 {icon} {name}: {tile} 구매 (-{cost})", "🏠 {icon} {name}: Bought {tile} (-{cost})",
             "🏠 {icon} {name}: {tile}購入（-{cost}）", "🏠 {icon} {name}: 购入{tile}（-{cost}）"],
-    "upgrade": ["🏗️ {icon} {name}: {tile} 증축! (-{cost})", "🏗️ {icon} {name}: Upgraded {tile}! (-{cost})",
-                "🏗️ {icon} {name}: {tile}増築！（-{cost}）", "🏗️ {icon} {name}: 扩建{tile}！（-{cost}）"],
+    "upgrade": ["🏗️ {icon} {name}: {tile} 업그레이드! (-{cost})", "🏗️ {icon} {name}: Upgraded {tile}! (-{cost})",
+                "🏗️ {icon} {name}: {tile}アップグレード！（-{cost}）", "🏗️ {icon} {name}: 升级{tile}！（-{cost}）"],
     "takeover": ["⚡ {icon} {name}: {tile} 인수 성공! (-{cost})", "⚡ {icon} {name}: Took over {tile}! (-{cost})",
                  "⚡ {icon} {name}: {tile}買収成功！（-{cost}）", "⚡ {icon} {name}: 成功收购{tile}！（-{cost}）"],
     "toll": ["💸 {icon} {name} → {to} {reason} {x}", "💸 {icon} {name} → {to}: paid {reason} {x}",
