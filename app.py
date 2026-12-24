@@ -1,5 +1,6 @@
 import copy
 import json
+import mimetypes
 import os
 import random
 import sqlite3
@@ -8,6 +9,9 @@ from pathlib import Path
 from flask import Flask, jsonify, request, session, send_from_directory
 
 from city_tiles import CITY_TILES, CITY_NAMES
+
+# 일부 런타임 mimetypes DB에 webp가 없어 octet-stream으로 서빙되는 것을 막는다
+mimetypes.add_type("image/webp", ".webp")
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("DATA_DIR", str(ROOT / "data")))
@@ -36,6 +40,11 @@ def index():
 @app.get("/index.html")
 def index_html():
     return send_from_directory(ROOT, "index.html")
+
+@app.get("/manifest.json")
+def manifest():
+    return send_from_directory(ROOT, "manifest.json", mimetype="application/manifest+json")
+
 
 @app.get("/healthz")
 def healthz():

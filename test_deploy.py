@@ -2,7 +2,7 @@
 """코리아 어드벤처 배포 패키지 자가검증 스크립트.
 
 Flask test client로
-  1) 정적 파일 서빙 (/, /assets/bg_table.png, /chars/boogi.png …)
+  1) 정적 파일 서빙 (/, /assets/bg_table.webp, /chars/boogi.webp, /manifest.json, /assets/og-cover.jpg …)
   2) /api/load, /healthz
   3) 쿠키 기반 사용자 식별 (웹 브라우저 시나리오)
   4) X-User 헤더 기반 식별 (Pickle 런타임/API 클라이언트 시나리오)
@@ -47,22 +47,29 @@ def main():
     check("GET / → 200 text/html", r.status_code == 200 and "text/html" in r.content_type,
           f"{r.status_code} {r.content_type} {len(body)} bytes")
     html = body.decode("utf-8", "replace")
-    check("GET / → index.html 내용", "코리아 어드벤처" in html and "assets/bg_table.png" in html
-          and "chars/boogi.png" in html, f"{len(html)} chars")
+    check("GET / → index.html 내용", "코리아 어드벤처" in html and "assets/bg_table.webp" in html
+          and "chars/boogi.webp" in html, f"{len(html)} chars")
 
-    r = c.get("/assets/bg_table.png")
-    check("GET /assets/bg_table.png → 200 image/png",
-          r.status_code == 200 and r.content_type.startswith("image/png")
-          and r.get_data()[:8] == PNG_MAGIC, f"{r.status_code} {len(r.get_data())} bytes")
+    def is_webp(data):
+        return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
 
-    for fn in ["intro_title.jpg", "intro_title_alt.jpg", "intro_jump.jpg", "intro_dice.jpg"]:
+    r = c.get("/assets/bg_table.webp")
+    check("GET /assets/bg_table.webp → 200 image/webp (≤350KB)",
+          r.status_code == 200 and r.content_type.startswith("image/webp")
+          and is_webp(r.get_data()) and len(r.get_data()) <= 350 * 1024,
+          f"{r.status_code} {len(r.get_data())} bytes")
+
+    for fn in ["intro_title.webp", "intro_title_alt.webp", "intro_jump.webp", "intro_dice.webp"]:
         r = c.get(f"/assets/{fn}")
-        check(f"GET /assets/{fn} → 200 image/jpeg",
-              r.status_code == 200 and r.content_type.startswith("image/jpeg")
-              and r.get_data()[:2] == b"\xff\xd8", f"{r.status_code} {len(r.get_data())} bytes")
+        check(f"GET /assets/{fn} → 200 image/webp",
+              r.status_code == 200 and r.content_type.startswith("image/webp")
+              and is_webp(r.get_data()), f"{r.status_code} {len(r.get_data())} bytes")
+    check("원본 PNG/JPG 미참조(WebP 전환 완료)", "bg_table.png" not in html and "intro_title.jpg" not in html
+          and "chars/boogi.png" not in html and len([f for f in os.listdir(os.path.join(HERE, "chars")) if f.endswith(".png")]) == 0,
+          f"len(html)={len(html)} chars")
     check("index.html v6.0 인트로·데프바·아이템 HUD 포함",
           "introOverlay" in html and "introStartBtn" in html and "defComment" in html
-          and "myBadges" in html and "assets/intro_title.jpg" in html and "cityNavL" in html,
+          and "myBadges" in html and "assets/intro_title.webp" in html and "cityNavL" in html,
           f"{len(html)} chars")
     check("index.html v7.0 호핑 이동·플래시·맛집/특산물 단계 포함",
           "btnBgm" in html and "hop-token" in html
@@ -71,11 +78,27 @@ def main():
           and "별장 🏠" not in html and "빌딩 🏢" not in html and "호텔 🏨" not in html
           and "Villa 🏠" not in html and "Building 🏢" not in html and "Hotel 🏨" not in html,
           f"{len(html)} chars")
-    check("index.html v8.0 BGM 파일 루프 교체(합성 BGM 제거)",
+    check("index.html v8.0 BGM 파일 루프 교체(합성 BGM 제거) + preload=none",
           '<audio id="bgmAudio"' in html and 'src="assets/bgm_adventure.mp3"' in html
-          and 'loop' in html and 'startBgm' in html and 'stopBgm' in html
+          and 'loop' in html and 'preload="none"' in html and 'bgmEnsureLoaded' in html
+          and 'startBgm' in html and 'stopBgm' in html
           and 'bgmPlayStep' not in html and 'bgmTone' not in html and 'BGM_CHORDS' not in html
           and 'BGM_VOLUME = 0.4' in html,
+          f"{len(html)} chars")
+    check("index.html v9.0 SEO·OG·Twitter·PWA·접근성 메타",
+          '<meta name="description"' in html and 'property="og:title"' in html
+          and 'property="og:description"' in html and 'property="og:image"' in html
+          and 'https://korea-adventure.onrender.com/assets/og-cover.jpg' in html
+          and 'property="og:url"' in html and 'property="og:type"' in html
+          and 'name="twitter:card" content="summary_large_image"' in html
+          and 'rel="canonical" href="https://korea-adventure.onrender.com/"' in html
+          and 'name="theme-color"' in html and '<link rel="manifest" href="/manifest.json">' in html
+          and 'user-scalable=no' not in html and 'maximum-scale=1.0' not in html,
+          f"{len(html)} chars")
+    check("index.html v9.0 공유 버튼·온보딩 힌트·lazy 로딩",
+          'toggleShareResult' in html and 'btn-share' in html and 'navigator.share' in html
+          and 'clipboard.writeText' in html and 'onboardHint' in html and 'maybeShowOnboardHint' in html
+          and 'loading="lazy"' in html and 'shareBtn' in html,
           f"{len(html)} chars")
 
     r = c.get("/assets/bgm_adventure.mp3")
@@ -86,15 +109,36 @@ def main():
           and (mp3[:3] == b"ID3" or mp3[:2] in (b"\xff\xfb", b"\xff\xf3")),
           f"{r.status_code} {r.content_type} {len(mp3)} bytes")
 
-    r = c.get("/chars/boogi.png")
-    check("GET /chars/boogi.png → 200 image/png",
-          r.status_code == 200 and r.content_type.startswith("image/png")
-          and r.get_data()[:8] == PNG_MAGIC, f"{r.status_code} {len(r.get_data())} bytes")
+    r = c.get("/chars/boogi.webp")
+    check("GET /chars/boogi.webp → 200 image/webp",
+          r.status_code == 200 and r.content_type.startswith("image/webp")
+          and is_webp(r.get_data()), f"{r.status_code} {len(r.get_data())} bytes")
 
     for fn in sorted(os.listdir(os.path.join(HERE, "chars"))):
         rr = c.get(f"/chars/{fn}")
-        check(f"GET /chars/{fn} → 200", rr.status_code == 200 and rr.get_data()[:8] == PNG_MAGIC,
+        check(f"GET /chars/{fn} → 200 image/webp (≤150KB)",
+              rr.status_code == 200 and rr.content_type.startswith("image/webp")
+              and is_webp(rr.get_data()) and len(rr.get_data()) <= 150 * 1024,
               f"{rr.status_code} {len(rr.get_data())} bytes")
+
+    r = c.get("/manifest.json")
+    try:
+        mf = r.get_json() or {}
+    except Exception:
+        mf = {}
+    check("GET /manifest.json → 200 manifest (PWA 기초)",
+          r.status_code == 200 and "manifest" in r.content_type and mf.get("name") == "코리아 어드벤처"
+          and len(mf.get("icons", [])) == 2, f"{r.status_code} {r.content_type}")
+    r = c.get("/assets/og-cover.jpg")
+    check("GET /assets/og-cover.jpg → 200 image/jpeg (≤200KB)",
+          r.status_code == 200 and r.content_type.startswith("image/jpeg")
+          and r.get_data()[:2] == b"\xff\xd8" and len(r.get_data()) <= 200 * 1024,
+          f"{r.status_code} {len(r.get_data())} bytes")
+    for fn in ["icon-192.png", "icon-512.png"]:
+        r = c.get(f"/assets/{fn}")
+        check(f"GET /assets/{fn} → 200 image/png",
+              r.status_code == 200 and r.content_type.startswith("image/png")
+              and r.get_data()[:8] == PNG_MAGIC, f"{r.status_code} {len(r.get_data())} bytes")
 
     r = c.get("/index.html")
     check("GET /index.html → 200", r.status_code == 200, str(r.status_code))

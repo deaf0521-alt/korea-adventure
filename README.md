@@ -3,6 +3,8 @@
 `mini-apps/busan-marble/`의 v4.0 풀옵션 미니앱을 피클 런타임 없이 일반 웹 서버(Render 등 Linux + Python 3)에
 그대로 올릴 수 있도록 독립 구성한 배포 패키지입니다. 원본 `mini-apps/busan-marble/`은 건드리지 않았습니다.
 
+> **v9.0 경량화·UX 업그레이드** — 캐릭터·배경·인트로 WebP 전환(이미지 9.07MB → 0.78MB), BGM `preload="none"`+첫 터치 로드, SEO/OG/Twitter 메타, PWA manifest, 첫 방문 온보딩 힌트, 게임 종료 「결과 공유하기」 버튼.
+
 > **v6.0 UI 업그레이드 반영** — 오프닝 시네마틱 인트로(켄 번즈 줌·크로스페이드 + 게임 시작/Skip, 상단 🎬 버튼으로 재생),
 > 주요 도시 랜드마크 배지 스트립(가로 스크롤·‹ › 이동·활성 도시 탭 시 도시 정보/보유 현황 모달),
 > 플레이어 HUD 보유 카드·특수 아이템 수량 배지(🏠 도시 / 🏖️ 관광지 / 🎯 미션 / 👼 면제권 / ✈️ 초대권 / 🏝️ 무인도),
@@ -15,9 +17,12 @@ deploy/korea-marble/
 ├── app.py             # Flask 서버 (정적 서빙 + /api/* + SQLite 방 상태 저장)
 ├── city_tiles.py      # 30개 도시 × 32칸 보드 데이터
 ├── index.html         # 프런트엔드 (원본과 동일)
-├── assets/bg_table.png
-├── assets/intro_title.jpg, intro_title_alt.jpg, intro_jump.jpg, intro_dice.jpg  # 오프닝 인트로 일러스트 4종
-├── chars/*.png        # 캐릭터 8종
+├── assets/bg_table.webp
+├── assets/intro_title.webp, intro_title_alt.webp, intro_jump.webp, intro_dice.webp  # 오프닝 인트로 일러스트 4종
+├── assets/og-cover.jpg          # OG/Twitter 카드 1200×630
+├── assets/icon-192.png, icon-512.png  # PWA 아이콘
+├── manifest.json      # PWA 매니페스트
+├── chars/*.webp       # 캐릭터 8종 (원본 PNG 백업: scratch/korea_marble_orig_backup/)
 ├── requirements.txt   # flask, gunicorn
 ├── render.yaml        # Render Blueprint (Web Service, Python 3)
 ├── test_deploy.py     # 자가검증 스크립트 (Flask test client)

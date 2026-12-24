@@ -1,0 +1,17 @@
+{
+  "name": "코리아 어드벤처",
+  "short_name": "코리아 어드벤처",
+  "description": "대한민국 30개 도시를 돌며 맛집·특산물 가게를 짓는 3D 보드게임 — 34종 캐릭터, 4개 언어, AI 대결, 4인 온라인 대전",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a2a4a",
+  "theme_color": "#0a2a4a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

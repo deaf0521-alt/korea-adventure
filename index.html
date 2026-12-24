@@ -2,8 +2,28 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>코리아 어드벤처</title>
+<meta name="description" content="대한민국 30개 도시를 돌며 맛집·특산물 가게를 짓는 3D 보드게임 코리아 어드벤처 — 34종 캐릭터, 4개 언어, AI 대결과 4인 온라인 대전을 무료로 즐겨 보세요!">
+<link rel="canonical" href="https://korea-adventure.onrender.com/">
+<meta name="theme-color" content="#0a2a4a">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코리아 어드벤처">
+<meta property="og:title" content="코리아 어드벤처 — 대한민국 한 바퀴 보드게임">
+<meta property="og:description" content="대한민국 30개 도시를 돌며 맛집·특산물 가게를 짓는 3D 보드게임! 34종 캐릭터 · 4개 언어 · AI 대결 · 4인 온라인 대전">
+<meta property="og:url" content="https://korea-adventure.onrender.com/">
+<meta property="og:image" content="https://korea-adventure.onrender.com/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="코리아 어드벤처 — KOREA ADVENTURE 시네마틱 키 아트">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="코리아 어드벤처 — 대한민국 한 바퀴 보드게임">
+<meta name="twitter:description" content="대한민국 30개 도시를 돌며 맛집·특산물 가게를 짓는 3D 보드게임! 34종 캐릭터 · 4개 언어 · AI 대결 · 4인 온라인 대전">
+<meta name="twitter:image" content="https://korea-adventure.onrender.com/assets/og-cover.jpg">
 <style>
 /*
   Look & Material:
@@ -1123,7 +1143,7 @@ html.tilt-2d .tilt-toggle { background: rgba(15, 181, 174, 0.92); color: #04222a
 
 /* =====================================================================
    v5.0 3D CARTOON VISUAL OVERHAUL ("모두의 마블" golden-cartoon edition)
-   - Sunlit 3D cartoon city table backdrop (assets/bg_table.png)
+   - Sunlit 3D cartoon city table backdrop (assets/bg_table.webp)
    - Gold cartoon title + flag language pills + 3D/2D + sound
    - Glass city selector with 30 landmark icons
    - Wooden bevel 3D board, 3D CSS cube dice, 3D buildings, standee tokens
@@ -1157,7 +1177,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: #0a2a4a url('assets/bg_table.png') center center / cover no-repeat;
+  background: #0a2a4a url('assets/bg_table.webp') center center / cover no-repeat;
 }
 body::after {
   content: '';
@@ -2779,10 +2799,62 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* ===== v9.0 Share result button & first-visit onboarding hint ===== */
+.btn-share {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 13px;
+  border: 2px solid #b9c8dc;
+  background: #eef4fb;
+  color: #17406b;
+  font-family: var(--font-display);
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn-share:active { transform: translateY(1px); }
+.onboard-hint {
+  position: fixed;
+  top: calc(58px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translate(-50%, -12px);
+  width: max-content;
+  max-width: min(92vw, 520px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px 9px 14px;
+  border-radius: 14px;
+  background: rgba(9, 28, 54, 0.92);
+  border: 1.5px solid rgba(255, 214, 102, 0.85);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.onboard-hint.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.onboard-hint .ob-text { flex: 1; min-width: 0; }
+.onboard-hint .ob-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
-<audio id="bgmAudio" src="assets/bgm_adventure.mp3" loop preload="auto" playsinline aria-hidden="true"></audio>
+<audio id="bgmAudio" src="assets/bgm_adventure.mp3" loop preload="none" playsinline aria-hidden="true"></audio>
 <div class="app-shell">
   <header class="hero-bar">
     <div class="brand">
@@ -2916,6 +2988,10 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 </div>
 
 <div class="toast-banner" id="toastBanner"></div>
+<div class="onboard-hint" id="onboardHint" role="status" aria-live="polite">
+  <span class="ob-text" id="onboardText"></span>
+  <button class="ob-close" id="onboardClose" type="button" aria-label="힌트 닫기">✕</button>
+</div>
 
 <!-- Cinematic opening intro -->
 <div class="intro-overlay" id="introOverlay" aria-hidden="true" role="dialog" aria-label="오프닝 인트로">
@@ -17341,6 +17417,12 @@ const I18N = {
   winBanner: ['{icon} {name} 우승!', '{icon} {name} wins!', '{icon} {name} 優勝！', '{icon} {name} 获胜！'],
   againBtn: ['다시 하기', 'Play Again', 'もう一度', '再来一局'],
   newGameBtn: ['새 게임', 'New Game', '新しいゲーム', '新游戏'],
+  shareBtn: ['📤 결과 공유하기', '📤 Share Result', '📤 結果をシェア', '📤 分享结果'],
+  shareTitle: ['코리아 어드벤처', 'Korea Adventure', 'コリア・アドベンチャー', '韩国大冒险'],
+  shareText: ['🎲 코리아 어드벤처에서 {name} 우승! 나도 도전해 보기 → {url}', '🎲 {name} won Korea Adventure! Try it yourself → {url}', '🎲 コリア・アドベンチャーで{name}が優勝！私も挑戦 → {url}', '🎲 {name}在韩国大冒险中获胜！快来挑战 → {url}'],
+  shareCopied: ['결과를 복사했어요! 붙여넣기로 공유해 보세요', 'Result copied! Paste it anywhere to share.', '結果をコピーしました！貼り付けてシェアしよう', '已复制结果！粘贴即可分享'],
+  onboardHint: ['💡 주사위를 굴려 이동하고, 내 땅에 맛집·특산물 가게를 지어 보세요!', '💡 Roll the dice to move, then build eateries & shops on your land!', '💡 サイコロを振って移動し、自分の土地にグルメ・特産品店を建てよう！', '💡 掷骰子移动，在自家土地上开美食店和特产店吧！'],
+  onboardClose: ['힌트 닫기', 'Close hint', 'ヒントを閉じる', '关闭提示'],
   setupTitle: ['🎲 새 게임 설정', '🎲 New Game Setup', '🎲 新ゲーム設定', '🎲 新游戏设置'],
   setupMode: ['플레이 방식', 'Play Mode', 'プレイ方法', '游戏方式'],
   modeOnline: ['🌐 4인 멀티', '🌐 4P Online', '🌐 4人マルチ', '🌐 4人联机'],
@@ -17547,49 +17629,49 @@ const I18N = {
 
 // ---------- 34 playable characters: 8 3D PNG + 26 city official mascots (all 30 cities covered) ----------
 const CHARS = [
-  { id: "boogi", img: "chars/boogi.png", emoji: null, color: null, icon: "🐦", grade: "SSR",
+  { id: "boogi", img: "chars/boogi.webp", emoji: null, color: null, icon: "🐦", grade: "SSR",
     short: ["부기", "Bugi", "プギ", "布吉"],
     name: ["부산시 부기", "Busan's Bugi", "釜山のプギ", "釜山的布吉"],
     area: ["부산광역시", "Busan", "釜山広域市", "釜山广域市"],
     skill: ["부산역·출발지 보너스 +5만", "Start tile bonus +50K", "出発マスボーナス +5万", "起点格奖励 +5万"],
     passive: { startBonus: 5 } },
-  { id: "bukangi", img: "chars/bukangi.png", emoji: null, color: null, icon: "🦈", grade: "SSR",
+  { id: "bukangi", img: "chars/bukangi.webp", emoji: null, color: null, icon: "🦈", grade: "SSR",
     short: ["부캉이", "Bukangi", "ブカンイ", "布坎吉"],
     name: ["부산 북항 부캉이", "Bukangi of Busan North Port", "釜山北港のブカンイ", "釜山北港的布坎吉"],
     area: ["부산 북항", "Busan North Port", "釜山北港", "釜山北港"],
     skill: ["더블 시 +10만 보너스", "+100K bonus on doubles", "ダブル時に+10万ボーナス", "双骰时+10万奖励"],
     passive: { doubleBonus: 10 } },
-  { id: "sunny", img: "chars/sunny.png", emoji: null, color: null, icon: "☀️", grade: "SSR",
+  { id: "sunny", img: "chars/sunny.webp", emoji: null, color: null, icon: "☀️", grade: "SSR",
     short: ["써니", "Sunny", "サニー", "桑尼"],
     name: ["해운대 써니", "Haeundae Sunny", "海雲台サニー", "海云台桑尼"],
     area: ["해운대구", "Haeundae-gu", "海雲台区", "海云台区"],
     skill: ["바다·해변 통행료 +25%", "+25% toll on sea & beach spots", "海・海辺の通行料 +25%", "海滨景点通行费 +25%"],
     passive: { seaTollMult: 1.25 } },
-  { id: "mori", img: "chars/mori.png", emoji: null, color: null, icon: "🌊", grade: "SR",
+  { id: "mori", img: "chars/mori.webp", emoji: null, color: null, icon: "🌊", grade: "SR",
     short: ["모리", "Mori", "モリ", "莫里"],
     name: ["수영구 모리", "Suyeong Mori", "水営モリ", "水营莫里"],
     area: ["수영구", "Suyeong-gu", "水営区", "水营区"],
     skill: ["축제 개최 시 +15만 지원금", "+150K grant on festival", "お祭り開催時に+15万支援金", "举办庆典时+15万补贴"],
     passive: { festivalBonus: 15 } },
-  { id: "jagalchi", img: "chars/jagalchi.png", emoji: null, color: null, icon: "🐟", grade: "SR",
+  { id: "jagalchi", img: "chars/jagalchi.webp", emoji: null, color: null, icon: "🐟", grade: "SR",
     short: ["아지매", "Ajimae", "アジメ", "阿姨"],
     name: ["자갈치 아지매", "Jagalchi Ajimae", "チャガルチのアジメ", "扎嘎其阿姨"],
     area: ["중구", "Jung-gu", "中区", "中区"],
     skill: ["인수 비용 15% 할인", "15% off takeover cost", "買収費用 15% 割引", "收购费用15%折扣"],
     passive: { takeoverMult: 0.85 } },
-  { id: "haechi", img: "chars/haechi.png", emoji: null, color: null, icon: "🦁", grade: "SSR",
+  { id: "haechi", img: "chars/haechi.webp", emoji: null, color: null, icon: "🦁", grade: "SSR",
     short: ["해치", "Haechi", "ヘチ", "獬豸"],
     name: ["서울 해치", "Seoul Haechi", "ソウルのヘチ", "首尔的獬豸"],
     area: ["서울", "Seoul", "ソウル", "首尔"],
     skill: ["수도·랜드마크 건설비 15% 할인", "15% off build & landmark cost", "首都・ランドマーク建設費 15%割引", "首都·地标建设费15%折扣"],
     passive: { buildMult: 0.85 } },
-  { id: "kkumdori", img: "chars/kkumdori.png", emoji: null, color: null, icon: "🌟", grade: "SSR",
+  { id: "kkumdori", img: "chars/kkumdori.webp", emoji: null, color: null, icon: "🌟", grade: "SSR",
     short: ["꿈돌이", "Kkumdori", "クムドリ", "梦想小子"],
     name: ["대전 꿈돌이", "Daejeon Kkumdori", "大田のクムドリ", "大田的梦想小子"],
     area: ["대전", "Daejeon", "大田", "大田"],
     skill: ["황금열쇠·찬스 보너스 +20만", "+200K on Golden Key cash rewards", "金の鍵・チャンスボーナス +20万", "黄金钥匙·机会奖励 +20万"],
     passive: { chanceBonus: 20 } },
-  { id: "dodalssu", img: "chars/dodalssu.png", emoji: null, color: null, icon: "🍎", grade: "SR",
+  { id: "dodalssu", img: "chars/dodalssu.webp", emoji: null, color: null, icon: "🍎", grade: "SR",
     short: ["도달쑤", "Dodalssu", "ドダルス", "道达苏"],
     name: ["대구 도달쑤", "Daegu Dodalssu", "大邱のドダルス", "大邱的道达苏"],
     area: ["대구", "Daegu", "大邱", "大邱"],
@@ -17851,17 +17933,23 @@ function playBeep(freq, dur = 0.08, type = 'sine', vol = 0.12) {
 let bgmOn = true;
 try { bgmOn = localStorage.getItem('marble_bgm') !== 'off'; } catch (_) {}
 const BGM_VOLUME = 0.4; // 효과음을 덮지 않는 배경음악 기본 음량
-const BGM = { el: null, fadeTimer: null, init: false };
+const BGM = { el: null, fadeTimer: null, init: false, loaded: false };
 function bgmSupported() { try { return typeof Audio === 'function' && !!document.getElementById('bgmAudio'); } catch (_) { return false; } }
 function bgmEl() {
   if (BGM.el) return BGM.el;
   const el = document.getElementById('bgmAudio');
   if (!el) return null;
   el.loop = true;
-  el.preload = 'auto';
   BGM.el = el;
   if (!BGM.init) { BGM.init = true; try { el.volume = BGM_VOLUME; } catch (_) {} }
   return el;
+}
+// v9.0: preload="none" — MP3는 첫 사용자 터치/클릭 때에만 내려받는다
+function bgmEnsureLoaded(el) {
+  if (!el || BGM.loaded) return;
+  BGM.loaded = true;
+  // load()로 먼저 받으면 바로 뒤 play() 요청과 겹쳐 첫 요청이 중단되므로, preload만 켜고 play()가 로드·재생을 함께 맡는다
+  try { el.preload = 'auto'; } catch (_) {}
 }
 function bgmCancelFade() {
   if (BGM.fadeTimer) { clearInterval(BGM.fadeTimer); BGM.fadeTimer = null; }
@@ -17889,6 +17977,7 @@ function startBgm() {
     if (!soundOn || !bgmOn) return;
     const el = bgmEl(); if (!el) return;
     el.loop = true;
+    bgmEnsureLoaded(el);
     if (!el.paused && !el.ended) {
       if (Math.abs(el.volume - BGM_VOLUME) > 0.01) bgmFade(BGM_VOLUME, 180);
       return;
@@ -18490,6 +18579,51 @@ function showToast(msg, ms = 1500) {
   el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), ms);
 }
+// ================= v9.0 Result share (Muse) & first-visit onboarding hint =================
+const SHARE_URL = 'https://korea-adventure.onrender.com/';
+function toggleShareResult(winnerName) {
+  const name = String(winnerName || state.winnerName || '').trim();
+  const text = tr('shareText', { name: name, url: SHARE_URL });
+  const title = tr('shareTitle');
+  if (navigator.share) {
+    try { navigator.share({ title: title, text: text, url: SHARE_URL }).catch(() => {}); } catch (_) {}
+    return;
+  }
+  const done = () => showToast(tr('shareCopied'), 2400);
+  const legacyCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) done(); else showToast(text, 3200);
+    } catch (_) { showToast(text, 3200); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(legacyCopy);
+  } else legacyCopy();
+}
+let onboardTimer = null;
+function hideOnboardHint(markSeen) {
+  const el = document.getElementById('onboardHint');
+  if (el) el.classList.remove('show');
+  if (onboardTimer) { clearTimeout(onboardTimer); onboardTimer = null; }
+  if (markSeen) { try { localStorage.setItem('marble_onboard_v1', '1'); } catch (_) {} }
+}
+function maybeShowOnboardHint(delay) {
+  try { if (localStorage.getItem('marble_onboard_v1') === '1') return; } catch (_) {}
+  setTimeout(() => {
+    try { if (localStorage.getItem('marble_onboard_v1') === '1') return; } catch (_) {}
+    const el = document.getElementById('onboardHint');
+    const tx = document.getElementById('onboardText');
+    if (!el || !tx) return;
+    tx.textContent = tr('onboardHint');
+    el.classList.add('show');
+    onboardTimer = setTimeout(() => hideOnboardHint(true), 7000);
+  }, delay == null ? 0 : delay);
+}
 function addFeed(msg) {
   const list = document.getElementById('feedList');
   const item = document.createElement('div');
@@ -18567,7 +18701,7 @@ function salaryFor(p) { return Math.round(30 * (pvNum(p, 'salaryMult', 1) || 1))
 function taxMultFor(p) { return pvNum(p, 'taxMult', 1) || 1; }
 function charAvatarHtml(c) {
   if (!c) return '';
-  if (c.img) return `<img src="${c.img}" alt="${esc(L(c.name))}">`;
+  if (c.img) return `<img src="${c.img}" alt="${esc(L(c.name))}" decoding="async">`;
   return `<span class="emoji-avatar" style="background:${c.color || '#0c243c'}">${c.emoji || c.icon || '⭐'}</span>`;
 }
 function pAvatarHtml(p) {
@@ -19009,6 +19143,7 @@ function endGame(winner, reason) {
       ${state.players.map(p => `<div style="display:flex;justify-content:space-between;margin:4px 0;"><span>${p.icon} ${esc(p.name)}</span><b>${p.bankrupt ? tr('statusBankrupt') : mFull(calcTotalAssets(p))}</b></div>`).join('')}
     </div>
     <div class="modal-actions">
+      <button class="btn-share" type="button" data-name="${esc((winner && winner.name) || '')}" onclick="toggleShareResult(this.dataset.name)">${esc(tr('shareBtn'))}</button>
       <button class="btn-primary" onclick="closeModal();openSetupModal();">${esc(tr('againBtn'))}</button>
     </div>
   `);
@@ -19034,7 +19169,7 @@ function closeModal() {
 
 function charOptionHtml(c, active) {
   const av = c.img
-    ? `<img src="${c.img}" alt="${esc(L(c.name))}">`
+    ? `<img src="${c.img}" alt="${esc(L(c.name))}" loading="lazy" decoding="async">`
     : `<span class="emoji-avatar char-emoji" style="background:${c.color || '#0c243c'}">${c.emoji || c.icon}</span>`;
   return `<button class="char-opt ${active ? 'active' : ''}" data-char="${c.id}">
       ${av}
@@ -19254,7 +19389,10 @@ function applyOnlineState(d) {
     openModal(tr('endTitle'), '#f5b727', `
       <div style="text-align:center;font-size:18px;font-weight:800;">${esc(tr('winBanner', { icon: st.winner.icon, name: st.winner.name }))}</div>
       <div style="text-align:center;color:#ff4757;font-weight:700;">${esc(st.winner.reason)}</div>
-      <div class="modal-actions"><button class="btn-primary" onclick="closeModal();openSetupModal();">${esc(tr('newGameBtn'))}</button></div>
+      <div class="modal-actions">
+        <button class="btn-share" type="button" data-name="${esc((st.winner && st.winner.name) || '')}" onclick="toggleShareResult(this.dataset.name)">${esc(tr('shareBtn'))}</button>
+        <button class="btn-primary" onclick="closeModal();openSetupModal();">${esc(tr('newGameBtn'))}</button>
+      </div>
     `);
   } else {
     handleOnlinePending(st);
@@ -20168,7 +20306,7 @@ function pickFromDex(id) {
 document.getElementById('btnChars').onclick = () => {
   const charCard = (c, is3d) => {
     const av = c.img
-      ? `<img class="dex-img" src="${c.img}" alt="${esc(L(c.name))}">`
+      ? `<img class="dex-img" src="${c.img}" alt="${esc(L(c.name))}" loading="lazy" decoding="async">`
       : `<span class="emoji-avatar dex-emoji" style="background:${c.color || '#0c243c'}">${c.emoji || c.icon}</span>`;
     return `<button class="dex-char ${is3d ? 'is-3d' : ''}" data-dexchar="${c.id}" onclick="pickFromDex('${c.id}')">
       ${av}
@@ -20209,10 +20347,10 @@ document.getElementById('btnRules').onclick = () => {
 //        (fast Ken Burns cuts inspired by the Muse 12s reference clip)
 // =====================================================================
 const INTRO_SLIDES = [
-  { src: 'assets/intro_title.jpg', kb: 'kb1', capKey: 'introCap1' },
-  { src: 'assets/intro_jump.jpg', kb: 'kb2', capKey: 'introCap2' },
-  { src: 'assets/intro_dice.jpg', kb: 'kb3', capKey: 'introCap3' },
-  { src: 'assets/intro_title_alt.jpg', kb: 'kb4', capKey: 'introCap4' }
+  { src: 'assets/intro_title.webp', kb: 'kb1', capKey: 'introCap1' },
+  { src: 'assets/intro_jump.webp', kb: 'kb2', capKey: 'introCap2' },
+  { src: 'assets/intro_dice.webp', kb: 'kb3', capKey: 'introCap3' },
+  { src: 'assets/intro_title_alt.webp', kb: 'kb4', capKey: 'introCap4' }
 ];
 const INTRO_MS = 2600;
 let introIdx = 0;
@@ -20233,6 +20371,8 @@ function buildIntro() {
     img.src = s.src;
     img.alt = '';
     img.draggable = false;
+    img.loading = i === 0 ? 'eager' : 'lazy';
+    img.decoding = 'async';
     d.appendChild(img);
     stage.appendChild(d);
     const dot = document.createElement('button');
@@ -20329,6 +20469,7 @@ function closeIntro() {
   try { sessionStorage.setItem('marble_intro_played', '1'); } catch (_) {}
   playBeep(660, 0.08);
   setTimeout(() => playBeep(880, 0.12), 90);
+  maybeShowOnboardHint(650);
 }
 
 (function initIntroListeners() {
@@ -20538,6 +20679,15 @@ if (typeof window !== 'undefined' && window.addEventListener) {
   let seen = false;
   try { seen = sessionStorage.getItem('marble_intro_played') === '1'; } catch (_) {}
   if (!seen) setTimeout(openIntro, 140);
+  else maybeShowOnboardHint(500);
+})();
+(function bindOnboardClose() {
+  const obc = document.getElementById('onboardClose');
+  if (obc) {
+    obc.title = tr('onboardClose');
+    obc.setAttribute('aria-label', tr('onboardClose'));
+    obc.onclick = () => hideOnboardHint(true);
+  }
 })();
 
 </script>
