@@ -64,13 +64,27 @@ def main():
           "introOverlay" in html and "introStartBtn" in html and "defComment" in html
           and "myBadges" in html and "assets/intro_title.jpg" in html and "cityNavL" in html,
           f"{len(html)} chars")
-    check("index.html v7.0 모험 BGM·호핑 이동·플래시·맛집/특산물 단계 포함",
-          "btnBgm" in html and "startBgm" in html and "bgmPlayStep" in html and "hop-token" in html
+    check("index.html v7.0 호핑 이동·플래시·맛집/특산물 단계 포함",
+          "btnBgm" in html and "hop-token" in html
           and "hopPlayerTo" in html and "flashTile" in html and "CITY_SPECIALTIES" in html
           and "맛집 🍜" in html and "특산물 가게 🛍️" in html and "명물 본점 🏪" in html
           and "별장 🏠" not in html and "빌딩 🏢" not in html and "호텔 🏨" not in html
           and "Villa 🏠" not in html and "Building 🏢" not in html and "Hotel 🏨" not in html,
           f"{len(html)} chars")
+    check("index.html v8.0 BGM 파일 루프 교체(합성 BGM 제거)",
+          '<audio id="bgmAudio"' in html and 'src="assets/bgm_adventure.mp3"' in html
+          and 'loop' in html and 'startBgm' in html and 'stopBgm' in html
+          and 'bgmPlayStep' not in html and 'bgmTone' not in html and 'BGM_CHORDS' not in html
+          and 'BGM_VOLUME = 0.4' in html,
+          f"{len(html)} chars")
+
+    r = c.get("/assets/bgm_adventure.mp3")
+    mp3 = r.get_data()
+    check("GET /assets/bgm_adventure.mp3 → 200 audio/mpeg (≤1.1MB)",
+          r.status_code == 200 and r.content_type.startswith("audio/mpeg")
+          and len(mp3) > 500000 and len(mp3) <= 1100000
+          and (mp3[:3] == b"ID3" or mp3[:2] in (b"\xff\xfb", b"\xff\xf3")),
+          f"{r.status_code} {r.content_type} {len(mp3)} bytes")
 
     r = c.get("/chars/boogi.png")
     check("GET /chars/boogi.png → 200 image/png",

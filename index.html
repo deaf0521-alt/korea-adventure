@@ -2782,6 +2782,7 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 </style>
 </head>
 <body>
+<audio id="bgmAudio" src="assets/bgm_adventure.mp3" loop preload="auto" playsinline aria-hidden="true"></audio>
 <div class="app-shell">
   <header class="hero-bar">
     <div class="brand">
@@ -17846,132 +17847,74 @@ function playBeep(freq, dur = 0.08, type = 'sine', vol = 0.12) {
   } catch (_) {}
 }
 
-// ================= v7.0 Adventure BGM (Web Audio API · no external files) =================
+// ================= v8.0 Adventure BGM (looping MP3 file · assets/bgm_adventure.mp3) =================
 let bgmOn = true;
 try { bgmOn = localStorage.getItem('marble_bgm') !== 'off'; } catch (_) {}
-const BGM = { playing: false, timer: null, step: 0, nextT: 0, master: null, noise: null, tempo: 118 };
-const BGM_MELODY = [
-  78, 81, 83, 81, 78, 76, 74, 0,
-  71, 74, 78, 76, 74, 71, 69, 0,
-  74, 79, 81, 83, 86, 83, 81, 79,
-  81, 78, 76, 73, 76, 78, 76, 0
-];
-const BGM_CHORDS = [
-  { bass: 38, tones: [62, 66, 69, 74] },  // D
-  { bass: 35, tones: [59, 62, 66, 71] },  // Bm
-  { bass: 43, tones: [55, 59, 62, 67] },  // G
-  { bass: 45, tones: [57, 61, 64, 69] }   // A
-];
-const BGM_STEP = 60 / 118 / 2; // eighth note at 118 BPM
-function bgmSupported() { try { return !!(window.AudioContext || window.webkitAudioContext); } catch (_) { return false; } }
-function bgmMidi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-function bgmEnsure() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    if (!BGM.master) {
-      BGM.master = audioCtx.createGain();
-      BGM.master.gain.value = 0.5;
-      BGM.master.connect(audioCtx.destination);
-    }
-    if (!BGM.noise) {
-      const len = Math.floor(audioCtx.sampleRate * 0.25);
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      BGM.noise = buf;
-    }
-    return audioCtx;
-  } catch (_) { return null; }
+const BGM_VOLUME = 0.4; // 효과음을 덮지 않는 배경음악 기본 음량
+const BGM = { el: null, fadeTimer: null, init: false };
+function bgmSupported() { try { return typeof Audio === 'function' && !!document.getElementById('bgmAudio'); } catch (_) { return false; } }
+function bgmEl() {
+  if (BGM.el) return BGM.el;
+  const el = document.getElementById('bgmAudio');
+  if (!el) return null;
+  el.loop = true;
+  el.preload = 'auto';
+  BGM.el = el;
+  if (!BGM.init) { BGM.init = true; try { el.volume = BGM_VOLUME; } catch (_) {} }
+  return el;
 }
-function bgmTone(t, midi, dur, type, vol, opts) {
-  try {
-    const ctx = audioCtx; if (!ctx || !BGM.master) return;
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type || 'triangle';
-    o.frequency.setValueAtTime(bgmMidi(midi), t);
-    const atk = (opts && opts.atk) || 0.012;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + atk);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g);
-    if (opts && opts.cutoff) {
-      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(opts.cutoff, t);
-      g.connect(f); f.connect(BGM.master);
-    } else g.connect(BGM.master);
-    o.start(t); o.stop(t + dur + 0.02);
-    o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (_) {} };
-  } catch (_) {}
+function bgmCancelFade() {
+  if (BGM.fadeTimer) { clearInterval(BGM.fadeTimer); BGM.fadeTimer = null; }
 }
-function bgmDrum(t, kind) {
-  try {
-    const ctx = audioCtx; if (!ctx || !BGM.master) return;
-    if (kind === 'kick') {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(130, t);
-      o.frequency.exponentialRampToValueAtTime(46, t + 0.13);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.1, t + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      o.connect(g); g.connect(BGM.master);
-      o.start(t); o.stop(t + 0.18);
-      o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (_) {} };
-    } else if (BGM.noise) {
-      const src = ctx.createBufferSource(); src.buffer = BGM.noise;
-      const g = ctx.createGain(), f = ctx.createBiquadFilter();
-      f.type = 'highpass'; f.frequency.setValueAtTime(kind === 'hat' ? 5200 : 1600, t);
-      g.gain.setValueAtTime(kind === 'hat' ? 0.02 : 0.036, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + (kind === 'hat' ? 0.035 : 0.09));
-      src.connect(f); f.connect(g); g.connect(BGM.master);
-      src.start(t); src.stop(t + 0.12);
-      src.onended = () => { try { src.disconnect(); f.disconnect(); g.disconnect(); } catch (_) {} };
-    }
-  } catch (_) {}
+function bgmSetVolume(v) {
+  const el = bgmEl(); if (!el) return;
+  try { el.volume = Math.max(0, Math.min(1, v)); } catch (_) {}
 }
-function bgmPlayStep(step, t) {
-  const s = step % 32;
-  const bar = Math.floor(s / 8);
-  const inBar = s % 8;
-  const ch = BGM_CHORDS[bar];
-  if (inBar % 2 === 0) bgmTone(t, ch.bass + (inBar === 4 ? 7 : 0), 0.26, 'triangle', 0.115, { atk: 0.008 });
-  const arp = [0, 1, 2, 3, 2, 1, 2, 1][inBar];
-  bgmTone(t, ch.tones[arp], 0.2, 'triangle', 0.048, { atk: 0.006 });
-  const mel = BGM_MELODY[s];
-  if (mel) bgmTone(t, mel, 0.3, 'square', 0.026, { atk: 0.01, cutoff: 2400 });
-  if (inBar === 0) ch.tones.forEach(n => bgmTone(t, n - 12, BGM_STEP * 8 * 0.95, 'sawtooth', 0.016, { atk: 0.35, cutoff: 780 }));
-  if (inBar === 0 || inBar === 4) bgmDrum(t, 'kick');
-  if (inBar % 2 === 1) bgmDrum(t, 'hat');
-  if (inBar === 2 || inBar === 6) bgmDrum(t, 'snare');
-}
-function bgmSchedule() {
-  if (!BGM.playing || !audioCtx || !BGM.master) return;
-  try {
-    const now = audioCtx.currentTime;
-    if (BGM.nextT < now - 0.2) BGM.nextT = now + 0.05;
-    let guard = 0;
-    while (BGM.nextT < now + 0.22 && guard++ < 16) {
-      bgmPlayStep(BGM.step, BGM.nextT);
-      BGM.step = (BGM.step + 1) % 32;
-      BGM.nextT += BGM_STEP;
-    }
-  } catch (_) {}
+function bgmFade(to, ms, done) {
+  const el = bgmEl(); if (!el) { if (done) done(); return; }
+  bgmCancelFade();
+  let from = BGM_VOLUME;
+  try { from = isFinite(el.volume) ? el.volume : BGM_VOLUME; } catch (_) {}
+  if (!ms || ms <= 0 || Math.abs(from - to) < 0.005) { bgmSetVolume(to); if (done) done(); return; }
+  const steps = Math.max(1, Math.round(ms / 30));
+  let i = 0;
+  BGM.fadeTimer = setInterval(() => {
+    i++;
+    bgmSetVolume(from + (to - from) * (i / steps));
+    if (i >= steps) { bgmCancelFade(); if (done) done(); }
+  }, 30);
 }
 function startBgm() {
   try {
-    if (BGM.playing || !soundOn || !bgmOn) return;
-    if (!bgmEnsure()) return;
-    BGM.playing = true;
-    BGM.nextT = audioCtx.currentTime + 0.08;
-    BGM.timer = setInterval(bgmSchedule, 60);
-    bgmSchedule();
+    if (!soundOn || !bgmOn) return;
+    const el = bgmEl(); if (!el) return;
+    el.loop = true;
+    if (!el.paused && !el.ended) {
+      if (Math.abs(el.volume - BGM_VOLUME) > 0.01) bgmFade(BGM_VOLUME, 180);
+      return;
+    }
+    bgmCancelFade();
+    bgmSetVolume(0);
+    const p = el.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+    bgmFade(BGM_VOLUME, 480);
   } catch (_) {}
 }
-function stopBgm() {
-  BGM.playing = false;
-  if (BGM.timer) { clearInterval(BGM.timer); BGM.timer = null; }
+function stopBgm(immediate) {
+  try {
+    const el = bgmEl(); if (!el) return;
+    bgmCancelFade();
+    if (el.paused) { bgmSetVolume(BGM_VOLUME); return; }
+    if (immediate) {
+      try { el.pause(); } catch (_) {}
+      bgmSetVolume(BGM_VOLUME);
+      return;
+    }
+    bgmFade(0, 200, () => {
+      try { el.pause(); } catch (_) {}
+      bgmSetVolume(BGM_VOLUME);
+    });
+  } catch (_) {}
 }
 function updateBgmButton() {
   const b = document.getElementById('btnBgm');
@@ -17981,12 +17924,14 @@ function updateBgmButton() {
   b.setAttribute('aria-pressed', active ? 'true' : 'false');
 }
 function unlockAdventureAudio() {
-  if (soundOn && bgmOn) startBgm();
+  if (!soundOn || !bgmOn) return;
+  const el = bgmEl(); if (el && !el.paused && !el.ended) return;
+  startBgm();
 }
 try {
   ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, unlockAdventureAudio, { passive: true }));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopBgm();
+    if (document.hidden) stopBgm(true);
     else if (soundOn && bgmOn) startBgm();
   });
 } catch (_) {}
@@ -20577,6 +20522,7 @@ function updateDefBar() {
 document.getElementById('btnSound').textContent = soundOn ? '🔊' : '🔇';
 applyStaticText();
 updateBgmButton();
+bgmEl();
 applyTilt();
 setCityBoard(currentCity);
 if (state.myChar && !CHAR_MAP[state.myChar]) state.myChar = 'boogi';
