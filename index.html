@@ -936,7 +936,7 @@ html[lang="en"] .tile-name {
 html[lang="en"] .tile-bar { font-size: 6.5px; letter-spacing: -0.1px; }
 html[lang="ja"] .tile-name, html[lang="zh"] .tile-name { letter-spacing: -0.3px; }
 
-/* ================= FULL-OPTION UPGRADE (3D tilt / gauge / 34 chars / rounds / bail) ================= */
+/* ================= FULL-OPTION UPGRADE (3D tilt / 34 chars / rounds / bail) ================= */
 :root { --tilt: 19deg; --tilt-scale: 0.94; }
 
 .board-stage {
@@ -990,62 +990,6 @@ html.tilt-2d .board-stage .board-wrap {
 .tilt-toggle:active { transform: scale(0.95); }
 html.tilt-2d .tilt-toggle { background: rgba(15, 181, 174, 0.92); color: #04222a; border-color: #6ff0e6; }
 
-/* Dice gauge */
-.gauge-wrap { width: 100%; display: none; flex-direction: column; align-items: center; gap: 2px; }
-.gauge-wrap.show { display: flex; }
-.gauge-track {
-  position: relative;
-  width: 100%;
-  max-width: 230px;
-  height: 20px;
-  border-radius: 999px;
-  overflow: hidden;
-  display: flex;
-  border: 1.5px solid #b9a77c;
-  background: #e8e0cc;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
-}
-.gauge-zone {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 9px;
-  font-weight: 900;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-shadow: 0 1px 1px rgba(0,0,0,0.35);
-}
-.gz-low  { width: 32%; background: linear-gradient(90deg, #38bdf8, #0284c7); }
-.gz-mid  { width: 32%; background: linear-gradient(90deg, #4ade80, #16a34a); }
-.gz-gold { width: 10%; background: linear-gradient(90deg, #fde047, #f59e0b); color: #78350f; text-shadow: none; }
-.gz-high { width: 26%; background: linear-gradient(90deg, #fb923c, #ef4444); }
-.gauge-marker {
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  width: 4px;
-  left: 0%;
-  transform: translateX(-50%);
-  background: #0f172a;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1.5px #fff, 0 0 8px rgba(0,0,0,0.65);
-  z-index: 3;
-}
-.gauge-hint { font-size: 9px; font-weight: 700; color: #0e4f73; line-height: 1.2; text-align: center; }
-
-.dice-buttons {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.pill-btn.gauge-btn.active {
-  background: linear-gradient(135deg, #fde047, #f59e0b) !important;
-  border-color: #fff !important;
-  color: #451a03 !important;
-}
 .bail-btn {
   min-height: 30px;
   padding: 0 12px;
@@ -1138,7 +1082,6 @@ html.tilt-2d .tilt-toggle { background: rgba(15, 181, 174, 0.92); color: #04222a
   .dice-stage { gap: 4px; margin: 2px 0; }
   .center-log { font-size: 10.5px; min-height: 28px; padding: 4px 6px; }
   .roll-btn { min-height: 40px; padding: 0 16px; font-size: 15px; }
-  .gauge-track { height: 18px; }
 }
 
 /* =====================================================================
@@ -1877,33 +1820,6 @@ html.tilt-2d .board-stage .board-wrap {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
 }
 
-/* Dice gauge bar (inside arena) */
-.gauge-wrap { width: 100%; align-items: center; gap: 2px; }
-.gauge-track {
-  max-width: 220px;
-  height: 17px;
-  border: 1.5px solid #ffffff;
-  border-radius: 999px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26), inset 0 1px 3px rgba(0, 0, 0, 0.25);
-}
-.gauge-zone { font-size: 8px; }
-.gauge-marker {
-  width: 4px;
-  background: #0f172a;
-  box-shadow: 0 0 0 1.5px #ffe066, 0 0 8px rgba(255, 214, 64, 0.9);
-}
-.gauge-hint {
-  font-size: 8.5px;
-  font-weight: 700;
-  color: #0b3a6e;
-  line-height: 1.2;
-  background: rgba(255, 255, 255, 0.72);
-  padding: 1px 6px;
-  border-radius: 6px;
-  max-width: 96%;
-  text-align: center;
-}
-
 /* Action buttons in the arena */
 .dice-buttons { gap: 4px; width: 100%; }
 .roll-btn {
@@ -1922,25 +1838,6 @@ html.tilt-2d .board-stage .board-wrap {
   box-shadow: 0 1px 0 #9c1027, 0 3px 8px rgba(160, 20, 40, 0.4);
 }
 .roll-btn:disabled { box-shadow: none; opacity: 0.5; }
-#btnRealDice, #btnGauge {
-  min-height: 30px !important;
-  padding: 0 9px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 800;
-  background: linear-gradient(180deg, #2f66a8, #143d74) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.62) !important;
-  color: #ffffff;
-  box-shadow: 0 2px 0 rgba(6, 24, 50, 0.62), 0 3px 6px rgba(0, 0, 0, 0.25);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
-}
-#btnGauge.active {
-  background: linear-gradient(180deg, #ffe066, #f59e0b) !important;
-  border-color: #ffffff !important;
-  color: #451a03 !important;
-  text-shadow: none;
-}
-#btnRealDice:disabled, #btnGauge:disabled { opacity: 0.5; }
 .bail-btn {
   min-height: 28px;
   padding: 0 10px;
@@ -2723,11 +2620,6 @@ html.intro-open, html.intro-open body { overflow: hidden; }
 
 <style>
 /* Movement and focus feedback */
-.board-center {
-  background-image: linear-gradient(180deg, rgba(220,235,247,.92) 0%, rgba(184,209,230,.76) 48%, rgba(116,158,192,.72) 100%), url("assets/arena-skyline.svg") !important;
-  background-size: cover !important;
-  background-position: center bottom !important;
-}
 .die-scene { filter: drop-shadow(0 5px 4px #102b4855); }
 .roll-btn { box-shadow: inset 0 1px 0 #ffffff66, 0 3px 0 #123f67, 0 5px 12px #123f6744; }
 .roll-btn:active:not(:disabled) { transform: translateY(2px); }
@@ -2858,14 +2750,278 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
   .board-stage { width: min(100%, calc(100dvh - 190px - env(safe-area-inset-bottom)), 820px); }
 }
 .board-stage .board-grid { transition: scale .35s ease; }
-.arrival-card { position: fixed; left: 50%; top: 9%; translate: -50% 0; z-index: 2000; max-width: 74%;
-  padding: 8px 16px; border-radius: 14px; background: #fff8e8; color: #3d2108; border: 2px solid #e9b269;
-  box-shadow: 0 10px 22px rgba(0,0,0,.4); text-align: center; pointer-events: none; opacity: 0; visibility: hidden;
-  transition: opacity .2s ease; }
-.arrival-card.show { opacity: 1; visibility: visible; }
-.arrival-card b { display: block; font-size: 17px; }
-.arrival-card small { font-size: 12px; font-weight: 700; }
 .tile.arrive-focus { outline: 3px solid #ffcf33; outline-offset: -1px; }
+
+/* ===== v10.2 FANTASTIC DICE (charge ring · cinematic 3D toss · impact FX · result badge) ===== */
+.dice-stage { position: relative; }
+.dice-pair { isolation: isolate; }
+.dice-pair .die-scene { will-change: transform; }
+.die-shadow {
+  position: absolute; left: 0; top: 0; width: 40px; height: 12px;
+  border-radius: 50%; pointer-events: none; opacity: 0; z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(8, 22, 42, 0.55) 0%, rgba(8, 22, 42, 0.28) 55%, transparent 74%);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.board-center.dice-tossing { overflow: visible; z-index: 35; }
+.dice-fx-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: visible; }
+.dice-trail {
+  position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0%, var(--tc, #5edcff) 46%, transparent 72%);
+  box-shadow: 0 0 8px 2px var(--tc, #5edcff);
+  animation: diceTrailFade .36s ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes diceTrailFade { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+.dice-wave {
+  position: absolute; width: 22px; height: 22px; border-radius: 50%; pointer-events: none;
+  border: 3px solid var(--wc, #ffd23f);
+  box-shadow: 0 0 12px 2px var(--wc, #ffd23f), inset 0 0 8px var(--wc, #ffd23f);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: diceWave .56s cubic-bezier(.16,.75,.3,1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes diceWave {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+  55% { opacity: .9; }
+  100% { transform: translate(-50%, -50%) scale(var(--ws, 7)); opacity: 0; }
+}
+.dice-spark {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: var(--sc, #ffe066);
+  box-shadow: 0 0 8px 2px var(--sc, #ffe066);
+  animation: diceSpark .64s cubic-bezier(.12,.7,.24,1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes diceSpark {
+  0% { transform: translate(-50%, -50%) scale(.45); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; }
+}
+.dice-confetti {
+  position: absolute; border-radius: 2px; pointer-events: none; opacity: 0;
+  animation: diceConfetti 1.05s cubic-bezier(.2,.6,.4,1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes diceConfetti {
+  0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
+  30% { transform: translate(calc(-50% + var(--dx) * .45), calc(-50% + var(--dy) * 1.25)) rotate(calc(var(--rot) * .4)); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 86px)) rotate(var(--rot)); opacity: 0; }
+}
+.dice-result-badge {
+  position: absolute; left: 50%;
+  bottom: calc(50% + var(--die) * 0.5 + 8px);
+  translate: -50% 0;
+  z-index: 9; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  opacity: 0; visibility: hidden; white-space: nowrap;
+  font-family: 'Jua', var(--font-display);
+  transform: scale(.6);
+}
+.dice-result-badge.show { visibility: visible; animation: diceBadgePop .4s cubic-bezier(.18,1.6,.4,1) forwards; }
+@keyframes diceBadgePop {
+  0% { opacity: 0; transform: scale(.4) rotate(-6deg); }
+  55% { opacity: 1; transform: scale(1.16) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.dice-result-badge .drb-sum {
+  font-size: clamp(26px, 7.6vw, 42px); line-height: 1;
+  color: #fff7cc;
+  text-shadow: 0 0 10px #ffb300, 0 0 22px #ff7a00, 0 3px 0 #8a3b00, 0 4px 8px rgba(0,0,0,.55);
+}
+.dice-result-badge .drb-sub {
+  font-size: clamp(9px, 2.6vw, 12px); font-weight: 700; color: #fff;
+  background: rgba(6, 24, 48, .84); border: 1px solid rgba(255, 214, 100, .8);
+  padding: 1px 8px; border-radius: 999px;
+}
+.dice-result-badge.double .drb-sum {
+  font-size: clamp(19px, 5.8vw, 31px); color: #ffffff;
+  text-shadow: 0 0 8px #ff4fd8, 0 0 18px #ff4fd8, 0 0 32px #ffd23f, 0 3px 0 #5b0a4c, 0 4px 10px rgba(0,0,0,.55);
+}
+.dice-result-badge.double .drb-sub { border-color: rgba(255, 122, 217, .9); color: #ffe3fb; }
+.dice-charge-ring {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--die) * 3.5); height: calc(var(--die) * 3.5);
+  translate: -50% -50%;
+  border-radius: 50%; pointer-events: none; z-index: 1;
+  opacity: 0; transition: opacity .12s ease;
+  background: conic-gradient(from -90deg, var(--ring-c, #5edcff) calc(var(--charge, 0) * 360deg), rgba(255, 255, 255, .12) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 82%);
+  mask: radial-gradient(closest-side, transparent 80%, #000 82%);
+  filter: drop-shadow(0 0 7px var(--ring-c, #5edcff));
+}
+.dice-pair.charging .dice-charge-ring { opacity: 1; }
+.dice-pair.charging .die-scene { animation: dieChargeShake .14s linear infinite; filter: brightness(1.18) drop-shadow(0 0 8px var(--ring-c, #5edcff)); }
+@keyframes dieChargeShake {
+  0%, 100% { transform: translate(0, 0) rotateX(-14deg) rotateY(-20deg); }
+  25% { transform: translate(0.9px, -0.7px) rotateX(-14deg) rotateY(-20deg) rotateZ(1.6deg); }
+  50% { transform: translate(-0.8px, 0.6px) rotateX(-13deg) rotateY(-21deg) rotateZ(-1.6deg); }
+  75% { transform: translate(0.6px, 0.8px) rotateX(-15deg) rotateY(-19deg) rotateZ(1.1deg); }
+}
+.die-scene.result-pop { animation: dieResultPop .34s cubic-bezier(.2,1.6,.4,1); }
+@keyframes dieResultPop {
+  0% { transform: rotateX(-14deg) rotateY(-20deg) scale(.88); }
+  55% { transform: rotateX(-14deg) rotateY(-20deg) translateY(-4px) scale(1.16); }
+  100% { transform: rotateX(-14deg) rotateY(-20deg) scale(1); }
+}
+.board-stage.dice-shake { animation: diceBoardShake .24s linear; }
+@keyframes diceBoardShake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: calc(var(--shake, 2.5px) * -1) calc(var(--shake, 2.5px) * .7); }
+  40% { translate: calc(var(--shake, 2.5px) * .8) calc(var(--shake, 2.5px) * -.7); }
+  60% { translate: calc(var(--shake, 2.5px) * -.7) calc(var(--shake, 2.5px) * -.4); }
+  80% { translate: calc(var(--shake, 2.5px) * .5) calc(var(--shake, 2.5px) * .7); }
+}
+#btnRoll { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dice-pair.charging .die-scene, .board-stage.dice-shake, .die-scene.result-pop { animation: none !important; }
+}
+/* ===== v10.2 FANTASTIC WORLD (night diorama arena · big 3D pawns · arc hop · arrival glass card) ===== */
+.board-center {
+  --board-bg: url("assets/board_bg_harbor_night.webp");
+  background-image:
+    radial-gradient(ellipse at 50% 44%, rgba(255, 224, 150, 0.10) 0%, rgba(5, 14, 30, 0.16) 44%, rgba(3, 9, 22, 0.80) 100%),
+    linear-gradient(180deg, rgba(5, 13, 30, 0.14) 0%, rgba(3, 9, 24, 0.42) 100%),
+    var(--board-bg) !important;
+  background-size: cover, cover, cover !important;
+  background-position: center center !important;
+  border-color: rgba(255, 214, 100, 0.62) !important;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 230, 160, 0.4), 0 0 0 2px rgba(92, 52, 18, 0.5) !important;
+}
+.board-center .center-turn { color: #fff8e6; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(0, 0, 0, 0.6); }
+.board-center .center-round { color: #ffe58a; }
+.board-center .center-log { color: #eef5ff; background: rgba(6, 18, 40, 0.66); border: 1px solid rgba(255, 214, 100, 0.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.board-center > .center-header, .board-center > .dice-stage, .board-center > .center-log { position: relative; z-index: 1; }
+.arena-fireflies { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.arena-fireflies span {
+  position: absolute; left: var(--x); top: var(--y); width: 4px; height: 4px; border-radius: 50%;
+  background: var(--c, #ffe58a); box-shadow: 0 0 8px 2px var(--c, #ffe58a);
+  opacity: 0.15; animation: fireflyFloat var(--t, 6s) ease-in-out var(--d, 0s) infinite;
+}
+@keyframes fireflyFloat {
+  0%, 100% { opacity: 0.12; transform: translate(0, 0) scale(0.7); }
+  22% { opacity: 0.9; transform: translate(6px, -10px) scale(1.15); }
+  50% { opacity: 0.3; transform: translate(-5px, -19px) scale(0.85); }
+  76% { opacity: 0.85; transform: translate(4px, -8px) scale(1.1); }
+}
+
+/* ---- big 3D pawns ---- */
+.tokens-layer { bottom: 8%; }
+.token {
+  width: clamp(21px, 5.4vw, 30px);
+  height: clamp(21px, 5.4vw, 30px);
+  border-width: 2px;
+  background: radial-gradient(circle at 32% 26%, #ffffff 0%, #e8f1ff 55%, #a8c4e6 100%);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.65), 0 6px 9px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -3px 5px rgba(0, 0, 0, 0.35), 0 0 0 1.5px rgba(255, 214, 100, 0.85);
+  z-index: 2;
+}
+.token .token-face {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.72), inset 0 -3px 5px rgba(0, 0, 0, 0.34);
+}
+.token::before {
+  content: ''; position: absolute; left: 50%; bottom: -24%; width: 128%; height: 46%;
+  transform: translateX(-50%); border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 34%, #fff5cf 0%, #eccb72 30%, #b4842a 62%, #6b4610 100%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -2px 3px rgba(70, 40, 5, 0.75);
+}
+.token::after {
+  content: ''; position: absolute; left: 4%; right: 4%; bottom: -42%; height: 22%;
+  border-radius: 50%; background: rgba(0, 0, 0, 0.55); filter: blur(2px); z-index: -2; pointer-events: none;
+}
+.token .emoji-avatar { font-size: clamp(12px, 3.2vw, 17px); }
+.tokens-layer.many .token { width: clamp(16px, 4.2vw, 22px); height: clamp(16px, 4.2vw, 22px); border-width: 1.5px; }
+.tokens-layer.many .token::before { bottom: -18%; height: 40%; }
+.tokens-layer.many .token::after { bottom: -32%; height: 18%; }
+.tokens-layer.many .token .emoji-avatar { font-size: clamp(9px, 2.6vw, 13px); }
+.token.is-turn { animation: turnTokenBounce 1.25s ease-in-out infinite; }
+.token.is-turn::before {
+  background: radial-gradient(ellipse at 50% 34%, #fffbe6 0%, #ffe066 34%, #ffb300 64%, #8a5a00 100%);
+  box-shadow: 0 0 10px 2px rgba(255, 214, 64, 0.9), 0 3px 5px rgba(0, 0, 0, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.9);
+}
+.token.is-turn .token-face {
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -3px 5px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 216, 84, 0.95), 0 0 14px 3px rgba(255, 216, 84, 0.85);
+}
+.token.is-turn .token-spot {
+  position: absolute; left: 50%; top: 50%; width: 215%; height: 215%; translate: -50% -50%;
+  border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, rgba(255, 238, 150, 0.60) 0%, rgba(94, 220, 255, 0.30) 44%, transparent 70%);
+  animation: turnSpotPulse 1.3s ease-in-out infinite;
+}
+@keyframes turnTokenBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
+@keyframes turnSpotPulse { 0%, 100% { opacity: 0.55; scale: 0.92; } 50% { opacity: 1; scale: 1.08; } }
+
+/* ---- arc hop landing ripple ---- */
+.hop-land-fx { position: absolute; inset: -14%; pointer-events: none; z-index: 7; }
+.hop-land-fx .hl-ring {
+  position: absolute; left: 50%; top: 56%; width: 46%; height: 46%;
+  border-radius: 50%; border: 2.5px solid #ffd23f;
+  box-shadow: 0 0 10px 2px rgba(255, 210, 63, 0.85), inset 0 0 8px rgba(255, 210, 63, 0.6);
+  transform: translate(-50%, -50%) scale(0.2); opacity: 0;
+  animation: hopRipple 0.5s cubic-bezier(0.16, 0.75, 0.3, 1) forwards;
+}
+.hop-land-fx .hl-ring.r2 { border-color: #5ff2c8; box-shadow: 0 0 10px 2px rgba(95, 242, 200, 0.85), inset 0 0 8px rgba(95, 242, 200, 0.55); animation-delay: 0.06s; }
+.hop-land-fx.big { inset: -32%; z-index: 8; }
+.hop-land-fx.big .hl-ring { border-width: 3.5px; animation-duration: 0.66s; }
+.hop-land-fx .hl-spark {
+  position: absolute; left: 50%; top: 56%; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--hc, #ffe066); box-shadow: 0 0 7px 2px var(--hc, #ffe066);
+  animation: hopSpark 0.55s ease-out forwards;
+}
+.hop-land-fx.big .hl-spark { width: 7px; height: 7px; animation-duration: 0.7s; }
+@keyframes hopRipple {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(var(--hs, 2.6)); opacity: 0; }
+}
+@keyframes hopSpark {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; }
+}
+.hop-token { border-width: 2px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 214, 100, 0.9), 0 0 16px 4px var(--hop, #ffe066); }
+.hop-token .hop-shadow { left: 4%; right: 4%; bottom: -16%; height: 14%; background: rgba(0, 0, 0, 0.5); filter: blur(1.2px); transform-origin: 50% 50%; }
+.hop-token .token-face { border: 1px solid rgba(255, 255, 255, 0.9); }
+
+/* ---- arrival glass card ---- */
+.arrival-card {
+  position: fixed; left: 50%; top: 60%; translate: -50% -100%; z-index: 40;
+  display: flex; align-items: center; gap: 12px;
+  width: min(72vw, 400px); padding: 12px 16px 12px 13px;
+  background: rgba(15, 27, 48, 0.88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 214, 100, 0.58);
+  border-radius: 16px; text-align: left;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.32);
+  color: #fff; pointer-events: none; opacity: 0; visibility: hidden;
+  transform: scale(0.9);
+}
+.arrival-card.show { opacity: 1; visibility: visible; animation: acIn 0.34s cubic-bezier(0.18, 1.5, 0.4, 1) forwards; }
+@keyframes acIn {
+  0% { opacity: 0; transform: scale(0.84) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.arrival-card .ac-emblem { flex-shrink: 0; }
+.arrival-card .ac-emblem-frame {
+  width: clamp(46px, 12vw, 66px); height: clamp(46px, 12vw, 66px);
+  border-radius: 14px; display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 248, 214, 0.95) 0%, rgba(255, 214, 120, 0.45) 32%, rgba(30, 48, 82, 0.92) 78%),
+    linear-gradient(160deg, #2c4a7a, #101d36);
+  border: 1.5px solid rgba(255, 214, 100, 0.85);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.55), inset 0 -4px 7px rgba(0, 0, 0, 0.5);
+  position: relative; overflow: hidden;
+}
+.arrival-card .ac-emblem-frame::after {
+  content: ''; position: absolute; left: 8%; right: 8%; top: 5%; height: 34%;
+  border-radius: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+  pointer-events: none;
+}
+.arrival-card .ac-emblem-frame .ac-mini { width: 82%; height: 82%; display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
+.arrival-card .ac-emblem-frame .ac-emoji { font-size: clamp(24px, 6.4vw, 34px); line-height: 1; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
+.arrival-card .ac-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.arrival-card .ac-label { font-size: clamp(9px, 2.4vw, 11px); font-weight: 900; letter-spacing: 0.14em; color: #ffd76a; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+.arrival-card .ac-name { font-family: 'Jua', var(--font-display); font-size: clamp(16px, 4.5vw, 24px); line-height: 1.12; color: #ffffff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arrival-card .ac-sub { font-size: clamp(9px, 2.4vw, 12px); font-weight: 700; color: #bcd6f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arrival-card .ac-meta { margin-top: 2px; font-size: clamp(10px, 2.7vw, 13px); font-weight: 800; color: #ffe9a8; }
+.arrival-card .ac-desc { margin-top: 2px; font-size: clamp(9px, 2.3vw, 11.5px); line-height: 1.34; color: #c7d6ee; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -2898,6 +3054,20 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
       <div class="board-wrap" id="boardWrap">
         <div class="board-grid" id="boardGrid">
           <div class="board-center">
+            <div class="arena-fireflies" id="arenaFireflies" aria-hidden="true">
+              <span style="--x:8%;--y:30%;--c:#ffe58a;--t:5.5s;--d:0s"></span>
+              <span style="--x:18%;--y:68%;--c:#ffe58a;--t:6.8s;--d:.8s"></span>
+              <span style="--x:29%;--y:16%;--c:#fff2b0;--t:7.4s;--d:1.6s"></span>
+              <span style="--x:41%;--y:82%;--c:#ffe58a;--t:5.9s;--d:.4s"></span>
+              <span style="--x:52%;--y:12%;--c:#9ff5d8;--t:6.4s;--d:2.1s"></span>
+              <span style="--x:63%;--y:74%;--c:#ffe58a;--t:7.1s;--d:1.1s"></span>
+              <span style="--x:72%;--y:22%;--c:#fff2b0;--t:5.3s;--d:2.6s"></span>
+              <span style="--x:84%;--y:58%;--c:#9ff5d8;--t:6.6s;--d:.2s"></span>
+              <span style="--x:92%;--y:34%;--c:#ffe58a;--t:7.8s;--d:1.9s"></span>
+              <span style="--x:12%;--y:88%;--c:#9ff5d8;--t:6.1s;--d:3.0s"></span>
+              <span style="--x:76%;--y:88%;--c:#ffe58a;--t:5.7s;--d:2.3s"></span>
+              <span style="--x:47%;--y:48%;--c:#fff2b0;--t:7.6s;--d:.6s"></span>
+            </div>
             <div class="center-header">
               <div class="center-round" id="roundBadge">ROUND 1 / 20</div>
               <div class="center-turn" id="turnTitle">내 차례!</div>
@@ -2905,7 +3075,9 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 
             <div class="dice-stage">
               <div class="dice-pair" id="dicePair">
-                <div class="die-scene">
+                <div class="die-shadow" id="dieShadow1" aria-hidden="true"></div>
+                <div class="die-shadow" id="dieShadow2" aria-hidden="true"></div>
+                <div class="die-scene" id="dieScene1">
                   <div class="die-cube" id="die1" data-face="1">
                     <div class="die-face df1"><span class="pip" style="grid-area:2/2"></span></div>
                     <div class="die-face df2"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:3/3"></span></div>
@@ -2915,7 +3087,7 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
                     <div class="die-face df6"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/1"></span><span class="pip" style="grid-area:2/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
                   </div>
                 </div>
-                <div class="die-scene">
+                <div class="die-scene" id="dieScene2">
                   <div class="die-cube" id="die2" data-face="1">
                     <div class="die-face df1"><span class="pip" style="grid-area:2/2"></span></div>
                     <div class="die-face df2"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:3/3"></span></div>
@@ -2926,22 +3098,13 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
                   </div>
                 </div>
                 <div class="dice-sparkles" id="diceSparkles"><span>✨</span><span>✨</span><span>✨</span><span>✨</span></div>
+                <div class="dice-fx-layer" id="diceFxLayer" aria-hidden="true"></div>
+                <div class="dice-result-badge" id="diceResultBadge" role="status" aria-live="polite"></div>
+                <div class="dice-charge-ring" id="diceChargeRing" aria-hidden="true"></div>
               </div>
               <div class="double-tag" id="doubleTag">✨ DOUBLE! 한 번 더!</div>
-              <div class="gauge-wrap" id="gaugeWrap">
-                <div class="gauge-track" id="gaugeTrack">
-                  <div class="gauge-zone gz-low"><span id="gzLow">2~5</span></div>
-                  <div class="gauge-zone gz-mid"><span id="gzMid">6~8</span></div>
-                  <div class="gauge-zone gz-gold"><span id="gzGold">✨</span></div>
-                  <div class="gauge-zone gz-high"><span id="gzHigh">9~12</span></div>
-                  <div class="gauge-marker" id="gaugeMarker"></div>
-                </div>
-                <div class="gauge-hint" id="gaugeHint"></div>
-              </div>
               <div class="dice-buttons">
-                <button class="roll-btn" id="btnRoll">주사위 굴리기</button>
-                <button class="pill-btn mini-btn" id="btnRealDice" title="실물 주사위 입력">🎲실물</button>
-                <button class="pill-btn gauge-btn mini-btn" id="btnGauge" title="주사위 게이지">🎯 <span id="gaugeBtnLbl">게이지</span></button>
+                <button class="roll-btn" id="btnRoll" type="button">주사위 굴리기</button>
               </div>
               <button class="bail-btn" id="btnBail" style="display:none;">🏝️ 보석금 탈출</button>
             </div>
@@ -17352,8 +17515,6 @@ const I18N = {
   badgeMission: ['수집 미션', 'Missions', '収集ミッション', '收集任务'],
   btnNewGame: ['🔄 새게임', '🔄 New Game', '🔄 新ゲーム', '🔄 新游戏'],
   btnRoll: ['주사위 굴리기', 'Roll Dice', 'サイコロを振る', '掷骰子'],
-  btnRealDice: ['🎲실물', '🎲Real', '🎲本物', '🎲实物'],
-  btnRealDiceTitle: ['실물 주사위 입력', 'Enter real dice', '本物のサイコロ入力', '输入实物骰子'],
   doubleTag: ['✨ DOUBLE! 한 번 더!', '✨ DOUBLE! Roll again!', '✨ ダブル！もう一度！', '✨ 双骰！再来一次！'],
   panelHud: ['🏆 독점 & 전적 현황', '🏆 Monopoly & Record', '🏆 独占 & 戦績', '🏆 垄断与战绩'],
   panelFeed: ['📜 실시간 중계', '📜 Live Feed', '📜 実況中継', '📜 实时播报'],
@@ -17436,6 +17597,36 @@ const I18N = {
   shareTitle: ['코리아 어드벤처', 'Korea Adventure', 'コリア・アドベンチャー', '韩国大冒险'],
   shareText: ['🎲 코리아 어드벤처에서 {name} 우승! 나도 도전해 보기 → {url}', '🎲 {name} won Korea Adventure! Try it yourself → {url}', '🎲 コリア・アドベンチャーで{name}が優勝！私も挑戦 → {url}', '🎲 {name}在韩国大冒险中获胜！快来挑战 → {url}'],
   shareCopied: ['결과를 복사했어요! 붙여넣기로 공유해 보세요', 'Result copied! Paste it anywhere to share.', '結果をコピーしました！貼り付けてシェアしよう', '已复制结果！粘贴即可分享'],
+  // ---- v10.2 arrival glass card ----
+  arrivalLabelLand: ['도착', 'Arrival', '到着', '到达'],
+  arrivalLabelStart: ['출발', 'Start', 'スタート', '起点'],
+  arrivalLabelIsland: ['무인도', 'Island', '無人島', '无人岛'],
+  arrivalLabelAirport: ['공항', 'Airport', '空港', '机场'],
+  arrivalLabelFestival: ['축제', 'Festival', 'お祭り', '庆典'],
+  arrivalLabelChance: ['찬스', 'Chance', 'チャンス', '机会'],
+  arrivalLabelTax: ['세금', 'Tax', '税金', '税金'],
+  arrivalPriceMeta: ['매입가 {x}', 'Price {x}', '購入価格 {x}', '购入价 {x}'],
+  arrivalTollMeta: ['통행료 {x}', 'Toll {x}', '通行料 {x}', '通行费 {x}'],
+  arrivalMineMeta: ['내 땅', 'Mine', '自分の土地', '我的地'],
+  arrivalOwnerMeta: ['{name}의 땅', "{name}'s land", '{name}の土地', '{name}的土地'],
+  arrivalStartMeta: ['정차 보너스 +{x}', 'Stop bonus +{x}', '停止ボーナス +{x}', '停靠奖励 +{x}'],
+  arrivalIslandMeta: ['보석금 {x}으로 탈출 · 더블 대기', 'Bail {x} to escape · or wait for doubles', '保釈金{x}で脱出・ダブル待ち', '保释金{x}逃离 · 等待双骰'],
+  arrivalAirportMeta: ['다음 턴 원하는 칸으로 직행!', 'Next turn: fly to any tile!', '次のターン好きなマスへ直行！', '下回合直飞任意格！'],
+  arrivalFestivalMeta: ['내 도시 통행료 2배 축제!', 'Double-toll festival on your city!', '自分の街の通行料2倍のお祭り！', '自家城市通行费翻倍庆典！'],
+  arrivalChanceMeta: ['황금열쇠 — 행운 또는 함정!', 'Golden Key — fortune or trap!', '金の鍵 — 幸運か罠か！', '黄金钥匙 — 幸运还是陷阱！'],
+  arrivalTaxMeta: ['보유 자산의 8% 세금', '8% tax on total assets', '総資産の8%税金', '总资产8%税金'],
+  arrivalResortTag: ['관광지', 'Resort', '観光地', '景点'],
+  arrivalDescCity: ['{city}의 대표 명소! 맛집부터 랜드마크까지 키워 보세요.', 'A landmark of {city}! Grow it from eatery to grand landmark.', '{city}の名所！グルメ店からランドマークまで育てよう。', '{city}的代表名胜！从美食店养成地标吧。'],
+  arrivalDescCityMine: ['내 땅! 다음 단계는 「{lv}」 업그레이드!', 'Mine! Next step: upgrade to {lv}!', '自分の土地！次は「{lv}」へアップグレード！', '我的地！下一步升级为「{lv}」！'],
+  arrivalDescCityOther: ['{name}의 땅! 통행료를 내거나 1.8배로 인수하세요.', "{name}'s land! Pay the toll or take over at 1.8×.", '{name}の土地！通行料を払うか1.8倍で買収！', '{name}的土地！付通行费或1.8倍收购。'],
+  arrivalDescCityMax: ['내 땅! 완성된 랜드마크 — 통행료가 최고치!', 'Mine! Completed landmark — top toll!', '自分の土地！完成したランドマーク — 通行料最高！', '我的地！已完成地标 — 通行费最高！'],
+  arrivalDescResort: ['{city}의 비경을 품은 관광지! 독점하면 수익이 커집니다.', 'A scenic resort of {city}! Monopoly boosts tolls.', '{city}の絶景リゾート！独占で通行料アップ。', '{city}的绝景景点！垄断后收益更高。'],
+  arrivalDescStart: ['여기서부터 여정이 시작됩니다. 정차할 때마다 보너스가!', 'The journey begins here. Stop by for a bonus!', 'ここから旅が始まる。止まるたびボーナス！', '旅程从这里开始，停靠就有奖励！'],
+  arrivalDescIsland: ['파도 소리만 들리는 무인도 — 보석금을 내거나 더블을 기다리세요.', 'Waves only — pay the bail or wait for doubles.', '波の音だけの無人島 — 保釈金かダブル待ち。', '只有海浪声的无人岛 — 交保释金或等双骰。'],
+  arrivalDescAirport: ['전국 어디든 한 번에! 다음 턴 원하는 칸으로 날아갑니다.', 'Anywhere in one hop! Next turn, fly to any tile.', '全国どこへでも！次のターン好きなマスへ。', '全国一键直飞！下回合飞往任意格。'],
+  arrivalDescFestival: ['축제 열기로 내 도시의 통행료가 2배로 뿜뿜!', 'Festival fever doubles your city tolls!', 'お祭り熱気で自分の街の通行料が2倍に！', '节日热潮让自家城市通行费翻倍！'],
+  arrivalDescChance: ['황금열쇠를 돌려 행운을 잡아보세요!', 'Turn the Golden Key and grab your luck!', '金の鍵を回して幸運をつかめ！', '转动黄金钥匙，抓住好运！'],
+  arrivalDescTax: ['국세청이 기다립니다 — 보유 자산의 8%를 냅니다.', 'The tax office awaits — pay 8% of your assets.', '国税庁が待っています — 総資産の8%を納税。', '税务局在等您 — 缴纳总资产的8%。'],
   onboardHint: ['💡 주사위를 굴려 이동하고, 내 땅에 맛집·특산물 가게를 지어 보세요!', '💡 Roll the dice to move, then build eateries & shops on your land!', '💡 サイコロを振って移動し、自分の土地にグルメ・特産品店を建てよう！', '💡 掷骰子移动，在自家土地上开美食店和特产店吧！'],
   onboardClose: ['힌트 닫기', 'Close hint', 'ヒントを閉じる', '关闭提示'],
   setupTitle: ['🎲 새 게임 설정', '🎲 New Game Setup', '🎲 新ゲーム設定', '🎲 新游戏设置'],
@@ -17508,39 +17699,22 @@ const I18N = {
   inspectPrice: ['기본 매입가: <b>{x}</b>', 'Base price: <b>{x}</b>', '基本購入価格：<b>{x}</b>', '基础购入价：<b>{x}</b>'],
   inspectToll: ['현재 통행료: <b>{x}</b> {mult}', 'Current toll: <b>{x}</b> {mult}', '現在の通行料：<b>{x}</b> {mult}', '当前通行费：<b>{x}</b> {mult}'],
   inspectFest: ['(축제 x{m})', '(festival x{m})', '（お祭りx{m}）', '（庆典x{m}）'],
-  diceModalTitle: ['🎲 실물 주사위 입력', '🎲 Enter Real Dice', '🎲 本物のサイコロ入力', '🎲 输入实物骰子'],
-  diceModalDesc: ['실제 주사위 2개를 던져서 나온 눈을 선택하세요!', 'Roll two real dice and pick the numbers!', '実際のサイコロ2個を振って出た目を選んでください！', '请掷两个实物骰子并选择点数！'],
-  diceFirst: ['첫 번째 주사위: <b>{n}</b>', 'First die: <b>{n}</b>', '1つ目のサイコロ：<b>{n}</b>', '第一颗骰子：<b>{n}</b>'],
-  diceSecond: ['두 번째 주사위: <b>{n}</b>', 'Second die: <b>{n}</b>', '2つ目のサイコロ：<b>{n}</b>', '第二颗骰子：<b>{n}</b>'],
-  cancelBtn: ['취소', 'Cancel', 'キャンセル', '取消'],
-  diceGoBtn: ['{a}+{b}={sum}칸 이동', 'Move {a}+{b}={sum}', '{a}+{b}={sum}マス移動', '移动{a}+{b}={sum}格'],
   historyTitle: ['📜 중계 & 전적 ({rec})', '📜 Feed & Record ({rec})', '📜 実況 & 戦績（{rec}）', '📜 播报与战绩（{rec}）'],
   historyTip: ['• 컬러 3그룹 / 한 줄 라인 / 관광지 4곳 독점 시 즉시 승리!', '• Win instantly with 3 color groups / a full line / all 4 resorts!', '• カラー3組 / 1ライン / 観光地4か所の独占で即勝利！', '• 3个色组 / 一条线 / 4处景点垄断即获胜！'],
   historyEmpty: ['아직 기록이 없습니다.', 'No records yet.', 'まだ記録がありません。', '暂无记录。'],
   dexTitle: ['🐾 캐릭터 도감', '🐾 Character Dex', '🐾 キャラクター図鑑', '🐾 角色图鉴'],
   rulesTitle: ['📖 코리아 어드벤처 핵심 룰', '📖 Korea Adventure Core Rules', '📖 コリア・アドベンチャー基本ルール', '📖 韩国大冒险核心规则'],
   rulesBody: [
-    '1. <b>더블(Double)</b>: 주사위 2개가 같으면 한 번 더! (3연속 더블은 무인도)<br>2. <b>건설 &amp; 랜드마크</b>: 맛집🍜→특산물 가게🛍️→명물 본점🏪→랜드마크👑(인수 불가!)<br>3. <b>인수하기</b>: 상대 땅에 걸리면 통행료 지불 후 1.8배로 땅을 뺏을 수 있어요!<br>4. <b>즉시 승리 조건</b>:<br>&nbsp;&nbsp;• 상대 전원 <b>파산</b><br>&nbsp;&nbsp;• <b>트리플 독점</b> (3개 컬러 그룹 독점)<br>&nbsp;&nbsp;• <b>라인 독점</b> (보드 한 줄 전체 독점)<br>&nbsp;&nbsp;• <b>관광지 독점</b> (각 도시 관광지 4곳)<br>5. <b>캐릭터 스킬</b>: 34종 캐릭터(3D 8종 + 도시 마스코트 26종)마다 고유 능력이 발동됩니다!<br>6. <b>🎯 게이지</b>: 게이지를 원하는 구간에서 멈추면 주사위 확률이 보정됩니다! (낮은 눈 2~5 / 중간 6~8 / 높은 눈 9~12 / 황금 더블)<br>7. <b>🏝️ 무인도</b>: 보석금 20만 원을 내고 즉시 탈출하거나 더블을 기다려요!<br>8. <b>⚙️ 라운드</b>: 10 / 15 / 20 / 30 / 무제한 중 선택!',
-    '1. <b>Double</b>: matching dice → roll again! (3 doubles in a row → island)<br>2. <b>Build &amp; Landmark</b>: Local Eatery🍜→Specialty Shop🛍️→Flagship Store🏪→Landmark👑 (cannot be taken over!)<br>3. <b>Takeover</b>: land on a rival\'s tile, pay the toll, then take it for 1.8× its value!<br>4. <b>Instant Win</b>:<br>&nbsp;&nbsp;• All rivals <b>bankrupt</b><br>&nbsp;&nbsp;• <b>Triple color monopoly</b> (3 full color groups)<br>&nbsp;&nbsp;• <b>Line monopoly</b> (a whole side of the board)<br>&nbsp;&nbsp;• <b>Resort monopoly</b> (all 4 resorts of the city)<br>5. <b>Character Skills</b>: all 34 characters (8 3D + 26 city mascots) have a unique ability!<br>6. <b>🎯 Gauge</b>: stop the sweeping gauge in your zone to adjust dice odds! (Low 2–5 / Mid 6–8 / High 9–12 / Golden Double)<br>7. <b>🏝️ Island</b>: pay a 200K bail to escape instantly, or wait for doubles!<br>8. <b>⚙️ Rounds</b>: choose 10 / 15 / 20 / 30 / Unlimited!',
-    '1. <b>ダブル</b>：サイコロ2個が同じならもう一度！（3回連続は無人島）<br>2. <b>建設 &amp; ランドマーク</b>：ご当地グルメ🍜→特産品ショップ🛍️→名物本店🏪→ランドマーク👑（買収不可！）<br>3. <b>買収</b>：相手の土地で通行料を払った後、1.8倍で奪えます！<br>4. <b>即勝利条件</b>：<br>&nbsp;&nbsp;• 相手全員が<b>破産</b><br>&nbsp;&nbsp;• <b>トリプル独占</b>（カラー3組を独占）<br>&nbsp;&nbsp;• <b>ライン独占</b>（ボードの1辺を独占）<br>&nbsp;&nbsp;• <b>観光地独占</b>（各都市の観光地4か所）<br>5. <b>キャラクタースキル</b>：34種のキャラクター（3D 8種＋都市マスコット26種）ごとに固有の能力が発動！<br>6. <b>🎯 ゲージ</b>：好きなゾーンで止めるとサイコロ確率が補正！（低め 2〜5 / 中間 6〜8 / 高め 9〜12 / 黄金ダブル）<br>7. <b>🏝️ 無人島</b>：保釈金20万で即脱出、またはダブルを待とう！<br>8. <b>⚙️ ラウンド</b>：10 / 15 / 20 / 30 / 無制限から選択！',
-    '1. <b>双骰</b>：两颗骰子相同可再掷一次！（连续3次双骰去无人岛）<br>2. <b>建设与地标</b>：特色美食🍜→特产商店🛍️→招牌总店🏪→地标👑（无法被收购！）<br>3. <b>收购</b>：落在对方土地上，付通行费后可按1.8倍收购！<br>4. <b>立即胜利条件</b>：<br>&nbsp;&nbsp;• 对手全部<b>破产</b><br>&nbsp;&nbsp;• <b>三色垄断</b>（独占3个色组）<br>&nbsp;&nbsp;• <b>一线垄断</b>（独占棋盘一整边）<br>&nbsp;&nbsp;• <b>景点垄断</b>（独占该城市4处景点）<br>5. <b>角色技能</b>：34种角色（3D 8种＋城市吉祥物26种）各有专属能力！<br>6. <b>🎯 计量条</b>：在想要的区间停下可修正骰子概率！（小点 2~5 / 中点 6~8 / 大点 9~12 / 黄金双骰）<br>7. <b>🏝️ 无人岛</b>：交20万保释金立即离开，或等待双骰！<br>8. <b>⚙️ 回合</b>：可选 10 / 15 / 20 / 30 / 无限！'
+    '1. <b>더블(Double)</b>: 주사위 2개가 같으면 한 번 더! (3연속 더블은 무인도)<br>2. <b>건설 &amp; 랜드마크</b>: 맛집🍜→특산물 가게🛍️→명물 본점🏪→랜드마크👑(인수 불가!)<br>3. <b>인수하기</b>: 상대 땅에 걸리면 통행료 지불 후 1.8배로 땅을 뺏을 수 있어요!<br>4. <b>즉시 승리 조건</b>:<br>&nbsp;&nbsp;• 상대 전원 <b>파산</b><br>&nbsp;&nbsp;• <b>트리플 독점</b> (3개 컬러 그룹 독점)<br>&nbsp;&nbsp;• <b>라인 독점</b> (보드 한 줄 전체 독점)<br>&nbsp;&nbsp;• <b>관광지 독점</b> (각 도시 관광지 4곳)<br>5. <b>캐릭터 스킬</b>: 34종 캐릭터(3D 8종 + 도시 마스코트 26종)마다 고유 능력이 발동됩니다!<br>6. <b>🎲 파워 투척</b>: 주사위 버튼을 <b>길게 누르면</b> 차지 후 더 화려하게 던져요! (짧게 누르면 바로 굴려요)<br>7. <b>🏝️ 무인도</b>: 보석금 20만 원을 내고 즉시 탈출하거나 더블을 기다려요!<br>8. <b>⚙️ 라운드</b>: 10 / 15 / 20 / 30 / 무제한 중 선택!',
+    '1. <b>Double</b>: matching dice → roll again! (3 doubles in a row → island)<br>2. <b>Build &amp; Landmark</b>: Local Eatery🍜→Specialty Shop🛍️→Flagship Store🏪→Landmark👑 (cannot be taken over!)<br>3. <b>Takeover</b>: land on a rival\'s tile, pay the toll, then take it for 1.8× its value!<br>4. <b>Instant Win</b>:<br>&nbsp;&nbsp;• All rivals <b>bankrupt</b><br>&nbsp;&nbsp;• <b>Triple color monopoly</b> (3 full color groups)<br>&nbsp;&nbsp;• <b>Line monopoly</b> (a whole side of the board)<br>&nbsp;&nbsp;• <b>Resort monopoly</b> (all 4 resorts of the city)<br>5. <b>Character Skills</b>: all 34 characters (8 3D + 26 city mascots) have a unique ability!<br>6. <b>🎲 Power Throw</b>: press and hold the Roll button to charge a flashier throw! (tap to roll instantly)<br>7. <b>🏝️ Island</b>: pay a 200K bail to escape instantly, or wait for doubles!<br>8. <b>⚙️ Rounds</b>: choose 10 / 15 / 20 / 30 / Unlimited!',
+    '1. <b>ダブル</b>：サイコロ2個が同じならもう一度！（3回連続は無人島）<br>2. <b>建設 &amp; ランドマーク</b>：ご当地グルメ🍜→特産品ショップ🛍️→名物本店🏪→ランドマーク👑（買収不可！）<br>3. <b>買収</b>：相手の土地で通行料を払った後、1.8倍で奪えます！<br>4. <b>即勝利条件</b>：<br>&nbsp;&nbsp;• 相手全員が<b>破産</b><br>&nbsp;&nbsp;• <b>トリプル独占</b>（カラー3組を独占）<br>&nbsp;&nbsp;• <b>ライン独占</b>（ボードの1辺を独占）<br>&nbsp;&nbsp;• <b>観光地独占</b>（各都市の観光地4か所）<br>5. <b>キャラクタースキル</b>：34種のキャラクター（3D 8種＋都市マスコット26種）ごとに固有の能力が発動！<br>6. <b>🎲 パワースロー</b>：サイコロボタンを<b>長押し</b>するとチャージして、もっと派手に投げます！（短押しで即振り）<br>7. <b>🏝️ 無人島</b>：保釈金20万で即脱出、またはダブルを待とう！<br>8. <b>⚙️ ラウンド</b>：10 / 15 / 20 / 30 / 無制限から選択！',
+    '1. <b>双骰</b>：两颗骰子相同可再掷一次！（连续3次双骰去无人岛）<br>2. <b>建设与地标</b>：特色美食🍜→特产商店🛍️→招牌总店🏪→地标👑（无法被收购！）<br>3. <b>收购</b>：落在对方土地上，付通行费后可按1.8倍收购！<br>4. <b>立即胜利条件</b>：<br>&nbsp;&nbsp;• 对手全部<b>破产</b><br>&nbsp;&nbsp;• <b>三色垄断</b>（独占3个色组）<br>&nbsp;&nbsp;• <b>一线垄断</b>（独占棋盘一整边）<br>&nbsp;&nbsp;• <b>景点垄断</b>（独占该城市4处景点）<br>5. <b>角色技能</b>：34种角色（3D 8种＋城市吉祥物26种）各有专属能力！<br>6. <b>🎲 蓄力投掷</b>：<b>长按</b>掷骰按钮蓄力，骰子会飞得更炫！（轻点立即投掷）<br>7. <b>🏝️ 无人岛</b>：交20万保释金立即离开，或等待双骰！<br>8. <b>⚙️ 回合</b>：可选 10 / 15 / 20 / 30 / 无限！'
   ],
-  // ---- full-option upgrade: 3D tilt / dice gauge / rounds / island bail / 34 characters ----
+  // ---- full-option upgrade: 3D tilt / rounds / island bail / 34 characters ----
   tilt3d: ['3D 입체', '3D Tilt', '3D 立体', '3D 立体'],
   tilt2d: ['2D 평면', '2D Flat', '2D 平面', '2D 平面'],
   tilt3dToast: ['📐 3D 입체 보드 ON', '📐 3D tilt board ON', '📐 3D立体ボードON', '📐 3D立体棋盘开启'],
   tilt2dToast: ['📐 2D 평면 보드 ON', '📐 2D flat board ON', '📐 2D平面ボードON', '📐 2D平面棋盘开启'],
-  btnGauge: ['🎯 게이지', '🎯 Gauge', '🎯 ゲージ', '🎯 计量条'],
-  gaugeHint: ['주사위 버튼을 눌러 게이지를 시작하고, 멈추고 싶은 구간에서 다시 누르세요!', 'Press Roll to start the gauge, then press again to stop in your zone!', 'サイコロボタンでゲージ開始、止めたいゾーンで再度押そう！', '按掷骰按钮启动计量条，在想要的区间再按一次停下！'],
-  gaugeStopBtn: ['⏹ 멈추기!', '⏹ Stop!', '⏹ ストップ！', '⏹ 停下！'],
-  gaugeLow: ['낮은 눈 2~5', 'Low 2–5', '低め 2〜5', '小点 2~5'],
-  gaugeMid: ['중간 6~8', 'Mid 6–8', '中間 6〜8', '中点 6~8'],
-  gaugeHigh: ['높은 눈 9~12', 'High 9–12', '高め 9〜12', '大点 9~12'],
-  gaugeGold: ['황금 더블 존', 'Golden Double Zone', '黄金ダブルゾーン', '黄金双骰区'],
-  gaugeOnToast: ['🎯 게이지 모드 ON — 주사위 버튼으로 멈추기!', '🎯 Gauge mode ON — stop it with the Roll button!', '🎯 ゲージモードON — サイコロボタンでストップ！', '🎯 计量条模式开启 — 用掷骰按钮停下！'],
-  gaugeOffToast: ['🎯 게이지 모드 OFF — 바로 굴려요!', '🎯 Gauge mode OFF — instant roll!', '🎯 ゲージモードOFF — すぐ振る！', '🎯 计量条模式关闭 — 直接掷骰！'],
-  gaugeStopped: ['🎯 {zone} 구간! 주사위 확률 보정!', '🎯 {zone} zone! Dice odds adjusted!', '🎯 {zone}ゾーン！サイコロ確率補正！', '🎯 {zone}区间！骰子概率已修正！'],
-  gaugeGoldenMsg: ['✨ 황금 더블 존! 더블 확률 대폭 상승!', '✨ Golden Double Zone! Double chance boosted!', '✨ 黄金ダブルゾーン！ダブル確率大幅アップ！', '✨ 黄金双骰区！双骰概率大幅提升！'],
   setupRounds: ['게임 라운드', 'Game Rounds', 'ゲームラウンド数', '游戏回合数'],
   roundsN: ['{n}라운드', '{n} rounds', '{n}ラウンド', '{n}回合'],
   roundsUnlimited: ['무제한', 'Unlimited', '無制限', '无限'],
@@ -17874,12 +18048,6 @@ CHARS.forEach(c => { CHAR_MAP[c.id] = c; });
 const PLAYER_SKILLS = CHARS; // all 34 playable characters (8 3D PNG + 26 city mascots)
 const SEA_IDS = [5, 7, 10, 13, 22, 25, 28, 29, 31]; // sea-spot slots used by the sea mission & sea-toll skills
 const ROUND_OPTIONS = [10, 15, 20, 30, 0]; // 0 = unlimited
-const ZONE_BOUNDS = { low: 32, mid: 64, gold: 74 }; // gauge percent boundaries (low 0-32, mid 32-64, golden 64-74, high 74-100)
-const ZONE_SUM_WEIGHTS = {
-  low:  { 2: 5, 3: 5, 4: 5, 5: 5, 6: 1.5, 7: 0.8, 8: 0.4, 9: 0.15, 10: 0.1, 11: 0.05, 12: 0.02 },
-  mid:  { 2: 0.15, 3: 0.4, 4: 0.8, 5: 1.5, 6: 5, 7: 5, 8: 5, 9: 1.5, 10: 0.8, 11: 0.4, 12: 0.15 },
-  high: { 2: 0.02, 3: 0.05, 4: 0.1, 5: 0.15, 6: 0.4, 7: 0.8, 8: 1.5, 9: 5, 10: 5, 11: 5, 12: 5 }
-};
 
 function li() { return Math.max(0, LANGS.indexOf(lang)); }
 function L(v) {
@@ -18132,9 +18300,10 @@ function hopPlayerTo(p, fromCenter, toIdx, stepNo, total) {
       hop.innerHTML = `<span class="hop-trail"></span><span class="hop-shadow"></span><span class="token-face" style="background:${p.color || '#1e90ff'}">${pAvatarHtml(p)}</span>`;
       grid.appendChild(hop);
       dst.style.visibility = 'hidden';
-      const dur = Math.max(150, 250 - (total || 1) * 6);
-      const lift = Math.max(14, Math.min(34, 16 + b.w * 0.7));
+      const dur = Math.max(170, 260 - (total || 1) * 6);
+      const lift = Math.max(26, Math.min(58, 18 + b.w * 1.45));
       const dir = b.x >= a.x ? 1 : -1;
+      const sh = hop.querySelector('.hop-shadow');
       const t0 = performance.now();
       const frame = (now) => {
         try {
@@ -18143,11 +18312,21 @@ function hopPlayerTo(p, fromCenter, toIdx, stepNo, total) {
           const y = a.y + (b.y - a.y) * t;
           const arc = Math.sin(Math.PI * t);
           const liftPx = arc * lift;
-          const sc = 1 + 0.3 * arc;
-          const rot = dir * 10 * arc;
-          hop.style.transform = `translate(${(x - b.w / 2).toFixed(1)}px, ${(y - liftPx - b.h / 2).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-          const sh = hop.querySelector('.hop-shadow');
-          if (sh) { sh.style.transform = `translateY(${liftPx.toFixed(1)}px) scale(${(1 - 0.45 * arc).toFixed(2)})`; sh.style.opacity = (0.6 - 0.35 * arc).toFixed(2); }
+          // 도약 납작 → 공중 확대(1.32~1.42) → 착지 직전 압축
+          const pre = t < 0.12 ? (1 - t / 0.12) : 0;
+          const land = t > 0.86 ? (t - 0.86) / 0.14 : 0;
+          const sc = 1 + 0.4 * arc - 0.1 * pre - 0.08 * land;
+          const sx = 1 - 0.14 * pre + 0.06 * land;
+          const sy = 1 + 0.14 * pre - 0.12 * land + 0.05 * arc;
+          const rot = dir * 12 * arc;
+          const scSafe = Math.max(0.6, sc);
+          hop.style.transform = `translate(${(x - b.w / 2).toFixed(1)}px, ${(y - liftPx - b.h / 2).toFixed(1)}px) scale(${(sc * sx).toFixed(3)}, ${(sc * sy).toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+          if (sh) {
+            const k = 1 - 0.55 * arc;
+            sh.style.transform = `translateY(${(liftPx / scSafe).toFixed(1)}px) scale(${(k / scSafe).toFixed(2)})`;
+            sh.style.opacity = (0.62 - 0.46 * arc).toFixed(2);
+            sh.style.filter = `blur(${(0.6 + 1.9 * arc).toFixed(2)}px)`;
+          }
           if (t < 1) requestAnimationFrame(frame);
           else { hop.remove(); dst.style.visibility = ''; resolve(); }
         } catch (_) { try { hop.remove(); dst.style.visibility = ''; } catch (e) {} resolve(); }
@@ -18158,9 +18337,32 @@ function hopPlayerTo(p, fromCenter, toIdx, stepNo, total) {
 }
 function hopSound(i, total) {
   try {
-    const lift = 1 + (i % 3) * 0.07;
-    playBeep(520 * lift, 0.045, 'triangle', 0.07);
-    if (i === total - 1) setTimeout(() => { try { playBeep(784, 0.09, 'triangle', 0.09); } catch (_) {} }, 120);
+    const lift = 1 + (i % 3) * 0.06;
+    playBeep(480 * lift, 0.035, 'triangle', 0.055);
+    if (i === total - 1) {
+      setTimeout(() => { try { playBeep(784, 0.07, 'triangle', 0.085); playBeep(1046.5, 0.12, 'sine', 0.075); } catch (_) {} }, 70);
+    }
+  } catch (_) {}
+}
+function spawnHopLandFx(tileIdx, isFinal) {
+  if (reducedMotion.matches) return;
+  try {
+    const tileEl = document.querySelector(`.tile[data-idx="${tileIdx}"]`);
+    if (!tileEl) return;
+    const layer = document.createElement('div');
+    layer.className = 'hop-land-fx' + (isFinal ? ' big' : '');
+    const cols = ['#ffd23f', '#5ff2c8', '#ffe066', '#7dd3fc'];
+    const n = isFinal ? 10 : 4;
+    let html = '<span class="hl-ring"></span><span class="hl-ring r2"></span>';
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + Math.random() * 0.6;
+      const r = (isFinal ? 20 : 12) + Math.random() * (isFinal ? 14 : 7);
+      html += `<span class="hl-spark" style="--dx:${(Math.cos(a) * r).toFixed(1)}px;--dy:${(Math.sin(a) * r - 4).toFixed(1)}px;--hc:${cols[i % cols.length]};animation-delay:${(Math.random() * 0.05).toFixed(2)}s"></span>`;
+    }
+    layer.innerHTML = html;
+    if (isFinal) layer.style.setProperty('--hs', '3.2');
+    tileEl.appendChild(layer);
+    setTimeout(() => { try { layer.remove(); } catch (_) {} }, isFinal ? 900 : 560);
   } catch (_) {}
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -18201,10 +18403,6 @@ let pendingSetupChar = null;
 let selRoundsForSetup = 20;
 let tilt3d = true;
 try { const s = localStorage.getItem('marble_tilt'); if (s === '2d') tilt3d = false; } catch (_) {}
-let gaugeMode = false;
-try { gaugeMode = localStorage.getItem('marble_gauge') === '1'; } catch (_) {}
-const gauge = { active: false, pos: 0, dir: 1, last: 0, raf: null, timer: null, speed: 0.11 };
-let lastGaugeZone = null;
 
 // ---------- static text & chips ----------
 function setQuickLabel(id, key) {
@@ -18229,17 +18427,10 @@ function applyStaticText() {
   setQuickLabel('btnRules', 'btnRules');
   setQuickLabel('btnNewGame', 'btnNewGame');
   document.getElementById('btnRoll').textContent = tr('btnRoll');
-  const rd = document.getElementById('btnRealDice');
-  rd.textContent = tr('btnRealDice');
-  rd.title = tr('btnRealDiceTitle');
   document.getElementById('doubleTag').textContent = tr('doubleTag');
   document.getElementById('panelHudTitle').textContent = tr('panelHud');
   document.getElementById('panelFeedTitle').textContent = tr('panelFeed');
   document.getElementById('hudTip').textContent = tr('hudTip');
-  const gb = document.getElementById('gaugeBtnLbl');
-  if (gb) gb.textContent = tr('btnGauge').replace('🎯 ', '');
-  const gbtn = document.getElementById('btnGauge');
-  if (gbtn) gbtn.title = tr('btnGauge');
   const sbtn = document.getElementById('btnSound');
   if (sbtn) { sbtn.title = tr('btnSoundTitle'); }
   const bbtn = document.getElementById('btnBgm');
@@ -18250,7 +18441,6 @@ function applyStaticText() {
   if (navR) { navR.title = tr('cityNavNext'); navR.setAttribute('aria-label', tr('cityNavNext')); }
   applyIntroText();
   applyTilt();
-  updateGaugeUI();
   updateRecordText();
 }
 
@@ -18274,136 +18464,505 @@ function toggleTilt() {
   showToast(tr(tilt3d ? 'tilt3dToast' : 'tilt2dToast'));
 }
 
-// ---------- Dice gauge (stop the sweeping marker in a zone) ----------
-function updateGaugeMarker() {
-  const m = document.getElementById('gaugeMarker');
-  if (m) m.style.left = Math.max(0, Math.min(100, gauge.pos)) + '%';
+// ================= v10.2 FANTASTIC DICE — charge, cinematic 3D toss, impact FX, WebAudio =================
+const CHARGE_MS = 950;        // 길게 누르기: 풀차지까지 걸리는 시간
+const CHARGE_MIN_HOLD = 220;  // 이보다 짧게 누르면 일반 클릭(즉시 굴리기)
+const diceCharge = { pressing: false, start: 0, level: 0, raf: null, sfx: null };
+let diceIgnoreClickUntil = 0;
+let diceAnimToken = 0;
+
+function canPressRoll() {
+  const btn = document.getElementById('btnRoll');
+  return !!btn && !btn.disabled && !state.busy && !state.gameOver && state.players.length > 0;
 }
-function updateGaugeUI() {
-  const gw = document.getElementById('gaugeWrap');
-  const btn = document.getElementById('btnGauge');
-  if (gw) gw.classList.toggle('show', gaugeMode || gauge.active);
-  if (btn) btn.classList.toggle('active', gaugeMode);
-  const gh = document.getElementById('gaugeHint');
-  if (gh) gh.textContent = gaugeMode ? tr('gaugeHint') : '';
-  const rb = document.getElementById('btnRoll');
-  if (rb) rb.textContent = gauge.active ? tr('gaugeStopBtn') : tr('btnRoll');
-  const gzLow = document.getElementById('gzLow');
-  if (gzLow) { gzLow.textContent = '2~5'; gzLow.title = tr('gaugeLow'); }
-  const gzMid = document.getElementById('gzMid');
-  if (gzMid) { gzMid.textContent = '6~8'; gzMid.title = tr('gaugeMid'); }
-  const gzHigh = document.getElementById('gzHigh');
-  if (gzHigh) { gzHigh.textContent = '9~12'; gzHigh.title = tr('gaugeHigh'); }
-  const gzGold = document.getElementById('gzGold');
-  if (gzGold) { gzGold.textContent = '✨'; gzGold.title = tr('gaugeGold'); }
-  updateGaugeMarker();
+
+// ---- WebAudio (soundOn OFF면 조용히 반환) ----
+function diceAudio() {
+  if (!soundOn) return null;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  } catch (_) { return null; }
 }
-function gaugeZoneAt(pos) {
-  const p = ((pos % 100) + 100) % 100;
-  if (p < ZONE_BOUNDS.low) return 'low';
-  if (p < ZONE_BOUNDS.mid) return 'mid';
-  if (p < ZONE_BOUNDS.gold) return 'golden';
-  return 'high';
+let diceNoiseBuf = null;
+function diceNoise(ctx) {
+  if (diceNoiseBuf && diceNoiseBuf.sampleRate === ctx.sampleRate) return diceNoiseBuf;
+  try {
+    const len = Math.max(1, Math.floor(ctx.sampleRate * 0.5));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    diceNoiseBuf = buf;
+    return buf;
+  } catch (_) { return null; }
 }
-function gaugeZoneLabel(zone) {
-  if (zone === 'low') return tr('gaugeLow');
-  if (zone === 'mid') return tr('gaugeMid');
-  if (zone === 'golden') return tr('gaugeGold');
-  return tr('gaugeHigh');
+function diceChargeToneStart() {
+  const ctx = diceAudio(); if (!ctx) return;
+  try {
+    diceChargeToneStop();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator(); osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(66, now);
+    osc.frequency.linearRampToValueAtTime(196, now + CHARGE_MS / 1000 + 0.1);
+    const osc2 = ctx.createOscillator(); osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(132, now);
+    osc2.frequency.linearRampToValueAtTime(392, now + CHARGE_MS / 1000 + 0.1);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 640; lp.Q.value = 3;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.07, now + 0.18);
+    g.gain.linearRampToValueAtTime(0.14, now + CHARGE_MS / 1000);
+    osc.connect(lp); osc2.connect(lp); lp.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc2.start(now);
+    diceCharge.sfx = { osc, osc2, lp, g, ctx };
+  } catch (_) { diceCharge.sfx = null; }
 }
-// Weighted 2-dice roll for a gauge zone. rng is injectable for tests.
-function rollDiceForZone(zone, rng) {
-  rng = rng || Math.random;
-  if (zone === 'golden') {
-    if (rng() < 0.55) { const d = 1 + Math.floor(rng() * 6); return [d, d]; }
-    return [1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)];
-  }
-  const w = ZONE_SUM_WEIGHTS[zone];
-  if (!w) return [1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)];
-  const outcomes = [];
-  let total = 0;
-  for (let a = 1; a <= 6; a++) {
-    for (let b = 1; b <= 6; b++) {
-      const wt = w[a + b] !== undefined ? w[a + b] : 0.01;
-      outcomes.push([a, b, wt]);
-      total += wt;
+function diceChargeToneStop() {
+  const s = diceCharge.sfx;
+  if (!s) return;
+  diceCharge.sfx = null;
+  try {
+    const now = s.ctx.currentTime;
+    s.g.gain.cancelScheduledValues(now);
+    s.g.gain.setTargetAtTime(0.0001, now, 0.025);
+    s.osc.stop(now + 0.12); s.osc2.stop(now + 0.12);
+    s.osc.onended = () => { try { s.osc.disconnect(); s.osc2.disconnect(); s.lp.disconnect(); s.g.disconnect(); } catch (_) {} };
+  } catch (_) {}
+}
+function diceWhooshSfx(power) {
+  const ctx = diceAudio(); if (!ctx) return;
+  try {
+    const buf = diceNoise(ctx); if (!buf) return;
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(360, now);
+    bp.frequency.exponentialRampToValueAtTime(1500 + 420 * power, now + 0.16);
+    bp.frequency.exponentialRampToValueAtTime(520, now + 0.46);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.14 + 0.045 * power, now + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+    src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    src.start(now); src.stop(now + 0.5);
+    src.onended = () => { try { src.disconnect(); bp.disconnect(); g.disconnect(); } catch (_) {} };
+  } catch (_) {}
+}
+function diceBounceSfx(i, power) {
+  const ctx = diceAudio(); if (!ctx) return;
+  try {
+    const buf = diceNoise(ctx);
+    const now = ctx.currentTime;
+    const f = [310, 236, 178, 132][i] || 120;
+    const vol = [0.2, 0.13, 0.085, 0.05][i] || 0.04;
+    const osc = ctx.createOscillator(); osc.type = 'triangle';
+    const fr = f * (1 + 0.08 * (power - 1));
+    osc.frequency.setValueAtTime(fr, now);
+    osc.frequency.exponentialRampToValueAtTime(fr * 0.5, now + 0.085);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.13);
+    osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (_) {} };
+    if (buf) {
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1700;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(vol * 0.55, now);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+      src.connect(hp); hp.connect(ng); ng.connect(ctx.destination);
+      src.start(now); src.stop(now + 0.05);
+      src.onended = () => { try { src.disconnect(); hp.disconnect(); ng.disconnect(); } catch (_) {} };
     }
+  } catch (_) {}
+}
+function diceResultSfx(kind) {
+  const ctx = diceAudio(); if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const tone = (freq, at, dur, vol, type) => {
+      const osc = ctx.createOscillator(); osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now + at);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now + at);
+      g.gain.exponentialRampToValueAtTime(vol, now + at + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + at); osc.stop(now + at + dur + 0.02);
+      osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (_) {} };
+    };
+    if (kind === 'double') {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(f, i * 0.05, 0.36, 0.13, i % 2 ? 'sine' : 'triangle'));
+      tone(1046.5, 0.34, 0.55, 0.08, 'sine');
+    } else if (kind === 'high') {
+      tone(880, 0, 0.13, 0.12, 'triangle');
+      tone(1174.66, 0.08, 0.3, 0.13, 'triangle');
+      tone(1318.5, 0.19, 0.42, 0.07, 'sine');
+    } else {
+      tone(783.99, 0, 0.13, 0.11, 'triangle');
+      tone(1046.5, 0.095, 0.3, 0.12, 'triangle');
+    }
+  } catch (_) {}
+}
+
+// ---- charge ring (inline around the dice, visible only while holding the Roll button) ----
+function setDiceChargeVisual(level) {
+  const pair = document.getElementById('dicePair');
+  if (!pair) return;
+  const v = Math.max(0, Math.min(1, level));
+  pair.style.setProperty('--charge', v.toFixed(3));
+  let c = '#5edcff';
+  if (v >= 0.92) c = '#fff27a';
+  else if (v >= 0.64) c = '#ff9a2b';
+  else if (v >= 0.32) c = '#ffd23f';
+  pair.style.setProperty('--ring-c', c);
+}
+function startDiceCharge() {
+  if (diceCharge.pressing || !canPressRoll()) return;
+  diceCharge.pressing = true;
+  diceCharge.start = performance.now();
+  diceCharge.level = 0;
+  setDiceChargeVisual(0);
+  const pair = document.getElementById('dicePair');
+  if (pair) pair.classList.add('charging');
+  diceChargeToneStart();
+  const loop = (now) => {
+    if (!diceCharge.pressing) return;
+    const lv = Math.min(1, (now - diceCharge.start) / CHARGE_MS);
+    diceCharge.level = lv;
+    setDiceChargeVisual(lv);
+    diceCharge.raf = requestAnimationFrame(loop);
+  };
+  if (typeof requestAnimationFrame === 'function') diceCharge.raf = requestAnimationFrame(loop);
+}
+function endDiceCharge(cancel) {
+  if (!diceCharge.pressing) return;
+  diceCharge.pressing = false;
+  if (diceCharge.raf != null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(diceCharge.raf);
+  diceCharge.raf = null;
+  const held = performance.now() - diceCharge.start;
+  const lv = diceCharge.level;
+  diceChargeToneStop();
+  const pair = document.getElementById('dicePair');
+  if (pair) { pair.classList.remove('charging'); pair.style.setProperty('--charge', '0'); }
+  if (cancel) { diceCharge.level = 0; return; }
+  diceCharge.level = 0;
+  if (held >= CHARGE_MIN_HOLD && lv >= 0.2) {
+    diceIgnoreClickUntil = performance.now() + 400;
+    const power = lv >= 0.9 ? 3 : (lv >= 0.55 ? 2 : 1);
+    handleRoll(null, power);
   }
-  let r = rng() * total;
-  for (let i = 0; i < outcomes.length; i++) {
-    r -= outcomes[i][2];
-    if (r <= 0) return [outcomes[i][0], outcomes[i][1]];
+}
+
+// ---- cinematic dice engine ----
+function hideDiceBadge() {
+  const b = document.getElementById('diceResultBadge');
+  if (b) { b.classList.remove('show', 'double'); b.innerHTML = ''; }
+}
+function showDiceBadge(sum, isDouble) {
+  const b = document.getElementById('diceResultBadge');
+  if (!b) return;
+  b.classList.remove('show', 'double');
+  if (isDouble) {
+    b.classList.add('double');
+    b.innerHTML = '<span class="drb-sum">DOUBLE! ×2</span><span class="drb-sub">+' + sum + '</span>';
+  } else {
+    b.innerHTML = '<span class="drb-sum">+' + sum + '</span>';
   }
-  return [outcomes[outcomes.length - 1][0], outcomes[outcomes.length - 1][1]];
+  void b.offsetWidth;
+  b.classList.add('show');
 }
-function gaugeTick(dtMs) {
-  if (!gauge.active) return;
-  gauge.pos += gauge.dir * gauge.speed * dtMs;
-  if (gauge.pos >= 100) { gauge.pos = 100; gauge.dir = -1; }
-  if (gauge.pos <= 0) { gauge.pos = 0; gauge.dir = 1; }
-  updateGaugeMarker();
+function spawnDiceTrail(layer, x, y, size, angle, color, elong) {
+  if (!layer) return;
+  const el = document.createElement('div');
+  el.className = 'dice-trail';
+  const w = Math.max(5, size * 0.34);
+  el.style.width = w.toFixed(1) + 'px';
+  el.style.height = w.toFixed(1) + 'px';
+  el.style.setProperty('--tc', color);
+  el.style.transform = 'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - w / 2).toFixed(1) + 'px) rotate(' + angle.toFixed(0) + 'deg) scale(' + elong.toFixed(2) + ', .62)';
+  layer.appendChild(el);
+  setTimeout(() => { try { el.remove(); } catch (_) {} }, 380);
 }
-function gaugeLoop(ts) {
-  if (!gauge.active) return;
-  if (!gauge.last) gauge.last = ts;
-  const dt = Math.max(0, Math.min(64, ts - gauge.last));
-  gauge.last = ts;
-  gaugeTick(dt);
-  if (gauge.active) {
-    if (typeof requestAnimationFrame === 'function') gauge.raf = requestAnimationFrame(gaugeLoop);
-    else gauge.timer = setTimeout(() => gaugeLoop(Date.now()), 16);
+function spawnDiceWave(layer, x, y, color, scale, dur) {
+  if (!layer) return;
+  const el = document.createElement('div');
+  el.className = 'dice-wave';
+  el.style.left = x.toFixed(1) + 'px';
+  el.style.top = y.toFixed(1) + 'px';
+  el.style.setProperty('--wc', color);
+  el.style.setProperty('--ws', String(scale));
+  if (dur) el.style.animationDuration = dur + 'ms';
+  layer.appendChild(el);
+  setTimeout(() => { try { el.remove(); } catch (_) {} }, (dur || 560) + 60);
+}
+function spawnDiceSparks(layer, x, y, count, colors, spread, size) {
+  if (!layer) return;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'dice-spark';
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.7;
+    const r = spread * (0.45 + Math.random() * 0.75);
+    const sz = Math.max(3, size * (0.12 + Math.random() * 0.12));
+    el.style.width = sz.toFixed(1) + 'px';
+    el.style.height = sz.toFixed(1) + 'px';
+    el.style.left = x.toFixed(1) + 'px';
+    el.style.top = y.toFixed(1) + 'px';
+    el.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px');
+    el.style.setProperty('--dy', (Math.sin(a) * r - r * 0.25).toFixed(1) + 'px');
+    el.style.setProperty('--sc', colors[i % colors.length]);
+    el.style.animationDelay = (Math.random() * 0.05).toFixed(2) + 's';
+    layer.appendChild(el);
+    setTimeout(() => { try { el.remove(); } catch (_) {} }, 760);
   }
 }
-function startGauge() {
-  if (!state.players.length) return;
-  gauge.active = true;
-  gauge.pos = 0;
-  gauge.dir = 1;
-  gauge.last = 0;
-  updateGaugeUI();
-  showToast(tr('gaugeHint'));
-  if (typeof requestAnimationFrame === 'function') gauge.raf = requestAnimationFrame(gaugeLoop);
-  else gauge.timer = setTimeout(() => gaugeLoop(Date.now()), 16);
+function spawnDiceConfetti(layer, x, y, count, colors) {
+  if (!layer) return;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'dice-confetti';
+    const w = 4 + Math.random() * 5, h = 7 + Math.random() * 7;
+    el.style.width = w.toFixed(1) + 'px';
+    el.style.height = h.toFixed(1) + 'px';
+    el.style.left = x.toFixed(1) + 'px';
+    el.style.top = y.toFixed(1) + 'px';
+    el.style.background = colors[i % colors.length];
+    el.style.setProperty('--dx', ((Math.random() - 0.5) * 120).toFixed(1) + 'px');
+    el.style.setProperty('--dy', (-20 - Math.random() * 70).toFixed(1) + 'px');
+    el.style.setProperty('--rot', (Math.random() * 520 - 260).toFixed(0) + 'deg');
+    el.style.animationDelay = (Math.random() * 0.12).toFixed(2) + 's';
+    el.style.animationDuration = (0.85 + Math.random() * 0.45).toFixed(2) + 's';
+    layer.appendChild(el);
+    setTimeout(() => { try { el.remove(); } catch (_) {} }, 1500);
+  }
 }
-function cancelGauge() {
-  gauge.active = false;
-  if (gauge.raf != null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(gauge.raf);
-  if (gauge.timer) { clearTimeout(gauge.timer); gauge.timer = null; }
-  gauge.raf = null;
-  updateGaugeUI();
+function diceShake(px) {
+  try {
+    const bs = document.querySelector('.board-stage');
+    if (!bs || reducedMotion.matches) return;
+    bs.style.setProperty('--shake', (px || 2.5) + 'px');
+    bs.classList.remove('dice-shake'); void bs.offsetWidth; bs.classList.add('dice-shake');
+    setTimeout(() => { try { bs.classList.remove('dice-shake'); } catch (_) {} }, 260);
+  } catch (_) {}
 }
-function stopGauge() {
-  if (!gauge.active) return;
-  const zone = gaugeZoneAt(gauge.pos);
-  gauge.active = false;
-  if (gauge.raf != null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(gauge.raf);
-  if (gauge.timer) { clearTimeout(gauge.timer); gauge.timer = null; }
-  gauge.raf = null;
-  lastGaugeZone = zone;
-  updateGaugeUI();
-  showToast(tr(zone === 'golden' ? 'gaugeGoldenMsg' : 'gaugeStopped', { zone: gaugeZoneLabel(zone) }));
-  handleRoll(null, zone);
+
+function playDiceCinematic(d1, d2, opts) {
+  opts = opts || {};
+  const isDouble = !!opts.isDouble;
+  const power = Math.max(1, Math.min(3, opts.power || 1));
+  const sum = d1 + d2;
+  const pair = document.getElementById('dicePair');
+  const center = document.querySelector('.board-center');
+  const die1 = document.getElementById('die1');
+  const die2 = document.getElementById('die2');
+  if (!pair || !die1 || !die2) return Promise.resolve();
+  const scene1 = die1.parentElement, scene2 = die2.parentElement;
+  const sh1 = document.getElementById('dieShadow1'), sh2 = document.getElementById('dieShadow2');
+  const layer = document.getElementById('diceFxLayer');
+
+  if (reducedMotion.matches || typeof requestAnimationFrame !== 'function') {
+    hideDiceBadge();
+    setDieFace(die1, d1); setDieFace(die2, d2);
+    showDiceBadge(sum, isDouble);
+    return Promise.resolve();
+  }
+
+  const token = ++diceAnimToken;
+  hideDiceBadge();
+  const pairW = pair.clientWidth || 120;
+  const pairH = pair.clientHeight || 50;
+  const size = scene1.offsetWidth || 40;
+  const cx0 = pairW / 2, cy0 = pairH / 2;
+  const rest1x = scene1.offsetLeft + scene1.offsetWidth / 2 - cx0;
+  const rest1y = scene1.offsetTop + scene1.offsetHeight / 2 - cy0;
+  const rest2x = scene2.offsetLeft + scene2.offsetWidth / 2 - cx0;
+  const rest2y = scene2.offsetTop + scene2.offsetHeight / 2 - cy0;
+  if (sh1) { sh1.style.width = (size * 0.95).toFixed(1) + 'px'; sh1.style.height = (size * 0.3).toFixed(1) + 'px'; }
+  if (sh2) { sh2.style.width = (size * 0.95).toFixed(1) + 'px'; sh2.style.height = (size * 0.3).toFixed(1) + 'px'; }
+  pair.classList.add('tossing');
+  if (center) center.classList.add('dice-tossing');
+
+  die1.style.transition = 'none'; die2.style.transition = 'none';
+  setDieFace(die1, d1); setDieFace(die2, d2);
+
+  const fly = 520, b1 = 190, b2 = 125, b3 = 75;
+  const tLand = fly, tEnd = fly + b1 + b2 + b3; // 910ms: settle
+  const hold = isDouble ? 360 : 250;             // reveal → resolve (일반 ~1.16초 / 더블 ~1.27초)
+  const apex1 = (2.9 + 0.5 * (power - 1)) * size;
+  const apex2 = (2.65 + 0.5 * (power - 1)) * size;
+  const start1x = 0.85 * size, start1y = 1.55 * size;
+  const start2x = -0.85 * size, start2y = 1.55 * size;
+
+  let tPrev = 0, trailNext = 0, lastBounce = -1, revealed = false, done = false;
+  const timers = [];
+  const clearTimers = () => { timers.forEach(id => clearTimeout(id)); timers.length = 0; };
+  const finish = (resolve) => {
+    if (done) return; done = true;
+    clearTimers();
+    scene1.style.transform = ''; scene2.style.transform = '';
+    die1.style.transition = ''; die2.style.transition = '';
+    scene1.classList.remove('result-pop'); scene2.classList.remove('result-pop');
+    pair.classList.remove('tossing');
+    if (center) center.classList.remove('dice-tossing');
+    if (sh1) sh1.style.opacity = '0';
+    if (sh2) sh2.style.opacity = '0';
+    resolve();
+  };
+
+  const colorsBase = isDouble ? ['#ffd23f', '#ff4fd8', '#5edcff', '#fff27a']
+    : (sum >= 10 ? ['#ff8a2b', '#ffd23f', '#ff5a36', '#fff27a'] : ['#ffd23f', '#5edcff', '#fff27a', '#7dd3fc']);
+
+  const setShadow = (sh, x, floorY, height) => {
+    if (!sh) return;
+    const w = size * 0.95, h = size * 0.3;
+    const k = Math.max(0, Math.min(1, height / (6.5 * size)));
+    const sc = 1 - 0.58 * k;
+    const op = Math.max(0.08, 0.42 - 0.36 * k);
+    sh.style.opacity = op.toFixed(2);
+    sh.style.transform = 'translate(' + (cx0 + x - w / 2).toFixed(1) + 'px,' + (cy0 + floorY - h / 2).toFixed(1) + 'px) scale(' + sc.toFixed(2) + ')';
+  };
+  const setDie = (scene, x, y, z, rx, ry, rz, sc) => {
+    scene.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+  };
+  const floorY1 = rest1y + size * 0.52, floorY2 = rest2y + size * 0.52;
+  const landX = (rest1x + rest2x) / 2, landY = (rest1y + rest2y) / 2;
+  const px = (x) => cx0 + x, py = (y) => cy0 + y;
+  let prevPos = [{ x: start1x, y: start1y }, { x: start2x, y: start2y }];
+
+  // 첫 프레임 전에 '손 속' 시작 위치로 즉시 이동
+  setDie(scene1, start1x, start1y, 0, -14, -20, 0, 1);
+  setDie(scene2, start2x, start2y, 0, -14, -20, 0, 1);
+  diceWhooshSfx(power);
+
+  return new Promise(resolve => {
+    const tStart = performance.now();
+
+    const loop = (now) => {
+      if (done) return;
+      if (token !== diceAnimToken) { finish(resolve); return; }
+      const t = now - tStart;
+      tPrev = t;
+
+      if (t < fly) {
+        // ---------- 공중 포물선 비행 + 텀블링 ----------
+        const u = Math.max(0, Math.min(1, t / fly));
+        const x1 = start1x + (rest1x - start1x) * u;
+        const y1 = start1y + (rest1y - start1y) * u - 4 * apex1 * u * (1 - u);
+        const z1 = Math.sin(Math.PI * u) * 1.25 * size;
+        const x2 = start2x + (rest2x - start2x) * u;
+        const y2 = start2y + (rest2y - start2y) * u - 4 * apex2 * u * (1 - u);
+        const z2 = Math.sin(Math.PI * u) * 1.25 * size;
+        const sc = 1 + 0.26 * Math.sin(Math.PI * u) * (0.94 + 0.06 * power);
+        setDie(scene1, x1, y1, z1, -14 + u * 720, -20 + u * 540, u * 360, sc);
+        setDie(scene2, x2, y2, z2, -14 - u * 720, -20 - u * 540, -u * 360, sc);
+        setShadow(sh1, x1, floorY1, floorY1 - y1);
+        setShadow(sh2, x2, floorY2, floorY2 - y2);
+        if (t >= trailNext && layer) {
+          trailNext = t + 26;
+          const vx1 = x1 - prevPos[0].x, vy1 = y1 - prevPos[0].y;
+          const vx2 = x2 - prevPos[1].x, vy2 = y2 - prevPos[1].y;
+          const ang1 = Math.atan2(vy1, vx1) * 180 / Math.PI;
+          const ang2 = Math.atan2(vy2, vx2) * 180 / Math.PI;
+          const spd = Math.sqrt(vx1 * vx1 + vy1 * vy1);
+          const elong = 1.15 + Math.min(1.5, spd * 0.045);
+          spawnDiceTrail(layer, px(x1), py(y1), size, ang1, isDouble ? '#ffd23f' : '#5edcff', elong);
+          spawnDiceTrail(layer, px(x2), py(y2), size, ang2, isDouble ? '#ff4fd8' : '#ffd23f', elong);
+          if (u > 0.55 && Math.random() < 0.55) {
+            spawnDiceTrail(layer, px(x1 - vx1 * 0.6), py(y1 - vy1 * 0.6), size, ang1, '#ffffff', elong * 1.45);
+          }
+        }
+        prevPos[0] = { x: x1, y: y1 }; prevPos[1] = { x: x2, y: y2 };
+      } else if (t < tEnd) {
+        // ---------- 3회 리얼 바운스 ----------
+        let v = 0, h = 0, idx = 0;
+        if (t < tLand + b1) { v = (t - tLand) / b1; h = (1.0 + 0.22 * (power - 1)) * size; idx = 0; }
+        else if (t < tLand + b1 + b2) { v = (t - tLand - b1) / b2; h = 0.44 * size; idx = 1; }
+        else { v = (t - tLand - b1 - b2) / b3; h = 0.16 * size; idx = 2; }
+        const lift = Math.sin(Math.PI * v) * h;
+        const wob = Math.sin(Math.PI * v) * (idx === 0 ? 14 : (idx === 1 ? 8 : 4));
+        setDie(scene1, rest1x, rest1y - lift, 0, -14 + wob, -20, wob * 0.5, 1 + 0.05 * Math.sin(Math.PI * v));
+        setDie(scene2, rest2x, rest2y - lift, 0, -14 - wob, -20, -wob * 0.5, 1 + 0.05 * Math.sin(Math.PI * v));
+        setShadow(sh1, rest1x, floorY1, floorY1 - (rest1y - lift));
+        setShadow(sh2, rest2x, floorY2, floorY2 - (rest2y - lift));
+        if (idx !== lastBounce) {
+          lastBounce = idx;
+          diceBounceSfx(idx, power);
+          if (idx === 0) {
+            diceShake(2 + power * 0.6);
+            if (layer) {
+              const waveCol = isDouble ? '#ffd23f' : (sum >= 10 ? '#ffa32b' : '#ffe066');
+              const big = sum >= 10 || isDouble;
+              spawnDiceWave(layer, px(landX), py(landY + size * 0.15), waveCol, big ? 9.5 : 7.2, 580);
+              spawnDiceWave(layer, px(landX), py(landY + size * 0.15), '#5edcff', 5.2, 480);
+              spawnDiceSparks(layer, px(landX), py(landY + size * 0.1), big ? 18 : 12, colorsBase, size * (1.7 + 0.25 * power), size);
+            }
+          }
+        }
+      } else {
+        // ---------- 착지 정지 + 결과 공개 ----------
+        if (lastBounce < 3) {
+          lastBounce = 3;
+          diceBounceSfx(3, power);
+        }
+        scene1.style.transform = ''; scene2.style.transform = '';
+        if (sh1) sh1.style.opacity = '0';
+        if (sh2) sh2.style.opacity = '0';
+        if (!revealed) {
+          revealed = true;
+          showDiceBadge(sum, isDouble);
+          scene1.classList.add('result-pop'); scene2.classList.add('result-pop');
+          const kind = isDouble ? 'double' : (sum >= 10 ? 'high' : 'normal');
+          diceResultSfx(kind);
+          if (layer) {
+            const lx = px(landX), ly = py(landY + size * 0.12);
+            if (isDouble) {
+              spawnDiceWave(layer, lx, ly, '#ffd23f', 11, 620);
+              timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#ff4fd8', 8.5, 560), 110));
+              timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#5edcff', 13, 700), 210));
+              spawnDiceSparks(layer, lx, ly, 26, colorsBase, size * 2.9, size);
+              spawnDiceConfetti(layer, lx, ly - size * 0.6, 22, colorsBase);
+            } else if (sum >= 10) {
+              spawnDiceWave(layer, lx, ly, '#ff8a2b', 10.5, 600);
+              spawnDiceSparks(layer, lx, ly, 20, colorsBase, size * 2.4, size);
+            } else {
+              spawnDiceWave(layer, lx, ly, '#ffd23f', 6.4, 460);
+              spawnDiceSparks(layer, lx, ly, 10, colorsBase, size * 1.5, size);
+            }
+          }
+        }
+      }
+      if (t >= tEnd + hold) { finish(resolve); return; }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
 }
-function toggleGaugeMode() {
-  gaugeMode = !gaugeMode;
-  try { localStorage.setItem('marble_gauge', gaugeMode ? '1' : '0'); } catch (_) {}
-  if (!gaugeMode) cancelGauge();
-  updateGaugeUI();
-  renderAll();
-  showToast(tr(gaugeMode ? 'gaugeOnToast' : 'gaugeOffToast'));
-}
-function canUseGauge() {
-  const cur = state.players[state.turnIdx];
-  if (!cur || state.busy || state.gameOver || state.selectingTileMode || state.onlinePending) return false;
-  if (cur.isAI) return false;
-  if (state.mode === 'online') return cur.uid === state.myUid;
-  return true;
-}
+
 function onRollClick() {
-  if (gauge.active) { stopGauge(); return; }
-  if (gaugeMode && canUseGauge()) { startGauge(); return; }
-  handleRoll(null);
+  if (performance.now() < diceIgnoreClickUntil) return;
+  handleRoll(null, 1);
 }
+
+// ---------- roll button: short tap = instant roll · long press = hidden power charge ----------
+(function bindRollButton() {
+  const btn = document.getElementById('btnRoll');
+  if (!btn) return;
+  btn.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    if (!canPressRoll()) return;
+    try { if (btn.setPointerCapture && ev.pointerId != null) btn.setPointerCapture(ev.pointerId); } catch (_) {}
+    startDiceCharge();
+  });
+  btn.addEventListener('pointerup', () => endDiceCharge(false));
+  btn.addEventListener('pointercancel', () => endDiceCharge(true));
+  btn.addEventListener('lostpointercapture', () => { if (diceCharge.pressing) endDiceCharge(false); });
+  btn.addEventListener('contextmenu', (ev) => ev.preventDefault());
+})();
 
 function updateRecordText() {
   const rec = loadRecord();
@@ -18536,6 +19095,19 @@ function setLang(code) {
   else if (document.getElementById('modalBackdrop').classList.contains('open')) closeModal();
 }
 
+// v10.2: coastal/harbor cities use the harbor night diorama, inland/traditional cities the hanok night diorama.
+const HARBOR_CITIES = ['busan', 'jeju', 'gangneung', 'yeosu', 'sokcho', 'tongyeong', 'geoje', 'pohang', 'mokpo', 'ulsan', 'yangyang', 'namhae', 'changwon'];
+function boardBackdropKind(id) { return HARBOR_CITIES.indexOf(id) >= 0 ? 'harbor' : 'hanok'; }
+function applyBoardBackdrop(id) {
+  const bc = document.querySelector('.board-center');
+  if (!bc) return;
+  const kind = boardBackdropKind(id);
+  const file = kind === 'harbor' ? 'assets/board_bg_harbor_night.webp' : 'assets/board_bg_hanok_night.webp';
+  bc.style.setProperty('--board-bg', 'url("' + file + '")');
+  bc.dataset.backdrop = kind;
+  bc.classList.toggle('bd-harbor', kind === 'harbor');
+  bc.classList.toggle('bd-hanok', kind === 'hanok');
+}
 function setCityBoard(id) {
   if (!CITY_BOARDS[id]) id = 'busan';
   currentCity = id;
@@ -18546,6 +19118,8 @@ function setCityBoard(id) {
     return copy;
   });
   document.documentElement.style.setProperty('--city-accent', BOARD.accent || '#0fb5ae');
+  applyBoardBackdrop(id);
+  hideArrivalCard();
   renderChips();
   buildBoardDOM();
 }
@@ -18994,17 +19568,22 @@ function renderAll() {
     }
 
     tok.innerHTML = '';
+    const curTok = state.players[state.turnIdx];
+    let tokCount = 0;
     state.players.forEach(p => {
       if (!p.bankrupt && p.pos === idx) {
+        const isTurnTok = !!curTok && curTok.id === p.id && !state.gameOver;
         const dot = document.createElement('div');
-        dot.className = 'token';
+        dot.className = 'token' + (isTurnTok ? ' is-turn' : '');
         dot.dataset.pid = String(p.id);
         dot.style.background = p.color;
         dot.style.borderColor = '#fff';
-        dot.innerHTML = `<span class="token-face" style="background:${p.color}">${pAvatarHtml(p)}</span>`;
+        dot.innerHTML = (isTurnTok ? '<span class="token-spot"></span>' : '') + `<span class="token-face" style="background:${p.color}">${pAvatarHtml(p)}</span>`;
         tok.appendChild(dot);
+        tokCount++;
       }
     });
+    tok.classList.toggle('many', tokCount > 1);
 
     tileEl.classList.remove('selectable');
     if (state.selectingTileMode === 'festival' && t.owner === state.turnIdx && t.type === 'city') {
@@ -19026,10 +19605,7 @@ function renderAll() {
   const dis = state.busy || state.gameOver || (cur && cur.isAI && state.mode !== 'online') || !isMyOnlineTurn || !!state.selectingTileMode || !!state.onlinePending;
   const rollBtn = document.getElementById('btnRoll');
   rollBtn.disabled = dis;
-  rollBtn.textContent = gauge.active ? tr('gaugeStopBtn') : tr('btnRoll');
-  document.getElementById('btnRealDice').disabled = dis || state.mode === 'online';
-  const gbtn = document.getElementById('btnGauge');
-  if (gbtn) gbtn.disabled = !canUseGauge() && !gauge.active;
+  rollBtn.textContent = tr('btnRoll');
   // island bail button (local + online): shown when my stranded player can pay bail right now
   const bailEl = document.getElementById('btnBail');
   if (bailEl) {
@@ -19041,6 +19617,13 @@ function renderAll() {
     bailEl.disabled = !canBail;
     bailEl.textContent = tr('btnBail', { x: mFull(bail) });
   }
+  (function guardArrivalCard() {
+    const card = document.getElementById('arrivalCard');
+    if (!card || !card.classList.contains('show')) return;
+    const pk = card.dataset.pk, tile = card.dataset.tile;
+    const pl = (state.players || []).find(q => String(q.uid || q.id) === pk);
+    if (card.dataset.city !== currentCity || !pl || String(pl.pos) !== tile) hideArrivalCard();
+  })();
   fitBoard();
   updateCityOwnBadge();
   updateDefBar();
@@ -19165,6 +19748,7 @@ function endGame(winner, reason) {
 }
 
 function openModal(title, color, html, kind) {
+  hideArrivalCard();
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalHead').style.background = color;
   document.getElementById('modalBody').innerHTML = html;
@@ -19386,6 +19970,8 @@ function applyOnlineState(d) {
   }
   setDieFace(document.getElementById('die1'), st.dice[0]);
   setDieFace(document.getElementById('die2'), st.dice[1]);
+  hideDiceBadge();
+  if (st.phase !== 'playing') hideArrivalCard();
   document.getElementById('doubleTag').classList.toggle('show', st.doubleStreak > 0);
   const feed = document.getElementById('feedList');
   feed.innerHTML = '';
@@ -19648,6 +20234,8 @@ function initGame(mode, count, myCharId, maxRounds) {
   defHintOverride = null;
   document.getElementById('feedList').innerHTML = '';
   document.getElementById('doubleTag').classList.remove('show');
+  hideDiceBadge();
+  hideArrivalCard();
   addFeed(tr('welcome', { start: plainName(TILES[0]), cash: mFull(state.players[0].cash) }));
   if (state.players[0].angel) addFeed(`${state.players[0].icon} ${state.players[0].name}: ` + tr('skillStartAngel'));
   // turn interest for the first player (Dodalssu +3 / Bitdori +5 ...)
@@ -19666,9 +20254,10 @@ function applyTurnInterest(p, silentRender) {
   if (!silentRender) renderAll();
 }
 
-async function handleRoll(forcedDice = null, zone = null) {
+async function handleRoll(forcedDice = null, power = 1) {
+  hideArrivalCard();
   if (state.mode === 'online') {
-    await sendOnlineAction(zone ? { action: 'roll', zone } : { action: 'roll' });
+    await sendOnlineAction({ action: 'roll' });
     return;
   }
   if (state.busy || state.gameOver) return;
@@ -19689,31 +20278,16 @@ async function handleRoll(forcedDice = null, zone = null) {
   }
 
   state.busy = true;
-  if (gauge.active) { gauge.active = false; if (gauge.raf != null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(gauge.raf); if (gauge.timer) { clearTimeout(gauge.timer); gauge.timer = null; } gauge.raf = null; }
-  updateGaugeUI();
   renderAll();
-
-  const d1El = document.getElementById('die1');
-  const d2El = document.getElementById('die2');
-  const pairEl = document.getElementById('dicePair');
-  d1El.classList.add('rolling');
-  d2El.classList.add('rolling');
-  if (pairEl && pairEl.classList) pairEl.classList.add('rolling');
-  playBeep(320, 0.06);
-
-  await new Promise(r => setTimeout(r, 420));
-  d1El.classList.remove('rolling');
-  d2El.classList.remove('rolling');
-  if (pairEl && pairEl.classList) pairEl.classList.remove('rolling');
 
   let d1, d2;
   if (forcedDice) { d1 = forcedDice[0]; d2 = forcedDice[1]; }
-  else if (zone) { const rolled = rollDiceForZone(zone); d1 = rolled[0]; d2 = rolled[1]; }
   else { d1 = Math.floor(Math.random() * 6) + 1; d2 = Math.floor(Math.random() * 6) + 1; }
-  setDieFace(d1El, d1);
-  setDieFace(d2El, d2);
   const isDouble = d1 === d2;
   const sum = d1 + d2;
+
+  // v10.2: 시네마틱 3D 주사위 연출(포물선·바운스·충격파·스파크·결과 배지) 완료 후 게임 로직 진행
+  await playDiceCinematic(d1, d2, { isDouble, power: power || 1 });
 
   if (p.islandTurns > 0) {
     const bail = islandBailCost(p);
@@ -19832,6 +20406,7 @@ async function movePlayerSteps(p, steps, isDouble = false) {
       hopSound(i, steps);
       await hopPlayerTo(p, hopFrom, p.pos, i, steps);
       const last = i === steps - 1;
+      spawnHopLandFx(p.pos, last);
       flashTile(p.pos, passedStart ? 'start' : (last ? 'land' : 'step'));
       if (last) glowToken(p.id);
       const dst = document.querySelector(`#tok-${p.pos} .token[data-pid="${p.id}"]`);
@@ -19845,12 +20420,95 @@ async function movePlayerSteps(p, steps, isDouble = false) {
   await resolveLanding(p, isDouble);
 }
 
-// v10: city card on landing. Camera zoom is skipped for reduced motion; the card and outline stay.
+// v10.2: arrival glass card (dark navy + gold) with emblem, label, name, meta & one-liner.
 let arrivalTimer = null;
+let arrivalKey = '';
+function hideArrivalCard() {
+  clearTimeout(arrivalTimer); arrivalTimer = null;
+  const card = document.getElementById('arrivalCard');
+  if (card) card.classList.remove('show');
+  const grid = document.getElementById('boardGrid');
+  if (grid) {
+    grid.querySelectorAll('.arrive-focus').forEach(el => el.classList.remove('arrive-focus'));
+    grid.style.scale = '';
+  }
+}
+function arrivalLabelKey(type) {
+  if (type === 'start') return 'arrivalLabelStart';
+  if (type === 'island') return 'arrivalLabelIsland';
+  if (type === 'airport') return 'arrivalLabelAirport';
+  if (type === 'festival') return 'arrivalLabelFestival';
+  if (type === 'chance') return 'arrivalLabelChance';
+  if (type === 'tax') return 'arrivalLabelTax';
+  return 'arrivalLabelLand';
+}
+function arrivalTilePrettyName(t) {
+  if (!t) return '';
+  return L(t.name).replace(/\n/g, ' · ');
+}
+function arrivalMetaText(p, t) {
+  if (t.type === 'city' || t.type === 'resort') {
+    const owner = (t.owner != null && state.players[t.owner]) ? state.players[t.owner] : null;
+    if (owner) {
+      const toll = calcTileToll(t);
+      return tr('arrivalTollMeta', { x: mShort(toll) }) + ' · ' + (owner.id === p.id ? tr('arrivalMineMeta') : tr('arrivalOwnerMeta', { name: owner.name }));
+    }
+    return tr('arrivalPriceMeta', { x: mShort(t.price) });
+  }
+  if (t.type === 'start') {
+    const bonus = 20 + pvNum(p, 'startBonus', 0);
+    return tr('arrivalStartMeta', { x: mShort(bonus) });
+  }
+  if (t.type === 'island') return tr('arrivalIslandMeta', { x: mShort(islandBailCost(p)) });
+  if (t.type === 'airport') return tr('arrivalAirportMeta');
+  if (t.type === 'festival') return tr('arrivalFestivalMeta');
+  if (t.type === 'chance') return tr('arrivalChanceMeta');
+  if (t.type === 'tax') return tr('arrivalTaxMeta');
+  return '';
+}
+function arrivalDescText(p, t) {
+  const city = L(BOARD.name);
+  const owner = (t.owner != null && state.players[t.owner]) ? state.players[t.owner] : null;
+  if (t.type === 'city') {
+    if (!owner) return tr('arrivalDescCity', { city: city });
+    if (owner.id === p.id) {
+      const lv = t.level || 0;
+      if (lv >= 4) return tr('arrivalDescCityMax');
+      return tr('arrivalDescCityMine', { lv: tr('lv' + (lv + 1)) });
+    }
+    return tr('arrivalDescCityOther', { name: owner.name });
+  }
+  if (t.type === 'resort') return tr('arrivalDescResort', { city: city });
+  if (t.type === 'start') return tr('arrivalDescStart');
+  if (t.type === 'island') return tr('arrivalDescIsland');
+  if (t.type === 'airport') return tr('arrivalDescAirport');
+  if (t.type === 'festival') return tr('arrivalDescFestival');
+  if (t.type === 'chance') return tr('arrivalDescChance');
+  if (t.type === 'tax') return tr('arrivalDescTax');
+  return '';
+}
+function arrivalSubText(p, t) {
+  const city = L(BOARD.name);
+  if (t.type === 'city') {
+    const spec = citySpecialty();
+    return spec ? city + ' · ' + spec : city;
+  }
+  if (t.type === 'resort') return city + ' · ' + tr('arrivalResortTag');
+  return city;
+}
+function arrivalEmblemHtml(t) {
+  if (t.type === 'city') {
+    const hex = (COLOR_GROUPS[t.group] && COLOR_GROUPS[t.group].hex) || '#e0492f';
+    return '<span class="ac-mini">' + bldSvg(2, hex) + '</span>';
+  }
+  return '<span class="ac-emoji">' + (t.icon || '⭐') + '</span>';
+}
 function showArrival(p, idx) {
-  const t = TILES[idx], stage = document.getElementById('boardStage'), grid = document.getElementById('boardGrid');
+  const t = TILES[idx], grid = document.getElementById('boardGrid');
   const tileEl = grid && grid.querySelector(`.tile[data-idx="${idx}"]`);
-  if (!t || !stage || !tileEl) return;
+  if (!t || !grid || !tileEl || !p) return;
+  const pk = p.uid || p.id;
+  const key = [currentCity, pk, idx, state.round, state.turnIdx].join('|');
   let card = document.getElementById('arrivalCard');
   if (!card) {
     card = document.createElement('div');
@@ -19858,10 +20516,27 @@ function showArrival(p, idx) {
     card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
     document.body.appendChild(card);
   }
-  const owner = t.owner != null ? (state.players || []).find(q => q.id === t.owner) : null;
-  card.innerHTML = `<b>${esc(plainName(t))}</b><small>${esc((p.icon || '') + ' ' + p.name)}${owner ? ' · 🏠 ' + esc(owner.name) : ''}</small>`;
+  if (key === arrivalKey && card.classList.contains('show')) return;
+  arrivalKey = key;
+  card.dataset.pk = String(pk); card.dataset.tile = String(idx); card.dataset.city = currentCity;
+  const r = grid.getBoundingClientRect();
+  const dsEl = document.querySelector('.dice-stage');
+  const dsRect = dsEl ? dsEl.getBoundingClientRect() : null;
+  const anchorTop = dsRect ? Math.max(r.top + 40, dsRect.top - 8) : (r.top + r.height * 0.46);
+  card.style.left = (r.left + r.width / 2).toFixed(1) + 'px';
+  card.style.top = anchorTop.toFixed(1) + 'px';
+  card.style.width = Math.round(Math.max(232, Math.min(420, r.width * 0.74))) + 'px';
+  card.innerHTML = `<div class="ac-emblem"><div class="ac-emblem-frame">${arrivalEmblemHtml(t)}</div></div>`
+    + `<div class="ac-main">`
+    + `<div class="ac-label">${esc(tr(arrivalLabelKey(t.type)))}</div>`
+    + `<div class="ac-name">${esc(arrivalTilePrettyName(t))}</div>`
+    + `<div class="ac-sub">${esc(arrivalSubText(p, t))}</div>`
+    + `<div class="ac-meta">${esc(arrivalMetaText(p, t))}</div>`
+    + `<div class="ac-desc">${esc(arrivalDescText(p, t))}</div>`
+    + `</div>`;
   grid.querySelectorAll('.arrive-focus').forEach(el => el.classList.remove('arrive-focus'));
   tileEl.classList.add('arrive-focus');
+  void card.offsetWidth;
   card.classList.add('show');
   if (!reducedMotion.matches) {
     grid.style.transformOrigin = `${tileEl.offsetLeft + tileEl.offsetWidth / 2}px ${tileEl.offsetTop + tileEl.offsetHeight / 2}px`;
@@ -19870,13 +20545,15 @@ function showArrival(p, idx) {
   clearTimeout(arrivalTimer);
   arrivalTimer = setTimeout(() => {
     card.classList.remove('show'); tileEl.classList.remove('arrive-focus'); grid.style.scale = '';
-  }, 1700);
+  }, 2300);
 }
 
 async function resolveLanding(p, isDouble) {
   const t = TILES[p.pos];
   const tName = plainName(t);
   showArrival(p, p.pos);
+  // v10.2: 도착 카드를 먼저 보여준 뒤 액션 모달/정산이 이어지도록 짧은 비트(동작 줄이기 설정 시 생략)
+  if (!reducedMotion.matches) await new Promise(r => setTimeout(r, 650));
 
   if (t.type === 'start') {
     const stopBonus = 20 + pvNum(p, 'startBonus', 0);
@@ -20285,29 +20962,8 @@ function endTurn(isDouble) {
 
 // ---------- buttons ----------
 document.getElementById('btnRoll').onclick = onRollClick;
-document.getElementById('btnGauge').onclick = toggleGaugeMode;
 document.getElementById('btnBail').onclick = onBailClick;
 document.getElementById('btnTilt').onclick = toggleTilt;
-document.getElementById('btnRealDice').onclick = () => {
-  let rd1 = 1, rd2 = 1;
-  const drawRD = () => {
-    openModal(tr('diceModalTitle'), '#102a49', `
-      <div style="font-size:13px;color:#5c6b7f;">${esc(tr('diceModalDesc'))}</div>
-      <div style="font-weight:800;font-size:13px;">${tr('diceFirst', { n: rd1 })}</div>
-      <div class="seg-group">${[1, 2, 3, 4, 5, 6].map(n => `<button class="seg-btn ${rd1 === n ? 'active' : ''}" data-d1="${n}">${n}</button>`).join('')}</div>
-      <div style="font-weight:800;font-size:13px;">${tr('diceSecond', { n: rd2 })}</div>
-      <div class="seg-group">${[1, 2, 3, 4, 5, 6].map(n => `<button class="seg-btn ${rd2 === n ? 'active' : ''}" data-d2="${n}">${n}</button>`).join('')}</div>
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="closeModal()">${esc(tr('cancelBtn'))}</button>
-        <button class="btn-primary" id="rdGo">${esc(tr('diceGoBtn', { a: rd1, b: rd2, sum: rd1 + rd2 }))}</button>
-      </div>
-    `);
-    document.querySelectorAll('[data-d1]').forEach(b => { b.onclick = () => { rd1 = parseInt(b.dataset.d1, 10); drawRD(); }; });
-    document.querySelectorAll('[data-d2]').forEach(b => { b.onclick = () => { rd2 = parseInt(b.dataset.d2, 10); drawRD(); }; });
-    document.getElementById('rdGo').onclick = () => { closeModal(); handleRoll([rd1, rd2]); };
-  };
-  drawRD();
-};
 document.getElementById('btnNewGame').onclick = () => { pendingSetupChar = null; openSetupModal(); };
 document.getElementById('btnSound').onclick = () => {
   soundOn = !soundOn;
@@ -20716,7 +21372,6 @@ setCityBoard(currentCity);
 if (state.myChar && !CHAR_MAP[state.myChar]) state.myChar = 'boogi';
 initGame('ai', 2, state.myChar, selRoundsForSetup);
 renderAll();
-updateGaugeUI();
 buildIntro();
 if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('resize', fitBoard);
