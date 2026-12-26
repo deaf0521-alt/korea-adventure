@@ -19,6 +19,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP_DATA = tempfile.mkdtemp(prefix="korea-marble-test-")
 os.environ["DATA_DIR"] = TMP_DATA
+os.environ["ALLOW_X_USER"] = "1"  # 기존 헤더 시나리오 유지(게이트웨이 모드)
 sys.path.insert(0, HERE)
 
 import app as marble  # noqa: E402
@@ -199,12 +200,12 @@ def main():
     r = c1.post("/api/room/create", headers=h1, json={"name": "호진", "city": "seoul", "lang": "ko",
                                                       "char": "mori", "rounds": 20, "code": "HDRTEST"})
     d = r.get_json()
-    check("헤더 P1: 방 생성 (서울, 20라운드)", r.status_code == 200 and d["myUid"] == "hdr-p1"
+    check("헤더 P1: 방 생성 (서울, 20라운드)", r.status_code == 200 and d["myUid"] == marble.public_id("HDRTEST", "hdr-p1")
           and d["state"]["city"] == "seoul" and d["state"]["maxRounds"] == 20, f"code={d.get('code')}")
 
     r = c2.post("/api/room/join", headers=h2, json={"code": "HDRTEST", "name": "친구", "char": "kkumdori"})
     d = r.get_json()
-    check("헤더 P2: 방 입장", r.status_code == 200 and len(d["state"]["players"]) == 2 and d["myUid"] == "hdr-p2",
+    check("헤더 P2: 방 입장", r.status_code == 200 and len(d["state"]["players"]) == 2 and d["myUid"] == marble.public_id("HDRTEST", "hdr-p2"),
           f"players={[p['name'] for p in d['state']['players']]}")
 
     r = c1.post("/api/room/options", headers=h1, json={"code": "HDRTEST", "rounds": 10})
@@ -244,7 +245,7 @@ def main():
         cur = st["players"][st["turnIdx"]]
         uid = cur["uid"]
         # AI는 방장(P1) 클라이언트가 대신 조작 (원본 프런트엔드와 동일)
-        actor = uid if not cur["isAI"] else "hdr-p1"
+        actor = {marble.public_id("HDRTEST", u): u for u in ("hdr-p1", "hdr-p2")}.get(uid, "hdr-p1")
         hdr = {"X-User": actor}
         pend = st.get("pending")
         if pend is None:
@@ -267,6 +268,7 @@ def main():
                 payload = {"code": "HDRTEST", "action": "decide", "accept": False}
             else:
                 raise AssertionError(f"알 수 없는 pending: {ptype}")
+        payload["ver"] = clients[actor].get("/api/room/state?code=HDRTEST", headers=hdr).get_json()["ver"]
         rr = clients[actor].post("/api/room/action", headers=hdr, json=payload)
         if rr.status_code != 200:
             raise AssertionError(f"action 실패 {rr.status_code}: {rr.get_data()[:200]!r}")

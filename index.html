@@ -2851,6 +2851,21 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
   line-height: 1;
   cursor: pointer;
 }
+/* ===== v10: board size, arrival card, camera focus ===== */
+@media (max-width: 520px) { :root { --tilt: 12deg; --tilt-scale: 0.98; } }
+@media (min-width: 880px) {
+  .app-shell { max-width: 1320px; }
+  .board-stage { width: min(100%, calc(100dvh - 190px - env(safe-area-inset-bottom)), 820px); }
+}
+.board-stage .board-grid { transition: scale .35s ease; }
+.arrival-card { position: fixed; left: 50%; top: 9%; translate: -50% 0; z-index: 2000; max-width: 74%;
+  padding: 8px 16px; border-radius: 14px; background: #fff8e8; color: #3d2108; border: 2px solid #e9b269;
+  box-shadow: 0 10px 22px rgba(0,0,0,.4); text-align: center; pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity .2s ease; }
+.arrival-card.show { opacity: 1; visibility: visible; }
+.arrival-card b { display: block; font-size: 17px; }
+.arrival-card small { font-size: 12px; font-weight: 700; }
+.tile.arrive-focus { outline: 3px solid #ffcf33; outline-offset: -1px; }
 </style>
 </head>
 <body>
@@ -18896,7 +18911,7 @@ function fitBoard() {
   if (!stage || !stage.clientWidth || !stage.clientHeight) return;
   const wide = (typeof window !== 'undefined' && window.innerWidth >= 880);
   const availW = Math.max(200, stage.clientWidth - (wide ? 348 : 0));
-  const size = Math.max(200, Math.min(availW, stage.clientHeight, 580));
+  const size = Math.max(200, Math.min(availW, stage.clientHeight, wide ? 820 : 640));
   st.style.width = size + 'px';
 }
 
@@ -19400,6 +19415,9 @@ function applyOnlineState(d) {
 
   renderAll();
   try {
+    st.players.forEach(p => {
+      if (p.uid && prevPosByUid[p.uid] !== undefined && prevPosByUid[p.uid] !== p.pos && !p.bankrupt) showArrival(p, p.pos);
+    });
     if (!reducedMotion.matches) {
       st.players.forEach(p => {
         if (p.uid && prevPosByUid[p.uid] !== undefined && prevPosByUid[p.uid] !== p.pos && !p.bankrupt) flashTile(p.pos, 'land');
@@ -19524,7 +19542,7 @@ function handleOnlinePending(st) {
           return `<div class="build-opt ${selLv === lv ? 'selected' : ''} ${cur.cash < c ? 'disabled' : ''}" data-lv="${lv}"><b>${esc(tr('lv' + lv))}</b><span style="font-size:12px;color:#5c6b7f;">${mFull(c)}</span></div>`;
         }).join('') + `</div>`;
       }
-      const spOn = (t.type === 'city' && citySpecialty()) ? `<div style="font-size:12px;color:#5c6b7f;margin:2px 0 4px;">${esc(tr('buySpecialty', { s: citySpecialty() }))}</div>` : '';
+      const spOn = (t.type === 'city' && citySpecialty()) ? `<div style="font-size:12px;color:#5c6b7f;margin:2px 0 4px;">${tr('buySpecialty', { s: esc(citySpecialty()) })}</div>` : '';
       openModal(tr('buyModalTitle', { tile: plainName(t) }), col, `
         <div>${tr('onlineBuyCash', { cash: mFull(cur.cash) })}</div>
         ${spOn}
@@ -19827,9 +19845,38 @@ async function movePlayerSteps(p, steps, isDouble = false) {
   await resolveLanding(p, isDouble);
 }
 
+// v10: city card on landing. Camera zoom is skipped for reduced motion; the card and outline stay.
+let arrivalTimer = null;
+function showArrival(p, idx) {
+  const t = TILES[idx], stage = document.getElementById('boardStage'), grid = document.getElementById('boardGrid');
+  const tileEl = grid && grid.querySelector(`.tile[data-idx="${idx}"]`);
+  if (!t || !stage || !tileEl) return;
+  let card = document.getElementById('arrivalCard');
+  if (!card) {
+    card = document.createElement('div');
+    card.id = 'arrivalCard'; card.className = 'arrival-card';
+    card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
+    document.body.appendChild(card);
+  }
+  const owner = t.owner != null ? (state.players || []).find(q => q.id === t.owner) : null;
+  card.innerHTML = `<b>${esc(plainName(t))}</b><small>${esc((p.icon || '') + ' ' + p.name)}${owner ? ' · 🏠 ' + esc(owner.name) : ''}</small>`;
+  grid.querySelectorAll('.arrive-focus').forEach(el => el.classList.remove('arrive-focus'));
+  tileEl.classList.add('arrive-focus');
+  card.classList.add('show');
+  if (!reducedMotion.matches) {
+    grid.style.transformOrigin = `${tileEl.offsetLeft + tileEl.offsetWidth / 2}px ${tileEl.offsetTop + tileEl.offsetHeight / 2}px`;
+    grid.style.scale = '1.08';
+  }
+  clearTimeout(arrivalTimer);
+  arrivalTimer = setTimeout(() => {
+    card.classList.remove('show'); tileEl.classList.remove('arrive-focus'); grid.style.scale = '';
+  }, 1700);
+}
+
 async function resolveLanding(p, isDouble) {
   const t = TILES[p.pos];
   const tName = plainName(t);
+  showArrival(p, p.pos);
 
   if (t.type === 'start') {
     const stopBonus = 20 + pvNum(p, 'startBonus', 0);
@@ -20016,7 +20063,7 @@ function offerBuy(p, t) {
           </div>`;
         }).join('') + `</div>`;
       }
-      const spLine = (t.type === 'city' && citySpecialty()) ? `<div style="font-size:12px;color:#5c6b7f;margin:2px 0 4px;">${esc(tr('buySpecialty', { s: citySpecialty() }))}</div>` : '';
+      const spLine = (t.type === 'city' && citySpecialty()) ? `<div style="font-size:12px;color:#5c6b7f;margin:2px 0 4px;">${tr('buySpecialty', { s: esc(citySpecialty()) })}</div>` : '';
       openModal(tr('buyModalTitle', { tile: plainName(t) }), col, `
         <div>${tr('buyCash', { cash: mFull(p.cash), toll: mFull(t.toll) })}</div>
         ${spLine}

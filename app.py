@@ -1,4 +1,6 @@
 import copy
+import hashlib
+import hmac
 import json
 import mimetypes
 import os
@@ -293,12 +295,31 @@ def get_db():
 
 
 def get_user_id():
-    hdr = (request.headers.get("X-User") or "").strip()
-    if hdr:
-        return hdr
+    # X-User is client-controlled: trust it only behind a gateway that sets it (ALLOW_X_USER=1).
+    if os.environ.get("ALLOW_X_USER") == "1":
+        hdr = (request.headers.get("X-User") or "").strip()
+        if hdr:
+            return hdr
     if "player_id" not in session:
         session["player_id"] = secrets.token_urlsafe(24)
     return session["player_id"]
+
+
+def public_id(code, uid):
+    """Per-room opaque id. The real uid is a credential and never leaves the server."""
+    if not uid or str(uid).startswith("ai-"):
+        return uid
+    key = str(app.secret_key).encode()
+    return "p-" + hmac.new(key, f"{code}:{uid}".encode(), hashlib.sha256).hexdigest()[:20]
+
+
+def view(st, code, uid):
+    out = copy.deepcopy(st)
+    for p in out.get("players", []):
+        p["uid"] = public_id(code, p.get("uid"))
+    if out.get("owner"):
+        out["owner"] = public_id(code, out["owner"])
+    return {"state": out, "myUid": public_id(code, uid)}
 
 
 def tile_value(t):
@@ -568,7 +589,12 @@ def load():
 @app.post("/api/room/create")
 def room_create():
     uid = get_user_id()
-    body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or any(
+        k in body and body[k] is not None and not isinstance(body[k], str)
+        for k in ("code", "name", "city", "lang", "char", "action", "zone")
+    ):
+        return jsonify(ok=False, error="invalid_request"), 400
     nick = (body.get("name") or "").strip()[:12]
     city = (body.get("city") or "busan").strip().lower()
     if city not in CITY_TILES:
@@ -589,13 +615,18 @@ def room_create():
         conn.close()
         return jsonify(ok=False, error="code_exists"), 409
     conn.close()
-    return jsonify(ok=True, code=code, ver=1, state=st, myUid=uid)
+    return jsonify(ok=True, code=code, ver=1, **view(st, code, uid))
 
 
 @app.post("/api/room/join")
 def room_join():
     uid = get_user_id()
-    body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or any(
+        k in body and body[k] is not None and not isinstance(body[k], str)
+        for k in ("code", "name", "city", "lang", "char", "action", "zone")
+    ):
+        return jsonify(ok=False, error="invalid_request"), 400
     code = (body.get("code") or "BUSAN1").strip().upper()
     nick = (body.get("name") or "").strip()[:12]
     city = (body.get("city") or "busan").strip().lower()
@@ -624,7 +655,7 @@ def room_join():
         conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
         conn.commit()
     conn.close()
-    return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+    return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
 
 @app.get("/api/room/state")
@@ -637,13 +668,18 @@ def room_state():
     if not row:
         return jsonify(ok=False, error="not_found"), 404
     st = normalize_state(json.loads(row[0]))
-    return jsonify(ok=True, code=code, ver=row[1], state=st, myUid=uid)
+    return jsonify(ok=True, code=code, ver=row[1], **view(st, code, uid))
 
 
 @app.post("/api/room/options")
 def room_options():
     uid = get_user_id()
-    body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or any(
+        k in body and body[k] is not None and not isinstance(body[k], str)
+        for k in ("code", "name", "city", "lang", "char", "action", "zone")
+    ):
+        return jsonify(ok=False, error="invalid_request"), 400
     code = (body.get("code") or "").strip().upper()
     rounds = body.get("rounds")
     conn = get_db()
@@ -659,13 +695,18 @@ def room_options():
         conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
         conn.commit()
     conn.close()
-    return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+    return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
 
 @app.post("/api/room/start")
 def room_start():
     uid = get_user_id()
-    body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or any(
+        k in body and body[k] is not None and not isinstance(body[k], str)
+        for k in ("code", "name", "city", "lang", "char", "action", "zone")
+    ):
+        return jsonify(ok=False, error="invalid_request"), 400
     code = (body.get("code") or "BUSAN1").strip().upper()
     fill_ai = bool(body.get("fillAI", False))
     conn = get_db()
@@ -680,7 +721,7 @@ def room_start():
         return jsonify(ok=False, error="owner_required"), 403
     if st["phase"] != "lobby":
         conn.close()
-        return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+        return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
     def add_ai():
         idx = len(st["players"])
@@ -699,7 +740,7 @@ def room_start():
     conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
     conn.commit()
     conn.close()
-    return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+    return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
 
 def resolve_landing(st, p, is_double):
@@ -828,7 +869,12 @@ def resolve_landing(st, p, is_double):
 @app.post("/api/room/action")
 def room_action():
     uid = get_user_id()
-    body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or any(
+        k in body and body[k] is not None and not isinstance(body[k], str)
+        for k in ("code", "name", "city", "lang", "char", "action", "zone")
+    ):
+        return jsonify(ok=False, error="invalid_request"), 400
     code = (body.get("code") or "BUSAN1").strip().upper()
     act = body.get("action")
     conn = get_db()
@@ -841,15 +887,17 @@ def room_action():
 
     if st["phase"] != "playing":
         conn.close()
-        return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+        return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
-    if body.get("ver") is not None and body["ver"] != ver:
-        conn.close()
-        return jsonify(ok=False, error="stale_version", state=st, ver=ver, code=code, myUid=uid), 409
     p = st["players"][st["turnIdx"]]
     if (p["isAI"] and st.get("owner") != uid) or (not p["isAI"] and p["uid"] != uid):
         conn.close()
-        return jsonify(ok=False, error="not_your_turn", state=st, ver=ver, myUid=uid), 403
+        return jsonify(ok=False, error="not_your_turn", ver=ver, **view(st, code, uid)), 403
+
+    # ver is mandatory so a double tap or retry can never play a second turn.
+    if type(body.get("ver")) is not int or body["ver"] != ver:
+        conn.close()
+        return jsonify(ok=False, error="stale_version", ver=ver, code=code, **view(st, code, uid)), 409
 
     tiles = st["tiles"]
     lang = st["lang"]
@@ -909,7 +957,7 @@ def room_action():
                         conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
                         conn.commit()
                         conn.close()
-                        return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+                        return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
                 else:
                     p["islandTurns"] -= 1
                     push_log(st, L(st, "island_rest", icon=p["icon"], name=p["name"], n=p["islandTurns"]))
@@ -918,7 +966,7 @@ def room_action():
                     conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
                     conn.commit()
                     conn.close()
-                    return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+                    return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
             if is_double:
                 st["doubleStreak"] += 1
@@ -936,7 +984,7 @@ def room_action():
                     conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
                     conn.commit()
                     conn.close()
-                    return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+                    return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
             else:
                 st["doubleStreak"] = 0
 
@@ -1075,7 +1123,7 @@ def room_action():
     conn.execute("UPDATE rooms SET state_json=?, ver=? WHERE code=?", (json.dumps(st, ensure_ascii=False), ver, code))
     conn.commit()
     conn.close()
-    return jsonify(ok=True, code=code, ver=ver, state=st, myUid=uid)
+    return jsonify(ok=True, code=code, ver=ver, **view(st, code, uid))
 
 
 if __name__ == "__main__":
