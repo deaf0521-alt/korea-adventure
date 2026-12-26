@@ -261,7 +261,9 @@ def main():
             elif ptype == "airport":
                 payload = {"code": "HDRTEST", "action": "decide", "tileId": 0}
             elif ptype == "buy":
-                payload = {"code": "HDRTEST", "action": "decide", "accept": True, "level": 1}
+                buy_tile = next(t for t in st["tiles"] if t["id"] == pend["tileId"])
+                payload = {"code": "HDRTEST", "action": "decide", "accept": True,
+                           "level": 1 if buy_tile["type"] == "city" else 0}
             elif ptype in ("upgrade", "takeover"):
                 payload = {"code": "HDRTEST", "action": "decide", "accept": True}
             elif ptype == "islandBail":

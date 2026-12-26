@@ -602,6 +602,8 @@ def room_create():
     lang = body.get("lang") if body.get("lang") in LANGS else "ko"
     char = body.get("char") if body.get("char") in CHAR_IDS else None
     rounds = body.get("rounds", 20)
+    if type(rounds) is not int or rounds not in ROUND_OPTIONS:
+        return jsonify(ok=False, error="invalid_rounds"), 400
     code = (body.get("code") or "").strip().upper() or secrets.token_hex(4).upper()
     if not code.isalnum() or not 4 <= len(code) <= 16:
         return jsonify(ok=False, error="invalid_code"), 400
@@ -682,6 +684,8 @@ def room_options():
         return jsonify(ok=False, error="invalid_request"), 400
     code = (body.get("code") or "").strip().upper()
     rounds = body.get("rounds")
+    if type(rounds) is not int or rounds not in ROUND_OPTIONS:
+        return jsonify(ok=False, error="invalid_rounds"), 400
     conn = get_db()
     row = conn.execute("SELECT state_json, ver FROM rooms WHERE code=?", (code,)).fetchone()
     if not row:
@@ -708,7 +712,9 @@ def room_start():
     ):
         return jsonify(ok=False, error="invalid_request"), 400
     code = (body.get("code") or "BUSAN1").strip().upper()
-    fill_ai = bool(body.get("fillAI", False))
+    if "fillAI" in body and type(body["fillAI"]) is not bool:
+        return jsonify(ok=False, error="invalid_request"), 400
+    fill_ai = body.get("fillAI", False)
     conn = get_db()
     row = conn.execute("SELECT state_json, ver FROM rooms WHERE code=?", (code,)).fetchone()
     if not row:
@@ -899,6 +905,22 @@ def room_action():
         conn.close()
         return jsonify(ok=False, error="stale_version", ver=ver, code=code, **view(st, code, uid)), 409
 
+    if act not in ("roll", "bail", "decide"):
+        conn.close()
+        return jsonify(ok=False, error="invalid_action"), 400
+    if "accept" in body and type(body["accept"]) is not bool:
+        conn.close()
+        return jsonify(ok=False, error="invalid_request"), 400
+    if "level" in body and type(body["level"]) is not int:
+        conn.close()
+        return jsonify(ok=False, error="invalid_level"), 400
+    if "tileId" in body and type(body["tileId"]) is not int:
+        conn.close()
+        return jsonify(ok=False, error="invalid_tile"), 400
+    if (act == "decide") != (st["pending"] is not None):
+        conn.close()
+        return jsonify(ok=False, error="invalid_phase", ver=ver, code=code, **view(st, code, uid)), 409
+
     tiles = st["tiles"]
     lang = st["lang"]
 
@@ -1016,6 +1038,23 @@ def room_action():
         pend = st["pending"]
         ptype = pend["type"]
         is_double = pend.get("isDouble", False)
+        if ptype in ("buy", "upgrade", "takeover", "islandBail") and "accept" not in body:
+            conn.close()
+            return jsonify(ok=False, error="invalid_request"), 400
+        if ptype in ("buy", "upgrade", "takeover") and "tileId" in body and body["tileId"] != pend["tileId"]:
+            conn.close()
+            return jsonify(ok=False, error="invalid_tile"), 400
+        if ptype in ("festival", "airport"):
+            if "tileId" not in body:
+                conn.close()
+                return jsonify(ok=False, error="invalid_tile"), 400
+            tid = body["tileId"]
+            if type(tid) is not int or not (0 <= tid < 32):
+                conn.close()
+                return jsonify(ok=False, error="invalid_tile"), 400
+            if ptype == "airport" and tid == 24:
+                conn.close()
+                return jsonify(ok=False, error="invalid_tile"), 400
         if ptype == "buy":
             t = tiles[pend["tileId"]]
             try:
@@ -1027,6 +1066,9 @@ def room_action():
                 conn.close()
                 return jsonify(ok=False, error="invalid_level"), 400
             if t["type"] != "city":
+                if "level" in body and lv != 0:
+                    conn.close()
+                    return jsonify(ok=False, error="invalid_level"), 400
                 lv = 0
             if body.get("accept") and t.get("owner") is None:
                 cost = buy_cost(p, t, lv)
@@ -1054,22 +1096,17 @@ def room_action():
                 push_log(st, L(st, "takeover", icon=p["icon"], name=p["name"], tile=tname(t, lang), cost=pend["cost"]))
             advance_turn(st, is_double)
         elif ptype == "festival":
-            try:
-                tid = int(body.get("tileId", -1))
-            except (TypeError, ValueError, OverflowError):
+            tid = body["tileId"]
+            if not (tiles[tid].get("owner") == p["id"] and tiles[tid]["type"] == "city"):
                 conn.close()
                 return jsonify(ok=False, error="invalid_tile"), 400
-            if not (0 <= tid < 32 and tiles[tid].get("owner") == p["id"] and tiles[tid]["type"] == "city"):
-                conn.close()
-                return jsonify(ok=False, error="invalid_tile"), 400
-            if 0 <= tid < 32 and tiles[tid].get("owner") == p["id"] and tiles[tid]["type"] == "city":
-                tiles[tid]["mult"] = min(4, tiles[tid].get("mult", 1) * 2)
-                push_log(st, L(st, "festival_ai", icon=p["icon"], name=p["name"], tile=tname(tiles[tid], lang), mult=tiles[tid]["mult"]))
-                fb = pv(p, "festivalBonus", 0)
-                if fb:
-                    p["cash"] += fb
-                    push_log(st, L(st, "skill_festival", icon=p["icon"], name=p["name"], x=fb))
-                advance_turn(st, is_double)
+            tiles[tid]["mult"] = min(4, tiles[tid].get("mult", 1) * 2)
+            push_log(st, L(st, "festival_ai", icon=p["icon"], name=p["name"], tile=tname(tiles[tid], lang), mult=tiles[tid]["mult"]))
+            fb = pv(p, "festivalBonus", 0)
+            if fb:
+                p["cash"] += fb
+                push_log(st, L(st, "skill_festival", icon=p["icon"], name=p["name"], x=fb))
+            advance_turn(st, is_double)
         elif ptype == "islandBail":
             bail = pend.get("bail", island_bail_cost(p))
             dset = pend.get("dice", st.get("dice", [1, 1]))
@@ -1099,11 +1136,7 @@ def room_action():
                 push_log(st, L(st, "island_rest", icon=p["icon"], name=p["name"], n=p["islandTurns"]))
                 advance_turn(st, False)
         elif ptype == "airport":
-            try:
-                tid = int(body.get("tileId", 0))
-            except (TypeError, ValueError, OverflowError):
-                conn.close()
-                return jsonify(ok=False, error="invalid_tile"), 400
+            tid = body["tileId"]
             if tid != 24 and 0 <= tid < 32:
                 st["pending"] = None
                 steps = (tid - p["pos"] + 32) % 32
