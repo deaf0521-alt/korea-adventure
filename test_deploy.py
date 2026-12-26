@@ -79,12 +79,13 @@ def main():
           and "별장 🏠" not in html and "빌딩 🏢" not in html and "호텔 🏨" not in html
           and "Villa 🏠" not in html and "Building 🏢" not in html and "Hotel 🏨" not in html,
           f"{len(html)} chars")
-    check("index.html v8.0 BGM 파일 루프 교체(합성 BGM 제거) + preload=none",
-          '<audio id="bgmAudio"' in html and 'src="assets/bgm_adventure.mp3"' in html
+    check("index.html v10.3 오리지널 BGM·SFX(합성 BGM 제거) + preload=none",
+          '<audio id="bgmAudio"' in html and 'src="assets/bgm_ka_original.mp3"' in html
           and 'loop' in html and 'preload="none"' in html and 'bgmEnsureLoaded' in html
           and 'startBgm' in html and 'stopBgm' in html
           and 'bgmPlayStep' not in html and 'bgmTone' not in html and 'BGM_CHORDS' not in html
-          and 'BGM_VOLUME = 0.4' in html,
+          and "loadAudioVolume('ka_bgm_volume', .28)" in html
+          and 'ka_sfx_volume' in html and 'prepareCues' in html,
           f"{len(html)} chars")
     check("index.html v9.0 SEO·OG·Twitter·PWA·접근성 메타",
           '<meta name="description"' in html and 'property="og:title"' in html
@@ -102,13 +103,17 @@ def main():
           and 'loading="lazy"' in html and 'shareBtn' in html,
           f"{len(html)} chars")
 
-    r = c.get("/assets/bgm_adventure.mp3")
-    mp3 = r.get_data()
-    check("GET /assets/bgm_adventure.mp3 → 200 audio/mpeg (≤1.1MB)",
-          r.status_code == 200 and r.content_type.startswith("audio/mpeg")
-          and len(mp3) > 500000 and len(mp3) <= 1100000
-          and (mp3[:3] == b"ID3" or mp3[:2] in (b"\xff\xfb", b"\xff\xf3")),
-          f"{r.status_code} {r.content_type} {len(mp3)} bytes")
+    mp3_sizes = {"bgm_ka_original.mp3": 320566, "ka_sfx_click.mp3": 5267, "ka_sfx_festival.mp3": 10074,
+                 "ka_sfx_hop.mp3": 4640, "ka_sfx_toll.mp3": 7357, "ka_sfx_win.mp3": 7566}
+    mp3_ok = True
+    mp3_detail = []
+    for fn, sz in mp3_sizes.items():
+        r = c.get(f"/assets/{fn}")
+        mp3 = r.get_data()
+        mp3_ok = mp3_ok and r.status_code == 200 and r.content_type.startswith("audio/mpeg") \
+            and len(mp3) == sz and mp3[:3] == b"ID3"
+        mp3_detail.append(f"{fn}:{r.status_code},{len(mp3)}")
+    check("GET /assets/v10.3 MP3 6개 → 200 audio/mpeg + 크기 일치", mp3_ok, " ".join(mp3_detail))
 
     r = c.get("/chars/boogi.webp")
     check("GET /chars/boogi.webp → 200 image/webp",
