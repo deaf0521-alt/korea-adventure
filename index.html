@@ -2738,6 +2738,8 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
 .onboard-hint.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* The open mixer always takes precedence, including before its toggle event. */
+body:has(#audioMix[open]) .onboard-hint { visibility: hidden; pointer-events: none; }
 .onboard-hint .ob-text { flex: 1; min-width: 0; }
 .onboard-hint .ob-close {
   flex-shrink: 0;
@@ -3085,7 +3087,7 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 }
 .board-grid .tile.t-chance .tile-name { color: #fff3c9; }
 .board-grid .tile.t-resort .tile-name { color: #f2fbff; }
-.board-grid .tile.corner .tile-name { color: #33200a; }
+.board-grid .tile.corner .tile-name { color: #2f1d06; }
 .board-grid .tile.t-tax .tile-name { color: #e9efff; }
 .board-grid .tile-bar {
   flex: 0 0 auto; width: 100%; height: auto; min-height: 0;
@@ -3134,9 +3136,22 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
   text-shadow: 0 1px 1px rgba(0, 0, 0, .75);
 }
 .board-grid .tile.t-resort .tile-price { color: #c3f5ff; border-color: rgba(126, 231, 255, .5); background: rgba(4, 20, 44, .62); }
-.board-grid .tile.corner .tile-crest > .tile-emblem-svg { padding: 4% 13% 2%; filter: drop-shadow(0 1px 1px rgba(80, 40, 0, .45)); }
-.board-grid .tile.corner { padding: 0 0 2.2px; }
-.board-grid .tile.corner .tile-name { font-size: clamp(6.7px, 1.8vw, 10.2px); padding-bottom: 0.5px; }
+/* v10.4.1: amber-gold corner tiles — crisp letterpress labels, lighter weight, breathing room between emblem and 2-line label */
+.board-grid .tile.corner { padding: 1px 1px 3px; gap: 2.2px; }
+.board-grid .tile.corner .tile-crest > .tile-emblem-svg { padding: 5% 14% 4%; filter: drop-shadow(0 1px 1px rgba(80, 40, 0, .35)); }
+.board-grid .tile.corner .tile-name {
+  font-size: clamp(5.8px, 1.78vw, 10px); font-weight: 700; line-height: 1.18;
+  letter-spacing: 0; padding: 0 1px 1px;
+  text-shadow: 0 1px 0 rgba(255, 250, 228, .72);
+}
+html[lang="en"] .board-grid .tile.corner .tile-name { font-size: clamp(5px, 1.6vw, 9.4px); letter-spacing: -0.05px; }
+html[lang="ja"] .board-grid .tile.corner .tile-name,
+html[lang="zh"] .board-grid .tile.corner .tile-name { letter-spacing: 0; }
+@media (max-width: 340px) {
+  .board-grid .tile.corner { padding: 0 0 2px; gap: 1.5px; }
+  .board-grid .tile.corner .tile-name { font-size: 5.3px; padding: 0 0 1px; letter-spacing: -0.1px; }
+  html[lang="en"] .board-grid .tile.corner .tile-name { font-size: 5px; }
+}
 @media (hover: hover) {
   .board-grid .tile:hover { transform: translateY(-1.5px) scale(1.035); z-index: 7; filter: brightness(1.08); }
   .board-grid .tile:hover .tile-crest > .tile-emblem-svg { transform: scale(1.06); }
@@ -19735,23 +19750,53 @@ function toggleShareResult(winnerName) {
     navigator.clipboard.writeText(text).then(done).catch(legacyCopy);
   } else legacyCopy();
 }
-let onboardTimer = null;
+let onboardTimer = null, onboardShowTimer = null;
+let onboardPending = false, onboardSeen = false;
+function hasSeenOnboardHint() {
+  if (onboardSeen) return true;
+  try { return localStorage.getItem('marble_onboard_v1') === '1'; } catch (_) { return false; }
+}
 function hideOnboardHint(markSeen) {
   const el = document.getElementById('onboardHint');
   if (el) el.classList.remove('show');
-  if (onboardTimer) { clearTimeout(onboardTimer); onboardTimer = null; }
-  if (markSeen) { try { localStorage.setItem('marble_onboard_v1', '1'); } catch (_) {} }
+  if (onboardTimer !== null) { clearTimeout(onboardTimer); onboardTimer = null; }
+  if (onboardShowTimer !== null) { clearTimeout(onboardShowTimer); onboardShowTimer = null; }
+  if (markSeen) {
+    onboardPending = false;
+    onboardSeen = true;
+    try { localStorage.setItem('marble_onboard_v1', '1'); } catch (_) {}
+  }
 }
 function maybeShowOnboardHint(delay) {
-  try { if (localStorage.getItem('marble_onboard_v1') === '1') return; } catch (_) {}
-  setTimeout(() => {
-    try { if (localStorage.getItem('marble_onboard_v1') === '1') return; } catch (_) {}
-    const el = document.getElementById('onboardHint');
+  if (hasSeenOnboardHint()) return;
+  const el = document.getElementById('onboardHint');
+  if (!el || !document.getElementById('onboardText')) {
+    onboardPending = false;
+    hideOnboardHint(false);
+    return;
+  }
+  onboardPending = true;
+  if (el.classList.contains('show')) return;
+  if (onboardShowTimer !== null) clearTimeout(onboardShowTimer);
+  onboardShowTimer = setTimeout(() => {
+    onboardShowTimer = null;
+    if (hasSeenOnboardHint()) { onboardPending = false; return; }
+    const mix = document.getElementById('audioMix');
+    if (mix && mix.open) return; // Resume after the mixer closes, without marking seen.
+    const hint = document.getElementById('onboardHint');
     const tx = document.getElementById('onboardText');
-    if (!el || !tx) return;
+    if (!hint || !tx) {
+      onboardPending = false;
+      hideOnboardHint(false);
+      return;
+    }
     tx.textContent = tr('onboardHint');
-    el.classList.add('show');
-    onboardTimer = setTimeout(() => hideOnboardHint(true), 7000);
+    hint.classList.add('show');
+    onboardTimer = setTimeout(() => {
+      const mixer = document.getElementById('audioMix');
+      if (mixer && mixer.open) hideOnboardHint(false);
+      else hideOnboardHint(true);
+    }, 7000);
   }, delay == null ? 0 : delay);
 }
 function addFeed(msg) {
@@ -21434,6 +21479,12 @@ function applyTurnInterest(p, silentRender) {
   if (!silentRender) renderAll();
 }
 
+// A local turn must not write to a replacement game after any async boundary.
+function isLocalTurnCurrent(p, epoch) {
+  return state.mode !== 'online' && (state.epoch || 0) === epoch &&
+    !!p && state.players[p.id] === p;
+}
+
 async function handleRoll(forcedDice = null, power = 1) {
   hideArrivalCard();
   if (state.mode === 'online') {
@@ -21469,7 +21520,7 @@ async function handleRoll(forcedDice = null, power = 1) {
   // v10.4: 진짜 3D 물리 주사위(포물선 비행·텀블링·3회 감쇠 바운스·착지 정렬·충격파·결과 배지) 완료 후 게임 로직 진행
   const rollEpoch = state.epoch || 0;
   await playDiceCinematic(d1, d2, { isDouble, power: power || 1 });
-  if ((state.epoch || 0) !== rollEpoch) return;   // 새 게임/도시 전환으로 취소된 굴림
+  if (!isLocalTurnCurrent(p, rollEpoch)) return;
 
   if (p.islandTurns > 0) {
     const bail = islandBailCost(p);
@@ -21484,16 +21535,20 @@ async function handleRoll(forcedDice = null, power = 1) {
         showToast(tr('skillIslandEscapeBonus', { x: mFull(escBonus) }));
         addFeed(`${p.icon} ${p.name}: ` + tr('skillIslandEscapeBonus', { x: mFull(escBonus) }));
       }
-    } else if (p.cash >= bail && (!p.isAI ? await askPayIsland(bail) : true)) {
-      p.cash -= bail;
-      p.islandTurns = 0;
-      showToast(tr('islandPayLog', { icon: p.icon, name: p.name, x: mFull(bail) }));
-      addFeed(tr('islandPayLog', { icon: p.icon, name: p.name, x: mFull(bail) }));
     } else {
-      p.islandTurns--;
-      addFeed(tr('islandRestLog', { icon: p.icon, name: p.name, n: p.islandTurns }));
-      endTurn(false);
-      return;
+      const paid = p.cash >= bail && (p.isAI || await askPayIsland(bail));
+      if (!isLocalTurnCurrent(p, rollEpoch)) return;
+      if (paid) {
+        p.cash -= bail;
+        p.islandTurns = 0;
+        showToast(tr('islandPayLog', { icon: p.icon, name: p.name, x: mFull(bail) }));
+        addFeed(tr('islandPayLog', { icon: p.icon, name: p.name, x: mFull(bail) }));
+      } else {
+        p.islandTurns--;
+        addFeed(tr('islandRestLog', { icon: p.icon, name: p.name, n: p.islandTurns }));
+        endTurn(false);
+        return;
+      }
     }
   }
 
@@ -21564,8 +21619,12 @@ function onBailClick() {
 }
 
 async function movePlayerSteps(p, steps, isDouble = false) {
+  const epoch = state.epoch || 0;
+  const current = () => isLocalTurnCurrent(p, epoch);
+  if (!current()) return;
   const fast = reducedMotion.matches;
   for (let i = 0; i < steps; i++) {
+    if (!current()) return;
     const from = p.pos;
     const hopFrom = fast ? null : tokenLocalCenter(from, p.id);
     p.pos = (p.pos + 1) % 32;
@@ -21587,6 +21646,7 @@ async function movePlayerSteps(p, steps, isDouble = false) {
     if (!fast) {
       hopSound(i, steps);
       await hopPlayerTo(p, hopFrom, p.pos, i, steps);
+      if (!current()) return;
       const last = i === steps - 1;
       spawnHopLandFx(p.pos, last);
       flashTile(p.pos, passedStart ? 'start' : (last ? 'land' : 'step'));
@@ -21599,7 +21659,8 @@ async function movePlayerSteps(p, steps, isDouble = false) {
       await new Promise(r => setTimeout(r, 40));
     }
   }
-  await resolveLanding(p, isDouble);
+  if (!current()) return;
+  await resolveLanding(p, isDouble, epoch);
 }
 
 // v10.2: arrival glass card (dark navy + gold) with emblem, label, name, meta & one-liner.
@@ -21730,12 +21791,15 @@ function showArrival(p, idx) {
   }, 2900);
 }
 
-async function resolveLanding(p, isDouble) {
+async function resolveLanding(p, isDouble, epoch = state.epoch || 0) {
+  const current = () => isLocalTurnCurrent(p, epoch);
+  if (!current()) return;
   const t = TILES[p.pos];
   const tName = plainName(t);
   showArrival(p, p.pos);
   // v10.2: 도착 카드를 먼저 보여준 뒤 액션 모달/정산이 이어지도록 짧은 비트(동작 줄이기 설정 시 생략)
   if (!reducedMotion.matches) await new Promise(r => setTimeout(r, 850));
+  if (!current()) return;
 
   if (t.type === 'start') {
     const stopBonus = 20 + pvNum(p, 'startBonus', 0);
@@ -21804,6 +21868,7 @@ async function resolveLanding(p, isDouble) {
         addFeed(tr('angelLog', { icon: p.icon, name: p.name, tile: tName, toll: mFull(toll) }));
       } else {
         await chargePlayer(p, toll, owner, tr('tollReason', { tile: tName }));
+        if (!current()) return;
       }
       if (!p.bankrupt && t.type === 'city' && (t.level || 0) < 4) {
         await offerTakeover(p, t, owner);
@@ -21811,6 +21876,7 @@ async function resolveLanding(p, isDouble) {
     }
   }
 
+  if (!current()) return;
   if (!checkGameEnd()) {
     endTurn(isDouble);
   }
@@ -22190,6 +22256,10 @@ document.getElementById('btnSound').onclick = () => {
   const mix = document.getElementById('audioMix');
   document.addEventListener('pointerdown', e => { if (mix.open && !mix.contains(e.target)) mix.open = false; });
   mix.addEventListener('keydown', e => { if (e.key === 'Escape') { mix.open = false; mix.querySelector('summary').focus(); } });
+  mix.addEventListener('toggle', () => {
+    if (mix.open) hideOnboardHint(false);
+    else if (onboardPending && !hasSeenOnboardHint()) maybeShowOnboardHint(0);
+  });
 })();
 document.getElementById('btnHistory').onclick = () => {
   const rec = loadRecord();
