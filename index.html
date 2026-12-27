@@ -3030,6 +3030,117 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 .arrival-card .ac-sub { font-size: clamp(9px, 2.4vw, 12px); font-weight: 700; color: #bcd6f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .arrival-card .ac-meta { margin-top: 2px; font-size: clamp(10px, 2.7vw, 13px); font-weight: 800; color: #ffe9a8; }
 .arrival-card .ac-desc { margin-top: 2px; font-size: clamp(9px, 2.3vw, 11.5px); line-height: 1.34; color: #c7d6ee; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ===== v10.4 TRUE 3D PHYSICAL DICE (high-DPI canvas renderer) ===== */
+.dice-pair { overflow: visible; }
+.dice-canvas { position: absolute; display: block; pointer-events: none; z-index: 3; }
+.die-shadow { display: none !important; }
+.dice-pair .die-scene { z-index: 1; }
+.dice-pair .die-cube { background: none; border: 0; box-shadow: none; }
+.dice-pair.charging .dice-sparkles span { animation-duration: .45s; }
+.dice-result-badge { z-index: 9; bottom: calc(50% + var(--die) * 0.78 + 6px); }
+.dice-fx-layer { z-index: 4; }
+
+/* ===== v10.4 LUXURY BESPOKE LANDMARK TILES (night-edition jewel cards) ===== */
+.board-grid .tile {
+  justify-content: flex-start; align-items: stretch; gap: 0;
+  padding: 0; border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(146, 176, 226, .30);
+  background: linear-gradient(168deg, #22395f 0%, #132548 48%, #0a1731 100%);
+  color: #f4f8ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -2px 0 rgba(0, 0, 0, .45), 0 2px 3px rgba(0, 0, 0, .55);
+  transition: transform .16s ease, box-shadow .18s ease, filter .18s ease;
+}
+.board-grid .tile.t-city {
+  border-color: var(--tg-line, rgba(146, 176, 226, .5));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -2px 0 rgba(0, 0, 0, .45), 0 0 8px -2px var(--tg-glow, transparent), 0 2px 3px rgba(0, 0, 0, .55);
+}
+.board-grid .tile.corner {
+  justify-content: center; gap: 1.5px;
+  border-color: rgba(255, 246, 214, .92);
+  background: radial-gradient(circle at 28% 18%, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, 0) 46%), linear-gradient(165deg, #fff0be 0%, #ffd071 44%, #e39c2e 100%);
+  color: #3a2405;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(120, 66, 8, .38), 0 0 10px -2px rgba(255, 190, 80, .62), 0 2px 3px rgba(0, 0, 0, .5);
+}
+.board-grid .tile.t-resort {
+  border-color: rgba(126, 231, 255, .66);
+  background: radial-gradient(circle at 50% 42%, rgba(94, 220, 255, .22) 0%, rgba(94, 220, 255, 0) 62%), linear-gradient(168deg, #1f5b96 0%, #0e3162 50%, #071b40 100%);
+  box-shadow: inset 0 1px 0 rgba(220, 250, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .45), 0 0 10px -2px rgba(94, 220, 255, .6), 0 2px 3px rgba(0, 0, 0, .55);
+}
+.board-grid .tile.t-chance {
+  justify-content: center; gap: 1px;
+  border-color: rgba(255, 214, 120, .8);
+  background: radial-gradient(circle at 50% 40%, rgba(255, 214, 110, .28) 0%, rgba(255, 214, 110, 0) 60%), linear-gradient(168deg, #5a4419 0%, #33280f 55%, #1b1508 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 190, .35), inset 0 -2px 0 rgba(0, 0, 0, .5), 0 0 10px -2px rgba(255, 206, 90, .55), 0 2px 3px rgba(0, 0, 0, .55);
+  animation: chanceShimmer 3.2s ease-in-out infinite;
+}
+@keyframes chanceShimmer {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 240, 190, .35), inset 0 -2px 0 rgba(0, 0, 0, .5), 0 0 8px -3px rgba(255, 206, 90, .45), 0 2px 3px rgba(0, 0, 0, .55); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 240, 190, .5), inset 0 -2px 0 rgba(0, 0, 0, .5), 0 0 14px -1px rgba(255, 220, 120, .85), 0 2px 3px rgba(0, 0, 0, .55); }
+}
+.board-grid .tile.t-tax {
+  justify-content: center; gap: 1px;
+  border-color: rgba(186, 204, 236, .6);
+  background: linear-gradient(168deg, #2e3a5e 0%, #161e38 58%, #0b1124 100%);
+}
+.board-grid .tile.t-chance .tile-name { color: #fff3c9; }
+.board-grid .tile.t-resort .tile-name { color: #f2fbff; }
+.board-grid .tile.corner .tile-name { color: #33200a; }
+.board-grid .tile.t-tax .tile-name { color: #e9efff; }
+.board-grid .tile-bar {
+  flex: 0 0 auto; width: 100%; height: auto; min-height: 0;
+  padding: 0 2px; border-radius: 0; line-height: 1.62;
+  font-size: clamp(5.2px, 1.32vw, 7.6px); letter-spacing: -0.25px; font-weight: 800;
+  color: #ffffff; text-shadow: 0 1px 1px rgba(0, 0, 0, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 1px 2px rgba(0, 0, 0, .35);
+  white-space: nowrap; overflow: hidden;
+}
+.board-grid .tile-crest {
+  position: relative; flex: 1 1 0; min-height: 0; width: 100%;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.board-grid .tile-crest > .tile-emblem-svg {
+  width: 100%; height: 100%; display: block; padding: 1.5% 7% 1%; box-sizing: border-box;
+  filter: drop-shadow(0 1px 1.2px rgba(0, 0, 0, .6));
+  transition: transform .2s ease, opacity .2s ease;
+}
+.board-grid .tile.t-resort .tile-crest > .tile-emblem-svg,
+.board-grid .tile.t-chance .tile-crest > .tile-emblem-svg { padding: 2% 10% 2%; }
+.board-grid .tile-crest.tile-crest-lg > .tile-emblem-svg { padding: 3% 12% 2%; }
+.board-grid .tile-crest .tile-buildings {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 86%; min-height: 0; margin: 0;
+  display: flex; align-items: flex-end; justify-content: center; pointer-events: none; z-index: 2;
+}
+.board-grid .tile-crest .tile-buildings .bld-svg { height: 100%; width: auto; max-width: 98%; overflow: visible; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
+.board-grid .tile.owned .tile-crest > .tile-emblem-svg { opacity: .34; }
+.board-grid .tile.owned::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3;
+  background: var(--own, #5aa7ff); box-shadow: 0 0 6px var(--own, #5aa7ff); opacity: .92; pointer-events: none;
+}
+.board-grid .tile-name {
+  position: relative; z-index: 2; flex: 0 0 auto; width: 100%;
+  padding: 0 1px; margin: 0;
+  font-size: clamp(6.4px, 1.7vw, 9.8px); line-height: 1.07; font-weight: 800;
+  letter-spacing: -0.4px; text-align: center;
+  color: #f7fbff; text-shadow: 0 1px 1px rgba(0, 0, 0, .9), 0 0 5px rgba(3, 9, 24, .75);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.board-grid .tile-price {
+  position: relative; z-index: 2; flex: 0 0 auto; align-self: center;
+  margin: 1px 0 2px; padding: 0 4px; border-radius: 999px;
+  font-size: clamp(5.8px, 1.46vw, 8.2px); line-height: 1.5; font-weight: 800;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.1px; white-space: nowrap;
+  color: #ffe2a0; background: rgba(5, 14, 34, .66); border: 0.5px solid rgba(255, 220, 140, .42);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .75);
+}
+.board-grid .tile.t-resort .tile-price { color: #c3f5ff; border-color: rgba(126, 231, 255, .5); background: rgba(4, 20, 44, .62); }
+.board-grid .tile.corner .tile-crest > .tile-emblem-svg { padding: 4% 13% 2%; filter: drop-shadow(0 1px 1px rgba(80, 40, 0, .45)); }
+.board-grid .tile.corner { padding: 0 0 2.2px; }
+.board-grid .tile.corner .tile-name { font-size: clamp(6.7px, 1.8vw, 10.2px); padding-bottom: 0.5px; }
+@media (hover: hover) {
+  .board-grid .tile:hover { transform: translateY(-1.5px) scale(1.035); z-index: 7; filter: brightness(1.08); }
+  .board-grid .tile:hover .tile-crest > .tile-emblem-svg { transform: scale(1.06); }
+}
 </style>
 </head>
 <body>
@@ -3084,28 +3195,13 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 
             <div class="dice-stage">
               <div class="dice-pair" id="dicePair">
-                <div class="die-shadow" id="dieShadow1" aria-hidden="true"></div>
-                <div class="die-shadow" id="dieShadow2" aria-hidden="true"></div>
                 <div class="die-scene" id="dieScene1">
-                  <div class="die-cube" id="die1" data-face="1">
-                    <div class="die-face df1"><span class="pip" style="grid-area:2/2"></span></div>
-                    <div class="die-face df2"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df3"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:2/2"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df4"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df5"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/2"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df6"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/1"></span><span class="pip" style="grid-area:2/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                  </div>
+                  <div class="die-cube" id="die1" data-face="1" aria-label="dice 1"></div>
                 </div>
                 <div class="die-scene" id="dieScene2">
-                  <div class="die-cube" id="die2" data-face="1">
-                    <div class="die-face df1"><span class="pip" style="grid-area:2/2"></span></div>
-                    <div class="die-face df2"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df3"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:2/2"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df4"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df5"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/2"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                    <div class="die-face df6"><span class="pip" style="grid-area:1/1"></span><span class="pip" style="grid-area:1/3"></span><span class="pip" style="grid-area:2/1"></span><span class="pip" style="grid-area:2/3"></span><span class="pip" style="grid-area:3/1"></span><span class="pip" style="grid-area:3/3"></span></div>
-                  </div>
+                  <div class="die-cube" id="die2" data-face="1" aria-label="dice 1"></div>
                 </div>
+                <canvas class="dice-canvas" id="diceCanvas" aria-hidden="true"></canvas>
                 <div class="dice-sparkles" id="diceSparkles"><span>✨</span><span>✨</span><span>✨</span><span>✨</span></div>
                 <div class="dice-fx-layer" id="diceFxLayer" aria-hidden="true"></div>
                 <div class="dice-result-badge" id="diceResultBadge" role="status" aria-live="polite"></div>
@@ -18364,7 +18460,7 @@ function hopPlayerTo(p, fromCenter, toIdx, stepNo, total) {
       hop.innerHTML = `<span class="hop-trail"></span><span class="hop-shadow"></span><span class="token-face" style="background:${p.color || '#1e90ff'}">${pAvatarHtml(p)}</span>`;
       grid.appendChild(hop);
       dst.style.visibility = 'hidden';
-      const dur = Math.max(170, 260 - (total || 1) * 6);
+      const dur = Math.max(215, 330 - (total || 1) * 7);
       const lift = Math.max(26, Math.min(58, 18 + b.w * 1.45));
       const dir = b.x >= a.x ? 1 : -1;
       const sh = hop.querySelector('.hop-shadow');
@@ -18531,6 +18627,7 @@ function toggleTilt() {
   tilt3d = !tilt3d;
   try { localStorage.setItem('marble_tilt', tilt3d ? '3d' : '2d'); } catch (_) {}
   applyTilt();
+  if (typeof diceRedraw === 'function') diceRedraw();
   showToast(tr(tilt3d ? 'tilt3dToast' : 'tilt2dToast'));
 }
 
@@ -18700,6 +18797,8 @@ function startDiceCharge() {
   setDiceChargeVisual(0);
   const pair = document.getElementById('dicePair');
   if (pair) pair.classList.add('charging');
+  diceView.charging = true;
+  if (typeof diceChargePulse === 'function') diceChargePulse(true);
   diceChargeToneStart();
   const loop = (now) => {
     if (!diceCharge.pressing) return;
@@ -18720,6 +18819,8 @@ function endDiceCharge(cancel) {
   diceChargeToneStop();
   const pair = document.getElementById('dicePair');
   if (pair) { pair.classList.remove('charging'); pair.style.setProperty('--charge', '0'); }
+  diceView.charging = false;
+  if (typeof diceChargePulse === 'function') diceChargePulse(false);
   if (cancel) { diceCharge.level = 0; return; }
   diceCharge.level = 0;
   if (held >= CHARGE_MIN_HOLD && lv >= 0.2) {
@@ -18821,197 +18922,566 @@ function diceShake(px) {
   } catch (_) {}
 }
 
-function playDiceCinematic(d1, d2, opts) {
+// ================= v10.4 TRUE 3D PHYSICAL DICE ENGINE (high-DPI canvas · zero external CDN) =================
+const DICE3D = (function () {
+  const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const vScale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const vDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const vCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const vLen = (a) => Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
+  const vNorm = (a) => { const l = vLen(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  function qMul(a, b) {
+    return [
+      a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+      a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+      a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+      a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]
+    ];
+  }
+  function qAxis(ax, ang) { const h = ang / 2, s = Math.sin(h); return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(h)]; }
+  function qNorm(q) { const l = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]) || 1; return [q[0] / l, q[1] / l, q[2] / l, q[3] / l]; }
+  function qConj(q) { return [-q[0], -q[1], -q[2], q[3]]; }
+  function qFromTo(a, b) {
+    const d = vDot(a, b);
+    if (d > 0.999999) return [0, 0, 0, 1];
+    if (d < -0.999999) { let p = vCross(a, [0, 1, 0]); if (vLen(p) < 1e-5) p = vCross(a, [1, 0, 0]); p = vNorm(p); return [p[0], p[1], p[2], 0]; }
+    const c = vCross(a, b);
+    return qNorm([c[0], c[1], c[2], 1 + d]);
+  }
+  function qRot(q, v) {
+    const x = q[0], y = q[1], z = q[2], w = q[3];
+    const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+    return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+  }
+  function qSlerp(a, b, t) {
+    let bx = b[0], by = b[1], bz = b[2], bw = b[3];
+    let cos = a[0] * bx + a[1] * by + a[2] * bz + a[3] * bw;
+    if (cos < 0) { cos = -cos; bx = -bx; by = -by; bz = -bz; bw = -bw; }
+    let s0, s1;
+    if (cos > 0.9995) { s0 = 1 - t; s1 = t; }
+    else { const th = Math.acos(Math.min(1, cos)), sn = Math.sin(th); s0 = Math.sin((1 - t) * th) / sn; s1 = Math.sin(t * th) / sn; }
+    return qNorm([a[0] * s0 + bx * s1, a[1] * s0 + by * s1, a[2] * s0 + bz * s1, a[3] * s0 + bw * s1]);
+  }
+  function qMat(q) {
+    const x = q[0], y = q[1], z = q[2], w = q[3];
+    return [
+      1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
+      2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
+      2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)
+    ];
+  }
+  // ---- die geometry (edge = 1, centered at origin) ----
+  const A = 0.5, BR = 0.095, B = A - BR, D_CAM = 5.0, FLOOR_Y = -0.60;
+  // rest tilt: target face toward the camera, top + side faces visible (pitch +15°, yaw -20°)
+  const TILT = qMul(qAxis([0, 1, 0], -0.4538), qAxis([1, 0, 0], 0.4189)); // yaw -26°, pitch +24° — target face toward camera, top + right faces clearly visible
+  // standard die: opposite faces sum to 7 · 1=+Z 6=-Z · 2=+X 5=-X · 3=+Y 4=-Y
+  const FACES = [
+    { v: 1, n: [0, 0, 1], u: [1, 0, 0], w: [0, 1, 0] },
+    { v: 2, n: [1, 0, 0], u: [0, 1, 0], w: [0, 0, 1] },
+    { v: 3, n: [0, 1, 0], u: [0, 0, 1], w: [1, 0, 0] },
+    { v: 4, n: [0, -1, 0], u: [1, 0, 0], w: [0, 0, 1] },
+    { v: 5, n: [-1, 0, 0], u: [0, 0, 1], w: [0, 1, 0] },
+    { v: 6, n: [0, 0, -1], u: [-1, 0, 0], w: [0, 1, 0] }
+  ];
+  const FACE_BY_V = {}; FACES.forEach(f => { FACE_BY_V[f.v] = f; });
+  const PG = 0.205, PR = 0.060, PR_ONE = 0.102;
+  const PIPS = {
+    1: [[0, 0]],
+    2: [[-PG, PG], [PG, -PG]],
+    3: [[-PG, PG], [0, 0], [PG, -PG]],
+    4: [[-PG, PG], [PG, PG], [-PG, -PG], [PG, -PG]],
+    5: [[-PG, PG], [PG, PG], [0, 0], [-PG, -PG], [PG, -PG]],
+    6: [[-PG, PG], [PG, PG], [-PG, 0], [PG, 0], [-PG, -PG], [PG, -PG]]
+  };
+  // rounded-cube mesh: 6 planar faces + 12 bevel strips (3 segments) + 8 spherical corners (4 tris)
+  const POLYS = [];
+  function pushPoly(pts, n, faceV) {
+    let cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < pts.length; i++) { cx += pts[i][0]; cy += pts[i][1]; cz += pts[i][2]; }
+    const k = 1 / pts.length;
+    POLYS.push({ p: pts, n: n, c: [cx * k, cy * k, cz * k], f: faceV || 0 });
+  }
+  (function buildMesh() {
+    for (let fi = 0; fi < FACES.length; fi++) {
+      const f = FACES[fi];
+      const c = vScale(f.n, A);
+      const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(s => vAdd(c, vAdd(vScale(f.u, s[0] * B), vScale(f.w, s[1] * B))));
+      pushPoly(pts, f.n, f.v);
+    }
+    for (let i = 0; i < FACES.length; i++) for (let j = i + 1; j < FACES.length; j++) {
+      const f1 = FACES[i], f2 = FACES[j];
+      if (Math.abs(vDot(f1.n, f2.n)) > 0.5) continue;
+      const ax = vNorm(vCross(f1.n, f2.n));
+      const SEG = 3, dA = (Math.PI / 2) / SEG;
+      const ring = (t, s) => vAdd(vAdd(vScale(f1.n, B + BR * Math.cos(t)), vScale(f2.n, B + BR * Math.sin(t))), vScale(ax, s));
+      for (let k = 0; k < SEG; k++) {
+        const t0 = k * dA, t1 = (k + 1) * dA, tm = (t0 + t1) / 2;
+        pushPoly([ring(t0, -B), ring(t0, B), ring(t1, B), ring(t1, -B)], vNorm(vAdd(vScale(f1.n, Math.cos(tm)), vScale(f2.n, Math.sin(tm)))), 0);
+      }
+    }
+    const signs = [-1, 1];
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) {
+      const sx = signs[a], sy = signs[b], sz = signs[c];
+      const C = [sx * B, sy * B, sz * B], e1 = [sx, 0, 0], e2 = [0, sy, 0], e3 = [0, 0, sz], N = 2;
+      const P = {};
+      for (let i = 0; i <= N; i++) for (let j = 0; j <= N - i; j++) {
+        const d = vNorm(vAdd(vAdd(vScale(e1, N - i - j), vScale(e2, i)), vScale(e3, j)));
+        P[i + ',' + j] = { p: vAdd(C, vScale(d, BR)), d: d };
+      }
+      const tri = (a1, b1, c1) => pushPoly([a1.p, b1.p, c1.p], vNorm(vAdd(vAdd(a1.d, b1.d), c1.d)), 0);
+      for (let i = 0; i <= N - 1; i++) for (let j = 0; j <= N - 1 - i; j++) {
+        tri(P[i + ',' + j], P[(i + 1) + ',' + j], P[i + ',' + (j + 1)]);
+        if (i + j <= N - 2) tri(P[(i + 1) + ',' + j], P[(i + 1) + ',' + (j + 1)], P[i + ',' + (j + 1)]);
+      }
+    }
+  })();
+  function qFinal(v) {
+    const f = FACE_BY_V[v] || FACES[0];
+    return qMul(TILT, qFromTo(f.n, [0, 0, 1]));
+  }
+  const L1 = vNorm([-0.40, 0.62, 0.68]);   // key light: upper-left-front
+  const L2 = vNorm([0.72, -0.18, 0.67]);   // fill light: lower-right-front
+  // Die 1 (left) : Pearl Ice / cool sky-silver · deep royal sapphire pips
+  // Die 2 (right): Warm Champagne Gold / honey cream · deep espresso-navy pips
+  const STYLES = [
+    { alb: [0.955, 0.975, 1.0], pip: [0.080, 0.245, 0.530], pipHi: [0.47, 0.67, 0.96],
+      amb: [0.42, 0.50, 0.62], kd: 0.68, kdCol: [1.0, 0.985, 0.95], kf: 0.16, kfCol: [0.94, 0.97, 1.0],
+      ks: 0.60, specCol: [0.94, 0.98, 1.0], shin: 42, rimCol: [0.55, 0.82, 1.0], rimK: 0.36,
+      streak: [150, 220, 255] },
+    { alb: [1.0, 0.945, 0.80], pip: [0.125, 0.160, 0.260], pipHi: [0.46, 0.49, 0.62],
+      amb: [0.58, 0.48, 0.34], kd: 0.64, kdCol: [1.0, 0.96, 0.86], kf: 0.18, kfCol: [1.0, 0.86, 0.60],
+      ks: 0.55, specCol: [1.0, 0.94, 0.74], shin: 34, rimCol: [1.0, 0.80, 0.45], rimK: 0.40,
+      streak: [255, 220, 130] }
+  ];
+  return { vAdd: vAdd, vScale: vScale, vDot: vDot, vCross: vCross, vLen: vLen, vNorm: vNorm, qMul: qMul, qAxis: qAxis,
+    qNorm: qNorm, qConj: qConj, qFromTo: qFromTo, qRot: qRot, qSlerp: qSlerp, qMat: qMat, qFinal: qFinal,
+    A: A, BR: BR, B: B, D_CAM: D_CAM, FLOOR_Y: FLOOR_Y, TILT: TILT, FACES: FACES, FACE_BY_V: FACE_BY_V,
+    PIPS: PIPS, PR: PR, PR_ONE: PR_ONE, PG: PG, POLYS: POLYS, L1: L1, L2: L2, STYLES: STYLES };
+})();
+
+// v10.4 pacing: slightly calmer, more readable tempo (~1.3×) — dice throw ~1.25s + hold ~0.64/0.72s
+const DICE_T = { FLY: 600, SETTLE: 190, HOLD: 640, HOLD_DBL: 720, APEX: 3.25, START_Y: -1.55, START_X: 0.95, E: [0.45, 0.58, 0.58] };
+
+const diceView = {
+  W: 0, H: 0, dpr: 1, size: 0, cx: 0, cy: 0, cx0: 0, cy0: 0, pairW: 0, pairH: 0, sig: '',
+  restX: [-0.7, 0.7], charging: false, visible: false, animating: false,
+  dies: [
+    { value: 1, x: -0.7, y: 0, z: 0, q: DICE3D.qFinal(1), sq: 1, pop: 1, aura: 0, trail: 0, hist: [] },
+    { value: 1, x: 0.7, y: 0, z: 0, q: DICE3D.qFinal(1), sq: 1, pop: 1, aura: 0, trail: 0, hist: [] }
+  ]
+};
+
+function diceCtx() {
+  const cv = document.getElementById('diceCanvas');
+  if (!cv || !cv.getContext) return null;
+  try { return cv.getContext('2d'); } catch (_) { return null; }
+}
+function diceLayout() {
+  const pair = document.getElementById('dicePair');
+  const sc1 = document.getElementById('dieScene1'), sc2 = document.getElementById('dieScene2');
+  const cv = document.getElementById('diceCanvas');
+  if (!pair || !sc1 || !sc2 || !cv) return false;
+  const size = sc1.offsetWidth || 44;
+  const pairW = pair.clientWidth || 120, pairH = pair.clientHeight || 50;
+  const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+  const sig = [size, pairW, pairH, dpr, sc1.offsetLeft, sc2.offsetLeft].join('|');
+  const v = diceView;
+  if (v.sig !== sig) {
+    v.sig = sig;
+    v.size = size; v.pairW = pairW; v.pairH = pairH; v.dpr = dpr;
+    const cx0 = pairW / 2, cy0 = pairH / 2;
+    v.cx0 = cx0; v.cy0 = cy0;
+    v.restX[0] = (sc1.offsetLeft + sc1.offsetWidth / 2 - cx0) / size;
+    v.restX[1] = (sc2.offsetLeft + sc2.offsetWidth / 2 - cx0) / size;
+    const W = Math.round(pairW + size * 4.6), H = Math.round(size * 6.0), topExt = size * 4.45;
+    v.W = W; v.H = H; v.cx = W / 2; v.cy = topExt;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.style.left = (cx0 - W / 2).toFixed(1) + 'px';
+    cv.style.top = (cy0 - topExt).toFixed(1) + 'px';
+    if (cv.width !== Math.round(W * dpr)) cv.width = Math.round(W * dpr);
+    if (cv.height !== Math.round(H * dpr)) cv.height = Math.round(H * dpr);
+    v.visible = false;
+  }
+  if (!v.visible || !v.animating) {
+    for (let i = 0; i < 2; i++) {
+      if (!v.animating) { v.dies[i].x = v.restX[i]; v.dies[i].y = 0; v.dies[i].z = 0; }
+    }
+  }
+  if (!v.visible) {
+    v.dies[0].x = v.restX[0]; v.dies[1].x = v.restX[1];
+    v.visible = true;
+  }
+  return true;
+}
+function diceProject(x, y, z) {
+  const v = diceView;
+  const f = DICE3D.D_CAM / (DICE3D.D_CAM - z);
+  return [v.cx + x * f * v.size, v.cy - y * f * v.size, f];
+}
+function diceShadow(ctx, d) {
+  const v = diceView, D = DICE3D, size = v.size;
+  const height = Math.max(0, d.y - D.FLOOR_Y);
+  const k = Math.max(0, Math.min(1, (height - 0.60) / 3.0));
+  const alpha = 0.62 * (1 - 0.80 * k);
+  if (alpha <= 0.012) return;
+  const p = diceProject(d.x, D.FLOOR_Y, 0);
+  const rx = size * 0.56 * (1 - 0.28 * k);
+  ctx.save();
+  ctx.translate(p[0], p[1] + size * 0.02);
+  ctx.scale(rx, rx * 0.36);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, 'rgba(2,8,20,' + alpha.toFixed(3) + ')');
+  g.addColorStop(0.55, 'rgba(2,8,20,' + (alpha * 0.55).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(2,8,20,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, 1, 0, 6.2832); ctx.fill();
+  ctx.restore();
+}
+function diceCube(ctx, d, idx) {
+  const v = diceView, D = DICE3D, size = v.size, ST = D.STYLES[idx];
+  const R = D.qMat(d.q);
+  const cx = d.x + (d.jx || 0), cy = d.y + (d.jy || 0), cz = d.z, sq = d.sq || 1, sc = d.pop || 1;
+  const tw = (p) => {
+    const lx = p[0] * sc, ly = p[1] * sq * sc, lz = p[2] * sc;
+    return [cx + R[0] * lx + R[1] * ly + R[2] * lz, cy + R[3] * lx + R[4] * ly + R[5] * lz, cz + R[6] * lx + R[7] * ly + R[8] * lz];
+  };
+  const rn = (n) => [R[0] * n[0] + R[1] * n[1] + R[2] * n[2], R[3] * n[0] + R[4] * n[1] + R[5] * n[2], R[6] * n[0] + R[7] * n[1] + R[8] * n[2]];
+  const proj = (w) => { const f = D.D_CAM / (D.D_CAM - w[2]); return [v.cx + w[0] * f * size, v.cy - w[1] * f * size]; };
+  // double roll: golden aura glow behind the die
+  if (d.aura > 0.01) {
+    const c = diceProject(d.x, d.y, d.z);
+    const rad = size * (1.55 + 0.12 * Math.sin(d.pop * 9));
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const ag = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], rad);
+    ag.addColorStop(0, 'rgba(255,214,96,' + (0.55 * d.aura).toFixed(3) + ')');
+    ag.addColorStop(0.55, 'rgba(255,170,60,' + (0.24 * d.aura).toFixed(3) + ')');
+    ag.addColorStop(1, 'rgba(255,150,40,0)');
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.arc(c[0], c[1], rad, 0, 6.2832); ctx.fill();
+    ctx.restore();
+  }
+  const polys = D.POLYS;
+  for (let pi = 0; pi < polys.length; pi++) {
+    const p = polys[pi];
+    const nW = rn(p.n);
+    const cW = tw(p.c);
+    const vx = -cW[0], vy = -cW[1], vz = D.D_CAM - cW[2];
+    const vl = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1;
+    const ndv = (nW[0] * vx + nW[1] * vy + nW[2] * vz) / vl;
+    if (ndv <= 0.002) continue;
+    const ndl = nW[0] * D.L1[0] + nW[1] * D.L1[1] + nW[2] * D.L1[2];
+    const kdl = ndl > 0 ? ndl : 0;
+    const ndf = nW[0] * D.L2[0] + nW[1] * D.L2[1] + nW[2] * D.L2[2];
+    const kdf = ndf > 0 ? ndf : 0;
+    const hx = D.L1[0] + vx / vl, hy = D.L1[1] + vy / vl, hz = D.L1[2] + vz / vl;
+    const hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1;
+    const ndh = (nW[0] * hx + nW[1] * hy + nW[2] * hz) / hl;
+    const spec = ndh > 0 ? Math.pow(ndh, ST.shin) * ST.ks : 0;
+    const fres = Math.pow(1 - (ndv > 1 ? 1 : ndv), 3) * ST.rimK;
+    const litR = ST.amb[0] + ST.kd * kdl * ST.kdCol[0] + ST.kf * kdf * ST.kfCol[0];
+    const litG = ST.amb[1] + ST.kd * kdl * ST.kdCol[1] + ST.kf * kdf * ST.kfCol[1];
+    const litB = ST.amb[2] + ST.kd * kdl * ST.kdCol[2] + ST.kf * kdf * ST.kfCol[2];
+    const fr = ST.alb[0] * litR + ST.specCol[0] * spec + ST.rimCol[0] * fres;
+    const fg = ST.alb[1] * litG + ST.specCol[1] * spec + ST.rimCol[1] * fres;
+    const fb = ST.alb[2] * litB + ST.specCol[2] * spec + ST.rimCol[2] * fres;
+    const fill = 'rgb(' + Math.round(Math.min(1, fr) * 255) + ',' + Math.round(Math.min(1, fg) * 255) + ',' + Math.round(Math.min(1, fb) * 255) + ')';
+    const pts = p.p;
+    ctx.beginPath();
+    for (let k = 0; k < pts.length; k++) {
+      const s = proj(tw(pts[k]));
+      if (k === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = fill; ctx.lineWidth = 0.75; ctx.lineJoin = 'round'; ctx.stroke();
+    if (p.f > 0) diceFacePips(ctx, d, p.f, tw, proj, ST, litR, litG, litB, fr, fg, fb, kdl, kdf, spec);
+  }
+}
+function diceFacePips(ctx, d, val, tw, proj, ST, litR, litG, litB, fr, fg, fb, kdl, kdf, spec) {
+  const D = DICE3D, f = D.FACE_BY_V[val];
+  if (!f) return;
+  const pips = D.PIPS[val] || [];
+  const r0 = val === 1 ? D.PR_ONE : D.PR;
+  const A = D.A;
+  // light projected onto the face plane → interior-wall highlight sits opposite to it (recessed look)
+  const lu = D.L1[0] * f.u[0] + D.L1[1] * f.u[1] + D.L1[2] * f.u[2];
+  const lw = D.L1[0] * f.w[0] + D.L1[1] * f.w[1] + D.L1[2] * f.w[2];
+  const ll = Math.sqrt(lu * lu + lw * lw) || 1;
+  const hx = -lu / ll * 0.30, hy = -lw / ll * 0.30;
+  const trace = (rr, ox, oy, segs) => {
+    for (let q = 0; q < pips.length; q++) {
+      const px = pips[q][0] + ox, py = pips[q][1] + oy;
+      for (let k = 0; k < segs; k++) {
+        const a = (k / segs) * 6.2831853, ca = Math.cos(a) * rr, sa = Math.sin(a) * rr;
+        const lx = f.n[0] * A + f.u[0] * (px + ca) + f.w[0] * (py + sa);
+        const ly = f.n[1] * A + f.u[1] * (px + ca) + f.w[1] * (py + sa);
+        const lz = f.n[2] * A + f.u[2] * (px + ca) + f.w[2] * (py + sa);
+        const s = proj(tw([lx, ly, lz]));
+        if (k === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+      }
+      ctx.closePath();
+    }
+  };
+  // 1) recessed socket rim (darker shade of the face)
+  ctx.beginPath();
+  trace(r0 * 1.46, 0, 0, 10);
+  const sr = Math.round(Math.min(1, fr * 0.60) * 255), sg = Math.round(Math.min(1, fg * 0.60) * 255), sb = Math.round(Math.min(1, fb * 0.62) * 255);
+  ctx.fillStyle = 'rgb(' + sr + ',' + sg + ',' + sb + ')'; ctx.fill();
+  // 2) pips (deep sapphire / espresso-navy, lit with the face)
+  ctx.beginPath();
+  trace(r0, 0, 0, 10);
+  const pr = ST.pip[0] * litR + ST.pipHi[0] * spec * 0.35, pg = ST.pip[1] * litG + ST.pipHi[1] * spec * 0.35, pb = ST.pip[2] * litB + ST.pipHi[2] * spec * 0.35;
+  ctx.fillStyle = 'rgb(' + Math.round(Math.min(1, pr) * 255) + ',' + Math.round(Math.min(1, pg) * 255) + ',' + Math.round(Math.min(1, pb) * 255) + ')'; ctx.fill();
+  // 3) glossy inner-wall crescent (lit side of the dimple)
+  ctx.beginPath();
+  trace(r0 * 0.56, hx * r0, hy * r0, 8);
+  const hr = ST.pipHi[0] * (0.30 + 0.50 * kdl), hg = ST.pipHi[1] * (0.30 + 0.50 * kdl), hb = ST.pipHi[2] * (0.30 + 0.50 * kdl);
+  ctx.fillStyle = 'rgba(' + Math.round(Math.min(1, hr) * 255) + ',' + Math.round(Math.min(1, hg) * 255) + ',' + Math.round(Math.min(1, hb) * 255) + ',0.85)';
+  ctx.fill();
+}
+function diceDrawView() {
+  const v = diceView;
+  const ctx = diceCtx();
+  if (!ctx) return;
+  if (!diceLayout()) return;
+  const D = DICE3D, size = v.size;
+  ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
+  ctx.clearRect(0, 0, v.W, v.H);
+  for (let i = 0; i < 2; i++) diceShadow(ctx, v.dies[i]);
+  // motion-blur streak while airborne
+  for (let i = 0; i < 2; i++) {
+    const d = v.dies[i];
+    if (!d.trail) continue;
+    const cur = diceProject(d.x, d.y, d.z);
+    if (d.hist.length > 0) {
+      const old = d.hist[0], c = D.STYLES[i].streak;
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.14)';
+      ctx.lineWidth = size * 0.50 * cur[2];
+      ctx.beginPath(); ctx.moveTo(old[0], old[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
+      ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.26)';
+      ctx.lineWidth = size * 0.22 * cur[2];
+      ctx.beginPath(); ctx.moveTo(old[0], old[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  const order = v.dies[0].z <= v.dies[1].z ? [0, 1] : [1, 0];
+  for (let oi = 0; oi < 2; oi++) diceCube(ctx, v.dies[order[oi]], order[oi]);
+}
+function diceForceIdle(d1, d2) {
+  const v = diceView;
+  if (d1 >= 1 && d1 <= 6) v.dies[0].value = d1;
+  if (d2 >= 1 && d2 <= 6) v.dies[1].value = d2;
+  for (let i = 0; i < 2; i++) {
+    const d = v.dies[i];
+    d.q = DICE3D.qFinal(d.value);
+    d.x = v.restX[i]; d.y = 0; d.z = 0; d.sq = 1; d.pop = 1; d.aura = 0; d.trail = 0; d.hist = []; d.jx = 0; d.jy = 0;
+  }
+  v.animating = false;
+}
+function diceSetIdleValue(el, n) {
+  if (diceView.animating) return;
+  const i = el && el.id === 'die2' ? 1 : 0;
+  diceView.dies[i].value = n;
+  diceView.dies[i].q = DICE3D.qFinal(n);
+  try { diceDrawView(); } catch (_) {}
+}
+function diceReset() {
+  diceAnimToken++;
+  const d1 = document.getElementById('die1'), d2 = document.getElementById('die2');
+  const f1 = d1 && d1.dataset ? parseInt(d1.dataset.face, 10) || 1 : 1;
+  const f2 = d2 && d2.dataset ? parseInt(d2.dataset.face, 10) || 1 : 1;
+  try { if (diceLayout()) { diceForceIdle(f1, f2); diceDrawView(); } } catch (_) {}
+}
+function diceRedraw() { try { diceLayout(); diceDrawView(); } catch (_) {} }
+let diceChargeRaf = 0;
+function diceChargePulse(on) {
+  if (!on) {
+    if (diceChargeRaf) { cancelAnimationFrame(diceChargeRaf); diceChargeRaf = 0; }
+    for (let i = 0; i < 2; i++) { diceView.dies[i].jx = 0; diceView.dies[i].jy = 0; if (!diceView.animating) diceView.dies[i].pop = 1; }
+    try { diceDrawView(); } catch (_) {}
+    return;
+  }
+  if (diceChargeRaf) return;
+  const step = () => {
+    if (!diceView.charging) { diceChargeRaf = 0; return; }
+    const v = diceView, lv = diceCharge.level || 0;
+    for (let i = 0; i < 2; i++) {
+      const d = v.dies[i];
+      d.jx = (Math.random() - 0.5) * (0.03 + 0.05 * lv);
+      d.jy = (Math.random() - 0.5) * (0.02 + 0.03 * lv);
+      d.pop = 1 + 0.05 * lv;
+    }
+    try { diceDrawView(); } catch (_) {}
+    diceChargeRaf = requestAnimationFrame(step);
+  };
+  diceChargeRaf = requestAnimationFrame(step);
+}
+function diceTumble(t, sd) {
+  return DICE3D.qMul(DICE3D.qMul(DICE3D.qAxis([1, 0, 0], sd.wx * t), DICE3D.qAxis([0, 1, 0], sd.wy * t)), DICE3D.qMul(DICE3D.qAxis([0, 0, 1], sd.wz * t), sd.qS));
+}
+function dicePlay(d1, d2, opts) {
   opts = opts || {};
   const isDouble = !!opts.isDouble;
   const power = Math.max(1, Math.min(3, opts.power || 1));
   const sum = d1 + d2;
   const pair = document.getElementById('dicePair');
-  const center = document.querySelector('.board-center');
   const die1 = document.getElementById('die1');
   const die2 = document.getElementById('die2');
-  if (!pair || !die1 || !die2) return Promise.resolve();
-  const scene1 = die1.parentElement, scene2 = die2.parentElement;
-  const sh1 = document.getElementById('dieShadow1'), sh2 = document.getElementById('dieShadow2');
+  const center = document.querySelector('.board-center');
   const layer = document.getElementById('diceFxLayer');
-
-  if (reducedMotion.matches || typeof requestAnimationFrame !== 'function') {
+  if (!pair || !die1 || !die2) return Promise.resolve();
+  if (reducedMotion.matches || typeof requestAnimationFrame !== 'function' || !diceCtx() || !diceLayout()) {
     hideDiceBadge();
     setDieFace(die1, d1); setDieFace(die2, d2);
+    diceForceIdle(d1, d2);
+    die1.dataset.face = String(d1); die2.dataset.face = String(d2);
+    die1.setAttribute('aria-label', 'dice ' + d1); die2.setAttribute('aria-label', 'dice ' + d2);
+    try { diceDrawView(); } catch (_) {}
     showDiceBadge(sum, isDouble);
     return Promise.resolve();
   }
-
   const token = ++diceAnimToken;
   hideDiceBadge();
-  const pairW = pair.clientWidth || 120;
-  const pairH = pair.clientHeight || 50;
-  const size = scene1.offsetWidth || 40;
-  const cx0 = pairW / 2, cy0 = pairH / 2;
-  const rest1x = scene1.offsetLeft + scene1.offsetWidth / 2 - cx0;
-  const rest1y = scene1.offsetTop + scene1.offsetHeight / 2 - cy0;
-  const rest2x = scene2.offsetLeft + scene2.offsetWidth / 2 - cx0;
-  const rest2y = scene2.offsetTop + scene2.offsetHeight / 2 - cy0;
-  if (sh1) { sh1.style.width = (size * 0.95).toFixed(1) + 'px'; sh1.style.height = (size * 0.3).toFixed(1) + 'px'; }
-  if (sh2) { sh2.style.width = (size * 0.95).toFixed(1) + 'px'; sh2.style.height = (size * 0.3).toFixed(1) + 'px'; }
-  pair.classList.add('tossing');
+  const v = diceView, sz = v.size;
+  const FLY = DICE_T.FLY, SETTLE = DICE_T.SETTLE, HOLD = isDouble ? DICE_T.HOLD_DBL : DICE_T.HOLD;
+  const APEX = DICE_T.APEX + 0.18 * (power - 1), Y0 = DICE_T.START_Y;
+  const kk = 4 * APEX - 2 * Y0, k = (kk + Math.sqrt(kk * kk - 4 * Y0 * Y0)) / 2;
+  const g = 2 * k / (FLY * FLY), v0 = (k - Y0) / FLY;
+  const vLand = v0 - g * FLY;
+  let vv = -vLand, ts = FLY;
+  const bounces = [];
+  for (let i = 0; i < DICE_T.E.length; i++) {
+    vv *= DICE_T.E[i];
+    const T = 2 * vv / g;
+    bounces.push({ t0: ts, T: T, v: vv, h: vv * vv / (2 * g) });
+    ts += T;
+  }
+  const tBounceEnd = ts, tSettleEnd = ts + SETTLE, tEnd = tSettleEnd + HOLD;
+  const dir = Math.random() < 0.5 ? 1 : -1;
+  const spin = [
+    { wx: 0.0135 * dir, wy: -0.019 * dir, wz: 0.0085 * dir, sx: (0.82 + Math.random() * 0.25), restX: v.restX[0], qS: DICE3D.qMul(DICE3D.qAxis([1, 0, 0], Math.random() * 1.4), DICE3D.qAxis([0, 1, 0], Math.random() * 1.4)), qL: null, qF: DICE3D.qFinal(d1) },
+    { wx: -0.0125 * dir, wy: 0.0205 * dir, wz: -0.0075 * dir, sx: -(0.82 + Math.random() * 0.25), restX: v.restX[1], qS: DICE3D.qMul(DICE3D.qAxis([1, 0, 0], Math.random() * 1.4), DICE3D.qAxis([0, 1, 0], Math.random() * 1.4)), qL: null, qF: DICE3D.qFinal(d2) }
+  ];
+  spin[0].qL = diceTumble(FLY, spin[0]);
+  spin[1].qL = diceTumble(FLY, spin[1]);
+  for (let i = 0; i < 2; i++) { v.dies[i].value = i === 0 ? d1 : d2; v.dies[i].hist = []; v.dies[i].trail = 0; v.dies[i].aura = 0; }
+  v.animating = true;
   if (center) center.classList.add('dice-tossing');
-
-  die1.style.transition = 'none'; die2.style.transition = 'none';
-  setDieFace(die1, d1); setDieFace(die2, d2);
-
-  const fly = 520, b1 = 190, b2 = 125, b3 = 75;
-  const tLand = fly, tEnd = fly + b1 + b2 + b3; // 910ms: settle
-  const hold = isDouble ? 360 : 250;             // reveal → resolve (일반 ~1.16초 / 더블 ~1.27초)
-  const apex1 = (2.9 + 0.5 * (power - 1)) * size;
-  const apex2 = (2.65 + 0.5 * (power - 1)) * size;
-  const start1x = 0.85 * size, start1y = 1.55 * size;
-  const start2x = -0.85 * size, start2y = 1.55 * size;
-
-  let tPrev = 0, trailNext = 0, lastBounce = -1, revealed = false, done = false;
-  const timers = [];
-  const clearTimers = () => { timers.forEach(id => clearTimeout(id)); timers.length = 0; };
-  const finish = (resolve) => {
-    if (done) return; done = true;
-    clearTimers();
-    scene1.style.transform = ''; scene2.style.transform = '';
-    die1.style.transition = ''; die2.style.transition = '';
-    scene1.classList.remove('result-pop'); scene2.classList.remove('result-pop');
-    pair.classList.remove('tossing');
-    if (center) center.classList.remove('dice-tossing');
-    if (sh1) sh1.style.opacity = '0';
-    if (sh2) sh2.style.opacity = '0';
-    resolve();
-  };
-
+  const landX = (v.restX[0] + v.restX[1]) / 2;
+  const fx = (x, y) => [v.cx0 + x * sz, v.cy0 - y * sz];
   const colorsBase = isDouble ? ['#ffd23f', '#ff4fd8', '#5edcff', '#fff27a']
     : (sum >= 10 ? ['#ff8a2b', '#ffd23f', '#ff5a36', '#fff27a'] : ['#ffd23f', '#5edcff', '#fff27a', '#7dd3fc']);
-
-  const setShadow = (sh, x, floorY, height) => {
-    if (!sh) return;
-    const w = size * 0.95, h = size * 0.3;
-    const k = Math.max(0, Math.min(1, height / (6.5 * size)));
-    const sc = 1 - 0.58 * k;
-    const op = Math.max(0.08, 0.42 - 0.36 * k);
-    sh.style.opacity = op.toFixed(2);
-    sh.style.transform = 'translate(' + (cx0 + x - w / 2).toFixed(1) + 'px,' + (cy0 + floorY - h / 2).toFixed(1) + 'px) scale(' + sc.toFixed(2) + ')';
-  };
-  const setDie = (scene, x, y, z, rx, ry, rz, sc) => {
-    scene.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
-  };
-  const floorY1 = rest1y + size * 0.52, floorY2 = rest2y + size * 0.52;
-  const landX = (rest1x + rest2x) / 2, landY = (rest1y + rest2y) / 2;
-  const px = (x) => cx0 + x, py = (y) => cy0 + y;
-  let prevPos = [{ x: start1x, y: start1y }, { x: start2x, y: start2y }];
-
-  // 첫 프레임 전에 '손 속' 시작 위치로 즉시 이동
-  setDie(scene1, start1x, start1y, 0, -14, -20, 0, 1);
-  setDie(scene2, start2x, start2y, 0, -14, -20, 0, 1);
+  const timers = [];
+  let lastB = -1, revealed = false, done = false, lastHist = 0;
   diceWhooshSfx(power);
 
+  const ease = (t) => { const u = 1 - Math.max(0, Math.min(1, (t - FLY) / (tSettleEnd - FLY))); return 1 - u * u * u; };
+  function updateDie(i, t) {
+    const d = v.dies[i], sd = spin[i];
+    if (t < FLY) {
+      const u = t / FLY;
+      d.x = sd.sx + (sd.restX - sd.sx) * u;
+      d.y = Y0 + v0 * t - 0.5 * g * t * t;
+      d.z = Math.sin(Math.PI * u) * 1.15;
+      d.q = diceTumble(t, sd);
+      d.sq = 1; d.pop = 1; d.aura = 0; d.trail = 1;
+      const cur = diceProject(d.x, d.y, d.z);
+      if (t - lastHist > 16) { d.hist.push([cur[0], cur[1]]); if (d.hist.length > 3) d.hist.shift(); }
+    } else if (t < tSettleEnd) {
+      d.trail = 0; d.hist = []; d.pop = 1; d.aura = 0; d.x = sd.restX; d.z = 0;
+      if (t >= tBounceEnd) { d.y = 0; d.sq = 1 - 0.10 * Math.exp(-(t - tBounceEnd) / 34); }
+      else {
+        let b = bounces[bounces.length - 1];
+        for (let bi = 0; bi < bounces.length; bi++) { if (t >= bounces[bi].t0 && t < bounces[bi].t0 + bounces[bi].T) { b = bounces[bi]; break; } }
+        const dt = t - b.t0;
+        d.y = b.v * dt - 0.5 * g * dt * dt;
+        d.sq = 1 - 0.12 * Math.exp(-dt / 26);
+      }
+      d.q = DICE3D.qSlerp(sd.qL, sd.qF, ease(t));
+    } else {
+      d.x = sd.restX; d.y = 0; d.z = 0; d.q = sd.qF; d.sq = 1; d.trail = 0; d.hist = [];
+      const dt = t - tSettleEnd;
+      d.pop = 1 + 0.14 * Math.sin(Math.PI * Math.min(1, dt / 340));
+      d.aura = isDouble ? Math.max(0, 1 - dt / HOLD) * (0.72 + 0.28 * Math.sin(dt * 0.026)) : 0;
+    }
+  }
+  const finish = (resolve) => {
+    if (done) return; done = true;
+    timers.forEach(id => clearTimeout(id)); timers.length = 0;
+    if (center) center.classList.remove('dice-tossing');
+    for (let i = 0; i < 2; i++) {
+      const d = v.dies[i];
+      d.x = spin[i].restX; d.y = 0; d.z = 0; d.q = spin[i].qF; d.sq = 1; d.pop = 1; d.aura = 0; d.trail = 0; d.hist = []; d.jx = 0; d.jy = 0;
+    }
+    v.animating = false;
+    try { diceDrawView(); } catch (_) {}
+    resolve();
+  };
   return new Promise(resolve => {
     const tStart = performance.now();
-
     const loop = (now) => {
       if (done) return;
       if (token !== diceAnimToken) { finish(resolve); return; }
       const t = now - tStart;
-      tPrev = t;
-
-      if (t < fly) {
-        // ---------- 공중 포물선 비행 + 텀블링 ----------
-        const u = Math.max(0, Math.min(1, t / fly));
-        const x1 = start1x + (rest1x - start1x) * u;
-        const y1 = start1y + (rest1y - start1y) * u - 4 * apex1 * u * (1 - u);
-        const z1 = Math.sin(Math.PI * u) * 1.25 * size;
-        const x2 = start2x + (rest2x - start2x) * u;
-        const y2 = start2y + (rest2y - start2y) * u - 4 * apex2 * u * (1 - u);
-        const z2 = Math.sin(Math.PI * u) * 1.25 * size;
-        const sc = 1 + 0.26 * Math.sin(Math.PI * u) * (0.94 + 0.06 * power);
-        setDie(scene1, x1, y1, z1, -14 + u * 720, -20 + u * 540, u * 360, sc);
-        setDie(scene2, x2, y2, z2, -14 - u * 720, -20 - u * 540, -u * 360, sc);
-        setShadow(sh1, x1, floorY1, floorY1 - y1);
-        setShadow(sh2, x2, floorY2, floorY2 - y2);
-        if (t >= trailNext && layer) {
-          trailNext = t + 26;
-          const vx1 = x1 - prevPos[0].x, vy1 = y1 - prevPos[0].y;
-          const vx2 = x2 - prevPos[1].x, vy2 = y2 - prevPos[1].y;
-          const ang1 = Math.atan2(vy1, vx1) * 180 / Math.PI;
-          const ang2 = Math.atan2(vy2, vx2) * 180 / Math.PI;
-          const spd = Math.sqrt(vx1 * vx1 + vy1 * vy1);
-          const elong = 1.15 + Math.min(1.5, spd * 0.045);
-          spawnDiceTrail(layer, px(x1), py(y1), size, ang1, isDouble ? '#ffd23f' : '#5edcff', elong);
-          spawnDiceTrail(layer, px(x2), py(y2), size, ang2, isDouble ? '#ff4fd8' : '#ffd23f', elong);
-          if (u > 0.55 && Math.random() < 0.55) {
-            spawnDiceTrail(layer, px(x1 - vx1 * 0.6), py(y1 - vy1 * 0.6), size, ang1, '#ffffff', elong * 1.45);
-          }
-        }
-        prevPos[0] = { x: x1, y: y1 }; prevPos[1] = { x: x2, y: y2 };
-      } else if (t < tEnd) {
-        // ---------- 3회 리얼 바운스 ----------
-        let v = 0, h = 0, idx = 0;
-        if (t < tLand + b1) { v = (t - tLand) / b1; h = (1.0 + 0.22 * (power - 1)) * size; idx = 0; }
-        else if (t < tLand + b1 + b2) { v = (t - tLand - b1) / b2; h = 0.44 * size; idx = 1; }
-        else { v = (t - tLand - b1 - b2) / b3; h = 0.16 * size; idx = 2; }
-        const lift = Math.sin(Math.PI * v) * h;
-        const wob = Math.sin(Math.PI * v) * (idx === 0 ? 14 : (idx === 1 ? 8 : 4));
-        setDie(scene1, rest1x, rest1y - lift, 0, -14 + wob, -20, wob * 0.5, 1 + 0.05 * Math.sin(Math.PI * v));
-        setDie(scene2, rest2x, rest2y - lift, 0, -14 - wob, -20, -wob * 0.5, 1 + 0.05 * Math.sin(Math.PI * v));
-        setShadow(sh1, rest1x, floorY1, floorY1 - (rest1y - lift));
-        setShadow(sh2, rest2x, floorY2, floorY2 - (rest2y - lift));
-        if (idx !== lastBounce) {
-          lastBounce = idx;
-          diceBounceSfx(idx, power);
-          if (idx === 0) {
-            diceShake(2 + power * 0.6);
-            if (layer) {
-              const waveCol = isDouble ? '#ffd23f' : (sum >= 10 ? '#ffa32b' : '#ffe066');
-              const big = sum >= 10 || isDouble;
-              spawnDiceWave(layer, px(landX), py(landY + size * 0.15), waveCol, big ? 9.5 : 7.2, 580);
-              spawnDiceWave(layer, px(landX), py(landY + size * 0.15), '#5edcff', 5.2, 480);
-              spawnDiceSparks(layer, px(landX), py(landY + size * 0.1), big ? 18 : 12, colorsBase, size * (1.7 + 0.25 * power), size);
-            }
-          }
-        }
-      } else {
-        // ---------- 착지 정지 + 결과 공개 ----------
-        if (lastBounce < 3) {
-          lastBounce = 3;
-          diceBounceSfx(3, power);
-        }
-        scene1.style.transform = ''; scene2.style.transform = '';
-        if (sh1) sh1.style.opacity = '0';
-        if (sh2) sh2.style.opacity = '0';
-        if (!revealed) {
-          revealed = true;
-          showDiceBadge(sum, isDouble);
-          scene1.classList.add('result-pop'); scene2.classList.add('result-pop');
-          const kind = isDouble ? 'double' : (sum >= 10 ? 'high' : 'normal');
-          diceResultSfx(kind);
+      lastHist = t;
+      updateDie(0, t); updateDie(1, t);
+      // bounce contact clacks (3 bounces + final settle tap)
+      let bi = -1;
+      if (t >= FLY) {
+        bi = 0;
+        for (let q = 0; q < bounces.length; q++) { if (t >= bounces[q].t0) bi = q; }
+        if (t >= tBounceEnd) bi = bounces.length;
+      }
+      if (bi > lastB) {
+        lastB = bi;
+        diceBounceSfx(bi, power);
+        if (bi === 0) {
+          diceShake(2 + power * 0.6);
           if (layer) {
-            const lx = px(landX), ly = py(landY + size * 0.12);
-            if (isDouble) {
-              spawnDiceWave(layer, lx, ly, '#ffd23f', 11, 620);
-              timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#ff4fd8', 8.5, 560), 110));
-              timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#5edcff', 13, 700), 210));
-              spawnDiceSparks(layer, lx, ly, 26, colorsBase, size * 2.9, size);
-              spawnDiceConfetti(layer, lx, ly - size * 0.6, 22, colorsBase);
-            } else if (sum >= 10) {
-              spawnDiceWave(layer, lx, ly, '#ff8a2b', 10.5, 600);
-              spawnDiceSparks(layer, lx, ly, 20, colorsBase, size * 2.4, size);
-            } else {
-              spawnDiceWave(layer, lx, ly, '#ffd23f', 6.4, 460);
-              spawnDiceSparks(layer, lx, ly, 10, colorsBase, size * 1.5, size);
-            }
+            const fy = fx(landX, DICE3D.FLOOR_Y + 0.06);
+            const waveCol = isDouble ? '#ffd23f' : (sum >= 10 ? '#ffa32b' : '#ffe066');
+            const big = sum >= 10 || isDouble;
+            spawnDiceWave(layer, fy[0], fy[1], waveCol, big ? 9.5 : 7.2, 580);
+            spawnDiceWave(layer, fy[0], fy[1], '#5edcff', 5.2, 480);
+            spawnDiceSparks(layer, fy[0], fy[1] - sz * 0.06, big ? 16 : 10, colorsBase, sz * (1.6 + 0.22 * power), sz);
           }
         }
       }
-      if (t >= tEnd + hold) { finish(resolve); return; }
+      if (t >= tSettleEnd && !revealed) {
+        revealed = true;
+        showDiceBadge(sum, isDouble);
+        if (die1.dataset) die1.dataset.face = String(d1);
+        if (die2.dataset) die2.dataset.face = String(d2);
+        die1.setAttribute('aria-label', 'dice ' + d1); die2.setAttribute('aria-label', 'dice ' + d2);
+        const kind = isDouble ? 'double' : (sum >= 10 ? 'high' : 'normal');
+        diceResultSfx(kind);
+        if (layer) {
+          const lx = fx(landX, -0.18)[0], ly = fx(landX, -0.18)[1];
+          if (isDouble) {
+            spawnDiceWave(layer, lx, ly, '#ffd23f', 11, 620);
+            timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#ff4fd8', 8.5, 560), 110));
+            timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#5edcff', 13, 700), 210));
+            spawnDiceSparks(layer, lx, ly, 26, colorsBase, sz * 2.9, sz);
+            spawnDiceConfetti(layer, lx, ly - sz * 0.6, 22, colorsBase);
+          } else if (sum >= 10) {
+            spawnDiceWave(layer, lx, ly, '#ff8a2b', 10.5, 600);
+            spawnDiceSparks(layer, lx, ly, 20, colorsBase, sz * 2.4, sz);
+          } else {
+            spawnDiceWave(layer, lx, ly, '#ffd23f', 6.4, 460);
+            spawnDiceSparks(layer, lx, ly, 10, colorsBase, sz * 1.5, sz);
+          }
+        }
+      }
+      try { diceDrawView(); } catch (_) {}
+      if (t >= tEnd) { finish(resolve); return; }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   });
 }
+function playDiceCinematic(d1, d2, opts) { return dicePlay(d1, d2, opts); }
 
 function onRollClick() {
   if (performance.now() < diceIgnoreClickUntil) return;
@@ -19160,6 +19630,7 @@ function setLang(code) {
   applyStaticText();
   renderChips();
   if (TILES.length) { buildBoardDOM(); renderAll(); }
+  if (typeof diceRedraw === 'function') diceRedraw();
   if (modalKind === 'setup') openSetupModal();
   else if (modalKind === 'onlinePending' && state.onlineSt) handleOnlinePending(state.onlineSt);
   else if (document.getElementById('modalBackdrop').classList.contains('open')) closeModal();
@@ -19297,6 +19768,636 @@ function tileNameHtml(t) {
   return esc(L(t.name)).replace(/\n/g, '<br>');
 }
 
+// ================= v10.4 TILE LANDMARK EMBLEM LIBRARY (inline multi-tone SVG · zero external assets) =================
+const TILE_EMBLEM = (function () {
+  // DARK: bright travel-poster palette for night-navy jewel tiles · GOLD: deep-ink palette for amber corner tiles
+  const DARK = { pl: '#fff8ea', w: '#fff8ea', g: '#ffd76a', o: '#ffb347', c: '#ff8a6b', r: '#ff6f8a', p: '#ff9ad8', v: '#b7a4ff', b: '#6ab4ff', s: '#7fe7ff', t: '#63ead0', e: '#8fe07a', l: '#d6f27a', n: '#0a1630', d: '#9fb6d8' };
+  const GOLD = { pl: '#1c4a8a', w: '#fffaf0', g: '#7a4a08', o: '#8a3d06', c: '#9c2f17', r: '#a3212f', p: '#7c3a72', v: '#3f3a8f', b: '#1c4a8a', s: '#0b5870', t: '#0a5a52', e: '#245c1b', l: '#44570f', n: '#241405', d: '#7a5520' };
+  const wave = (c, y, o) => `<path d="M2 ${y}q3 -2.6 6 0t6 0 6 0 6 0 6 0" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" opacity="${o == null ? 0.95 : o}"/>`;
+  const wave2 = (c, y, o) => `<path d="M4 ${y}q3 -2.2 6 0t6 0 6 0 6 0" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" opacity="${o == null ? 0.75 : o}"/>`;
+  const spark = (x, y, r, c) => `<path d="M${x} ${y - r}L${x + r * 0.3} ${y - r * 0.3}L${x + r} ${y}L${x + r * 0.3} ${y + r * 0.3}L${x} ${y + r}L${x - r * 0.3} ${y + r * 0.3}L${x - r} ${y}L${x - r * 0.3} ${y - r * 0.3}Z" fill="${c}"/>`;
+  const roof = (p, x, y, w) => `<path d="M${x - w} ${y}q${w * 0.5} -${w * 0.62} ${w} -${w * 0.62}q${w * 0.5} 0 ${w} ${w * 0.62}l-${w * 0.22} 0q-${w * 0.28} -${w * 0.3} -${w * 0.78} -${w * 0.3}q-${w * 0.5} 0 -${w * 0.78} ${w * 0.3}z" fill="${p}"/>`;
+  const E = {};
+
+  // ============ BUSAN BESPOKE ============
+  E.station = p => // 부산역 출발 — gold ribbon crest + KTX nose + rails
+    `<path d="M2 13l5-3v6z" fill="${p.g}"/><path d="M30 13l-5-3v6z" fill="${p.g}"/>`
+    + `<rect x="9" y="5" width="14" height="17" rx="5" fill="${p.pl}"/>`
+    + `<rect x="11" y="7.6" width="10" height="6.2" rx="2.2" fill="${p.s}"/>`
+    + `<rect x="12.6" y="14.6" width="6.8" height="2.2" rx="1.1" fill="${p.o}"/>`
+    + `<circle cx="11.6" cy="19.2" r="1.5" fill="${p.g}"/><circle cx="20.4" cy="19.2" r="1.5" fill="${p.g}"/>`
+    + `<path d="M4 24.5h24M6 28h20" stroke="${p.d}" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.4 2.4"/>`
+    + `<path d="M4 9.5h3M25 9.5h3" stroke="${p.w}" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>`;
+  E.market_gate = p => // 국제시장 — arched market gate with lanterns & striped awning
+    `<path d="M4 28V12.5q12 -8 24 0V28" fill="none" stroke="${p.o}" stroke-width="2.6" stroke-linejoin="round"/>`
+    + `<rect x="5.5" y="10.5" width="21" height="6.6" rx="1.4" fill="${p.r}"/>`
+    + `<rect x="9.2" y="10.5" width="3" height="6.6" fill="${p.w}"/><rect x="14.5" y="10.5" width="3" height="6.6" fill="${p.w}"/><rect x="19.8" y="10.5" width="3" height="6.6" fill="${p.w}"/>`
+    + `<path d="M11.5 18v7h9v-7" fill="none" stroke="${p.g}" stroke-width="1.8"/>`
+    + `<circle cx="8.4" cy="20.2" r="2" fill="${p.c}"/><circle cx="23.6" cy="20.2" r="2" fill="${p.c}"/>`
+    + `<path d="M8.4 22.2v1.6M23.6 22.2v1.6" stroke="${p.g}" stroke-width="1"/>`;
+  E.fish = p => // 자갈치 — fish over waves + market stall roof
+    `<path d="M4 8.6h24" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2.6" opacity=".8"/>`
+    + `<path d="M6 16.5q7.6 -7.4 15.4 -1.4q-7.4 6.6 -15.4 1.4z" fill="${p.s}"/>`
+    + `<path d="M21.4 15.1l5.6 -3.6q-1.4 3.6 0 7.2z" fill="${p.s}"/>`
+    + `<circle cx="10.4" cy="14.6" r="1.2" fill="${p.n}"/>`
+    + `<path d="M12.4 12.6q3 -2.2 6.2 -1" fill="none" stroke="${p.w}" stroke-width="1.2" opacity=".75"/>`
+    + wave(p.b, 24.6) + wave2(p.b, 28); 
+  E.tower_hill = p => // 용두산 — Busan Tower on a green hill
+    `<path d="M2 27q7 -10 14 -10q7 0 14 10z" fill="${p.e}"/>`
+    + `<rect x="14.4" y="10" width="3.2" height="12" fill="${p.w}"/>`
+    + `<ellipse cx="16" cy="10" rx="5.6" ry="2.8" fill="${p.c}"/>`
+    + `<ellipse cx="16" cy="8.6" rx="4" ry="1.8" fill="${p.w}"/>`
+    + `<path d="M16 6.6V2.6" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<circle cx="16" cy="2.4" r="1.3" fill="${p.g}"/>`
+    + `<circle cx="7" cy="23.6" r="2.6" fill="${p.t}"/><circle cx="25" cy="23.6" r="2.6" fill="${p.t}"/>`;
+  E.bridge_suspension = p => // 광안대교 — twin-tower suspension bridge over waves
+    `<path d="M2 22h28" stroke="${p.w}" stroke-width="2.4" stroke-linecap="round"/>`
+    + `<path d="M9 22V6.5M23 22V6.5" stroke="${p.w}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M2 12L9 7.5L16 15.5L23 7.5L30 12" fill="none" stroke="${p.g}" stroke-width="1.9" stroke-linejoin="round"/>`
+    + `<path d="M5.4 9.9V22M12.4 10.4V22M16 15.5V22M19.6 10.4V22M26.6 9.9V22" stroke="${p.g}" stroke-width="1.1" opacity=".85"/>`
+    + `<circle cx="9" cy="5.4" r="1.4" fill="${p.c}"/><circle cx="23" cy="5.4" r="1.4" fill="${p.c}"/>`
+    + wave(p.s, 26.6) + wave2(p.s, 29.2, 0.6);
+  E.pastel_hill = p => // 감천문화마을 — terraced pastel houses on a hillside
+    `<path d="M2 29q8 -14 15 -16q7 2 13 16z" fill="${p.d}" opacity=".55"/>`
+    + `<rect x="4" y="17" width="6.6" height="5.4" fill="${p.p}"/><polygon points="3,17 7.3,13.4 11.6,17" fill="${p.r}"/>`
+    + `<rect x="11.4" y="14.6" width="6.8" height="5.6" fill="${p.g}"/><polygon points="10.4,14.6 14.8,10.8 19.2,14.6" fill="${p.o}"/>`
+    + `<rect x="18.8" y="17.4" width="6.6" height="5.4" fill="${p.s}"/><polygon points="17.8,17.4 22.1,13.6 26.4,17.4" fill="${p.b}"/>`
+    + `<rect x="8.4" y="21.6" width="6.4" height="5" fill="${p.c}"/><polygon points="7.4,21.6 11.6,18 15.8,21.6" fill="${p.r}"/>`
+    + `<rect x="16" y="21.6" width="6.4" height="5" fill="${p.v}"/><polygon points="15,21.6 19.2,18 23.4,21.6" fill="${p.p}"/>`
+    + `<rect x="6.4" y="19" width="1.8" height="1.6" fill="${p.w}"/><rect x="13.6" y="16.6" width="1.8" height="1.6" fill="${p.w}"/><rect x="21" y="19.4" width="1.8" height="1.6" fill="${p.w}"/>`
+    + `<path d="M3 27h26" stroke="${p.g}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>`;
+  E.cliff_alley = p => // 흰여울문화마을 — whitewashed cliff alley + stairs + sea horizon
+    `<path d="M2 6q10 3 16 9v14H2z" fill="${p.d}" opacity=".5"/>`
+    + `<path d="M2 29V11l6 2v4l6 1.4v3.6l6 1.6V29z" fill="${p.w}"/>`
+    + `<path d="M6 15h2.2v2.2H6zM12.2 19.6h2.2v2.2h-2.2zM18 23h2.2v2.2H18z" fill="${p.s}"/>`
+    + `<path d="M20 29h10V15h-4v3h-3v4h-3z" fill="${p.b}"/>`
+    + `<path d="M22.4 19h2.2v2.2h-2.2zM24.4 25h2.2v2.2h-2.2z" fill="${p.g}"/>`
+    + `<path d="M19 12.4l4 -3.2 4 3.2z" fill="${p.c}"/>`;
+  E.cliff_lighthouse = p => // 태종대 — white lighthouse on a cliff with sunset over sea
+    `<circle cx="9" cy="9" r="3.4" fill="${p.o}"/>`
+    + `<path d="M2 28V18l8 -6 8 5 4 -2v13z" fill="${p.d}" opacity=".62"/>`
+    + `<path d="M21 28V14h5v14z" fill="${p.w}"/><path d="M21.4 17.6h4.2v2.6h-4.2zM21.4 22.6h4.2v2.6h-4.2z" fill="${p.c}"/>`
+    + `<rect x="20.4" y="10.6" width="6.2" height="3.4" rx="1" fill="${p.g}"/>`
+    + `<path d="M20.4 10.6l3.1 -3.6 3.1 3.6z" fill="${p.r}"/><circle cx="23.5" cy="12.2" r="1.3" fill="${p.w}"/>`
+    + wave(p.s, 25.4) + wave2(p.s, 28.6, 0.7);
+  E.sunset_fountain = p => // 다대포 — sunset horizon over the sea with a singing fountain
+    `<path d="M2 19h28" stroke="${p.o}" stroke-width="1.6" opacity=".8"/>`
+    + `<path d="M8 19a8 8 0 0 1 16 0z" fill="${p.o}"/>`
+    + `<circle cx="16" cy="19" r="3.4" fill="${p.g}"/>`
+    + `<path d="M11 19q1.4 -7 5 -9q3.6 2 5 9M14 19q0.8 -5 2 -6.6q1.2 1.6 2 6.6" fill="none" stroke="${p.w}" stroke-width="1.5" stroke-linecap="round"/>`
+    + `<circle cx="16" cy="8.6" r="1.1" fill="${p.w}"/><circle cx="11.6" cy="10.6" r="1" fill="${p.w}"/><circle cx="20.4" cy="10.6" r="1" fill="${p.w}"/>`
+    + wave(p.s, 23.6) + wave2(p.s, 27.2);
+  E.birds_reeds = p => // 을숙도 — migratory birds over reeds and tidal water
+    `<path d="M6 13q3 -3.4 6 0q3 -3.4 6 0" fill="none" stroke="${p.w}" stroke-width="1.7" stroke-linecap="round"/>`
+    + `<path d="M17 9q2.4 -2.8 4.8 0q2.4 -2.8 4.8 0" fill="none" stroke="${p.w}" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>`
+    + `<path d="M8 28V16M12.4 28V14M16.4 28V18M20 28V15.4M24.4 28V17" stroke="${p.g}" stroke-width="1.5" stroke-linecap="round"/>`
+    + `<ellipse cx="8" cy="14.6" rx="1.5" ry="2.8" fill="${p.g}"/><ellipse cx="12.4" cy="12.4" rx="1.5" ry="3" fill="${p.g}"/><ellipse cx="20" cy="14" rx="1.4" ry="2.8" fill="${p.g}"/>`
+    + wave(p.t, 26.4) + wave2(p.t, 29.2, 0.65);
+  E.yacht = p => // 부산항 요트 — sailboat + harbor crane + waves
+    `<path d="M4 6v16" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round"/><path d="M4 6h11l-2.6 3.4h-8.4" fill="none" stroke="${p.w}" stroke-width="1.8" stroke-linejoin="round"/>`
+    + `<path d="M14.4 10v10.4" stroke="${p.w}" stroke-width="1.1" opacity=".7"/>`
+    + `<path d="M20 21.4l-2.6 -11.4l7.6 11.4z" fill="${p.w}"/><path d="M21.4 21.4V15.6l4.4 5.8z" fill="${p.c}"/>`
+    + `<path d="M14.6 21.6h14.6l-2.6 3.6h-9.4z" fill="${p.g}"/>`
+    + wave(p.b, 26.6) + wave2(p.b, 29.4, 0.6);
+  E.park_river = p => // 삼락공원 — riverside park trees + low sun
+    `<circle cx="24.6" cy="8.6" r="3.2" fill="${p.o}"/>`
+    + `<rect x="8.4" y="14.4" width="2.4" height="11" fill="${p.o}"/><circle cx="9.6" cy="12" r="5.4" fill="${p.e}"/><circle cx="7" cy="13.6" r="3" fill="${p.t}"/>`
+    + `<rect x="18.4" y="16.4" width="2" height="9" fill="${p.o}"/><circle cx="19.4" cy="14.4" r="4.2" fill="${p.t}"/>`
+    + `<path d="M2 27.6q6 -3 12 0t16 0" fill="none" stroke="${p.b}" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M2 25.6h28" stroke="${p.e}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;
+  E.neon_city = p => // 서면 — neon city arch & skyline
+    `<rect x="4" y="10" width="6" height="16" fill="${p.v}" opacity=".85"/><rect x="11.4" y="5.4" width="7" height="20.6" fill="${p.b}" opacity=".9"/><rect x="19.6" y="12" width="6" height="14" fill="${p.p}" opacity=".85"/>`
+    + `<path d="M6 14h2M6 18h2M6 22h2M13.4 9h3M13.4 13h3M13.4 17h3M13.4 21h3M21.6 16h2M21.6 20h2" stroke="${p.w}" stroke-width="1.2"/>`
+    + `<path d="M16 8.4a6.4 6.4 0 0 1 9 0" fill="none" stroke="${p.g}" stroke-width="2" stroke-linecap="round"/>`
+    + `<circle cx="16" cy="8" r="1.2" fill="${p.c}"/><circle cx="25" cy="8" r="1.2" fill="${p.c}"/>`
+    + `<path d="M2 26.6h28" stroke="${p.s}" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`;
+  E.coffee_cup = p => // 전포카페 — artisan coffee cup with steam
+    `<path d="M11 12.6c1.8 -1.8 -1.8 -3.2 0 -5M16 12.6c1.8 -1.8 -1.8 -3.2 0 -5M21 12.6c1.8 -1.8 -1.8 -3.2 0 -5" fill="none" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>`
+    + `<path d="M7 15.6h16v5.6a6 6 0 0 1 -6 6h-4a6 6 0 0 1 -6 -6z" fill="${p.w}"/>`
+    + `<path d="M23 17.4h2.6a3 3 0 0 1 0 6h-2.4" fill="none" stroke="${p.w}" stroke-width="1.9"/>`
+    + `<path d="M8.6 15.6h12.8v2.6h-12.8z" fill="${p.o}"/>`
+    + `<ellipse cx="15" cy="28.4" rx="11" ry="1.7" fill="${p.d}" opacity=".6"/>`
+    + spark(25.6, 7.6, 2, p.g) + spark(6.6, 8.6, 1.5, p.g);
+  E.park_pavilion = p => // 시민공원 — park pavilion among trees
+    `<path d="M4 19l8 -6.4l8 6.4z" fill="${p.c}"/><path d="M9 19v8M15 19v8" stroke="${p.w}" stroke-width="1.8"/><path d="M6.6 27h11" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round"/>`
+    + `<rect x="24" y="18" width="1.8" height="9" fill="${p.o}"/><circle cx="24.9" cy="15.4" r="4" fill="${p.e}"/>`
+    + `<rect x="4" y="20" width="1.8" height="7" fill="${p.o}"/><circle cx="4.9" cy="17.6" r="3.6" fill="${p.t}"/>`
+    + `<path d="M2 27.4h28" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`
+    + `<circle cx="26.6" cy="6.6" r="2.4" fill="${p.o}"/>`;
+  E.fortress_wall = p => // 동래읍성 — fortress wall with arched gate & flag
+    `<path d="M2 16h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v11H2z" fill="${p.d}"/>`
+    + `<path d="M11 27v-6.4a5 5 0 0 1 10 0V27z" fill="${p.n}"/>`
+    + `<path d="M16 27v-6.4a5 5 0 0 0 -5 -4.8" fill="none" stroke="${p.w}" stroke-width="1.3" opacity=".55"/>`
+    + `<path d="M24 13V3.6" stroke="${p.w}" stroke-width="1.7" stroke-linecap="round"/><path d="M24 4l6 1.8l-6 2.4z" fill="${p.c}"/>`
+    + `<path d="M2 27.6h28" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`;
+  E.temple_hall = p => // 범어사 — mountain temple hall with lantern
+    `<path d="M2 24l7 -11l4.6 6.6L18 11l7 13z" fill="${p.d}" opacity=".55"/>`
+    + `<path d="M3.6 14.6q6.2 -5.6 12.4 -5.6q6.2 0 12.4 5.6l-2.6 0q-4.2 -3.6 -9.8 -3.6q-5.6 0 -9.8 3.6z" fill="${p.o}"/>`
+    + `<rect x="8" y="15" width="16" height="11.4" fill="${p.w}"/>`
+    + `<rect x="9.4" y="15" width="3" height="11.4" fill="${p.c}"/><rect x="19.6" y="15" width="3" height="11.4" fill="${p.c}"/>`
+    + `<rect x="13.4" y="18" width="5.2" height="8.4" fill="${p.n}"/>`
+    + `<path d="M4.6 9.4q11.4 -6.8 22.8 0l-2 0q-9.4 -4.6 -18.8 0z" fill="${p.g}"/>`
+    + `<circle cx="16" cy="4.4" r="1.6" fill="${p.g}"/><circle cx="6.4" cy="21.4" r="2" fill="${p.r}"/><circle cx="25.6" cy="21.4" r="2" fill="${p.r}"/>`;
+  E.skywalk = p => // 오륙도 스카이워크 — glass skywalk curving over sea stacks
+    `<path d="M2 15q14 -4 28 3" fill="none" stroke="${p.w}" stroke-width="2.4" stroke-linecap="round"/>`
+    + `<path d="M4 13.4l22 3M5 15.6l22 3" stroke="${p.s}" stroke-width="1" opacity=".8"/>`
+    + `<path d="M6 15.6V21M11.4 16.6V22M17 17.6V23M22.6 18.6V24M27 19.4V24.6" stroke="${p.w}" stroke-width="1.3" opacity=".8"/>`
+    + `<path d="M19 25.4l3 -6l3 6zM9 26l2.4 -4.6l2.6 4.6z" fill="${p.d}"/>`
+    + wave(p.b, 27.4) + wave2(p.b, 30, 0.6) + `<circle cx="24" cy="7" r="2.8" fill="${p.o}"/>`;
+  E.hot_spring = p => // 온천장 — hot-spring steam over a stone tub
+    `<path d="M9 12.6c2 -2 -2 -3.6 0 -5.8M16 12.6c2 -2 -2 -3.6 0 -5.8M23 12.6c2 -2 -2 -3.6 0 -5.8" fill="none" stroke="${p.w}" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>`
+    + `<path d="M4 16h24v6.4a4 4 0 0 1 -4 4H8a4 4 0 0 1 -4 -4z" fill="${p.d}"/>`
+    + `<path d="M4 16h24v2.4H4z" fill="${p.w}"/>`
+    + `<path d="M7 20.6h18" stroke="${p.n}" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>`
+    + `<path d="M10 26.4h12" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<circle cx="24.6" cy="10" r="2" fill="${p.o}"/>`;
+  E.airport = p => // 김해공항 · 공항 — compass rose + jet crest
+    `<circle cx="16" cy="16" r="13" fill="none" stroke="${p.s}" stroke-width="1.5" stroke-dasharray="2.6 2.4" opacity=".85"/>`
+    + `<path d="M16 2.6l1.8 5.4h-3.6zM16 29.4l1.8 -5.4h-3.6zM2.6 16l5.4 -1.8v3.6zM29.4 16l-5.4 -1.8v3.6z" fill="${p.s}"/>`
+    + `<path d="M6.6 22.4L25 8.6l-3.6 6.6l-2.6 -1L16.6 21l-2 .8l1.2 -5.8l-2.6 -1z" fill="${p.pl}"/>`
+    + `<path d="M16.6 21l1.2 -5.8" stroke="${p.o}" stroke-width="1.2" stroke-linecap="round"/>`;
+  E.lighthouse_rocks = p => // 기장연화 — lighthouse on sea rocks with abalone shell
+    `<path d="M13 28V14h6v14z" fill="${p.w}"/><path d="M13 17.4h6v2.8h-6zM13 22.4h6v2.8h-6z" fill="${p.c}"/>`
+    + `<rect x="11.8" y="10.4" width="8.4" height="3.6" rx="1" fill="${p.g}"/><path d="M11.8 10.4l4.2 -4 4.2 4z" fill="${p.o}"/><circle cx="16" cy="12.2" r="1.4" fill="${p.w}"/>`
+    + `<path d="M3 28q2 -6 6 -6q3 0 4 6zM22 28q1.6 -5 5 -5q3.4 0 3.6 5z" fill="${p.d}"/>`
+    + wave(p.s, 25.6, 0.9) + `<path d="M4 8.6q3 0 4.6 3q-3.2 1 -5 -1z" fill="${p.t}" opacity=".8"/>`;
+  E.seaside_temple = p => // 용궁사 — cliffside seaside temple gate + waves
+    `<path d="M20 28V12l10 -4v20z" fill="${p.d}" opacity=".65"/>`
+    + `<path d="M19.4 15.4q4.4 -4.4 8.8 -4.4v2q-4.4 0 -8.8 4.4z" fill="${p.o}"/>`
+    + `<rect x="21.4" y="15.6" width="2.2" height="10" fill="${p.c}"/><rect x="25.6" y="15.6" width="2.2" height="10" fill="${p.c}"/>`
+    + `<path d="M20 12q4.8 -4.6 9.6 -4.6l-1.4 2q-4.2 0 -8.2 2.6z" fill="${p.g}"/>`
+    + `<rect x="6" y="10" width="8.4" height="9" fill="${p.w}"/><path d="M5 10q4.2 -4 8.4 0l-1 1.4q-3.2 -2 -6.4 0z" fill="${p.r}"/>`
+    + `<rect x="8.2" y="13" width="2" height="6" fill="${p.n}"/><rect x="11" y="13" width="2" height="6" fill="${p.n}"/>`
+    + `<circle cx="6" cy="7" r="2.6" fill="${p.o}"/>` + wave(p.s, 24.4) + wave2(p.s, 27.6, 0.7);
+  E.camellia = p => // 동백섬 — camellia blossom + Nurimaru pavilion roof
+    `<circle cx="12" cy="13.4" r="4.4" fill="${p.r}"/><circle cx="18.6" cy="11" r="4.2" fill="${p.r}"/><circle cx="20" cy="17.4" r="4.2" fill="${p.c}"/><circle cx="13.8" cy="19.4" r="4.2" fill="${p.c}"/><circle cx="6.6" cy="18.4" r="3.8" fill="${p.r}"/>`
+    + `<circle cx="14" cy="15.4" r="2.6" fill="${p.g}"/>`
+    + `<path d="M21.4 26.6q4.4 -7.6 8.6 -8.6v8.6z" fill="${p.t}" opacity=".85"/>`
+    + `<path d="M2 27q3.6 -2.6 7.2 -3.2q3.4 1 5.4 3.2z" fill="${p.e}"/>`
+    + wave(p.b, 28.6, 0.8);
+  E.glass_towers = p => // 해운대 LCT — stepped glass towers + moon
+    `<path d="M11 28V8.4l6 -4.4V28z" fill="${p.s}"/><path d="M17 28V13.4l5.4 -2.6V28z" fill="${p.b}"/><path d="M4.6 28V15l5.4 -2.6V28z" fill="${p.t}"/>`
+    + `<path d="M13 7.4v19M15 6v21M6.6 16v11M8.6 15v12M19 14.6v12M21 13.6v13" stroke="${p.w}" stroke-width=".9" opacity=".65"/>`
+    + `<circle cx="25.4" cy="7" r="3" fill="${p.g}"/><path d="M22.4 6.8a3 3 0 0 0 4.6 2.2a3.4 3.4 0 0 1 -4.6 -2.2z" fill="${p.n}" opacity=".5"/>`
+    + wave(p.b, 28.6, 0.8) + spark(6, 7.6, 1.6, p.w) + spark(25, 17, 1.6, p.w);
+  E.beach_parasol = p => // 해운대 — parasol on the beach with sun & waves
+    `<circle cx="25" cy="8" r="3.4" fill="${p.o}"/>`
+    + `<path d="M4 14a10 10 0 0 1 20 0z" fill="${p.c}"/><path d="M8 14a6 6 0 0 1 12 0z" fill="${p.w}"/><path d="M14 14v10" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round"/>`
+    + `<path d="M12 24q2 -2.4 4 0" fill="none" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round"/>`
+    + wave(p.b, 25.6) + wave2(p.b, 28.4, 0.65)
+    + `<path d="M21.4 22h6" stroke="${p.t}" stroke-width="2" stroke-linecap="round"/>`;
+  E.beach_bridge = p => // 광안리 — night beach with moon & bridge lights
+    `<path d="M23 9.6a4.4 4.4 0 1 0 3.6 6.8a5.4 5.4 0 0 1 -3.6 -6.8z" fill="${p.g}"/>`
+    + spark(6.6, 7.4, 1.4, p.w) + spark(11, 11.6, 1.1, p.w) + spark(4.4, 13.4, 1, p.w)
+    + `<path d="M2 21.6h28" stroke="${p.s}" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M8 21.6V13M24 21.6V13M2 15.6L8 13.6L16 19.4L24 13.6L30 15.6" fill="none" stroke="${p.s}" stroke-width="1.5" opacity=".85"/>`
+    + `<circle cx="8" cy="12" r="1.1" fill="${p.g}"/><circle cx="24" cy="12" r="1.1" fill="${p.g}"/><circle cx="16" cy="19" r="1.1" fill="${p.c}"/>`
+    + wave(p.b, 25.4) + wave2(p.b, 28.2, 0.65);
+  E.festival = p => // 부산축제 — fireworks burst & lantern
+    `<path d="M16 14V3M16 14l-7.8 -7.4M16 14l7.8 -7.4M16 14l-10 1.4M16 14l10 1.4M16 14l-5.4 7.6M16 14l5.4 7.6" stroke="${p.g}" stroke-width="1.5" stroke-linecap="round"/>`
+    + `<circle cx="16" cy="2.6" r="1.5" fill="${p.c}"/><circle cx="8" cy="6.4" r="1.5" fill="${p.s}"/><circle cx="24" cy="6.4" r="1.5" fill="${p.s}"/><circle cx="5.8" cy="15.6" r="1.4" fill="${p.p}"/><circle cx="26.2" cy="15.6" r="1.4" fill="${p.p}"/><circle cx="10.4" cy="21.8" r="1.3" fill="${p.c}"/><circle cx="21.6" cy="21.8" r="1.3" fill="${p.c}"/>`
+    + `<ellipse cx="16" cy="16.4" rx="3.4" ry="4.4" fill="${p.r}"/><path d="M16 20.8v2.2" stroke="${p.g}" stroke-width="1.4" stroke-linecap="round"/>`
+    + `<path d="M10.6 25q5.4 3 10.8 0" fill="none" stroke="${p.g}" stroke-width="1.5" stroke-linecap="round"/>`;
+  E.island_palm = p => // 무인도 — palm island + gentle wave
+    `<path d="M3 27q4.4 -8.6 13 -8.6q8.6 0 13 8.6z" fill="${p.g}"/>`
+    + `<path d="M15.4 27V15.4" stroke="${p.o}" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M15.4 15.2q-4.6 -5 -10.6 -2.6q4.6 -0.4 8 2.6zM15.4 15.2q4.6 -5 10.6 -2.6q-4.6 -0.4 -8 2.6zM15.4 15q-2.4 -6 -8.4 -6.6q4 1.6 6 5.4zM15.4 15q3 -6 9 -6.6q-4 1.6 -6.2 5.4z" fill="${p.e}"/>`
+    + `<circle cx="15.4" cy="15" r="1.5" fill="${p.o}"/>`
+    + wave(p.b, 28.6, 0.95) + `<circle cx="25" cy="7.4" r="3" fill="${p.o}"/>`;
+  E.gold_key = p => // 황금열쇠 — brushed champagne-gold key with sparkles
+    `<circle cx="10.4" cy="12" r="6.2" fill="none" stroke="${p.g}" stroke-width="2.6"/><circle cx="10.4" cy="12" r="2.4" fill="${p.g}"/>`
+    + `<path d="M14.8 16.4L26.2 27.8" stroke="${p.g}" stroke-width="2.8" stroke-linecap="round"/>`
+    + `<path d="M22.2 23.8l-3.2 3.2M25.4 27l-2.6 2.6" stroke="${p.g}" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<path d="M6.4 10.4a4.4 4.4 0 0 1 4.4 -4" fill="none" stroke="${p.w}" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`
+    + spark(24.4, 8.4, 2.4, p.w) + spark(8, 24.4, 2, p.c) + spark(27.4, 15.6, 1.6, p.w);
+  E.tax_pillars = p => // 국세청 — classical pillar seal
+    `<path d="M3.4 11.6L16 4l12.6 7.6z" fill="${p.w}"/><rect x="5" y="12.4" width="22" height="1.8" fill="${p.g}"/>`
+    + `<rect x="7" y="15" width="3.4" height="9.4" fill="${p.w}"/><rect x="14.3" y="15" width="3.4" height="9.4" fill="${p.w}"/><rect x="21.6" y="15" width="3.4" height="9.4" fill="${p.w}"/>`
+    + `<rect x="4" y="25" width="24" height="2.6" rx="0.8" fill="${p.g}"/>`
+    + `<circle cx="16" cy="9" r="1.6" fill="${p.n}" opacity=".55"/>`;
+
+  // ============ GENERIC KOREAN LANDMARKS ============
+  E.palace_gate = p => // 궁궐 정문 (경복궁·광화문)
+    `<path d="M2.6 12q13.4 -7.6 26.8 0l-2.2 0q-11.2 -5.4 -22.4 0z" fill="${p.o}"/>`
+    + `<rect x="6" y="12.4" width="20" height="3.4" fill="${p.c}"/><rect x="8.4" y="15.8" width="15.2" height="8" fill="${p.w}"/>`
+    + `<path d="M11 24v-4.2a2.4 2.4 0 0 1 4.8 0V24zM16.6 24v-4.2a2.4 2.4 0 0 1 4.8 0V24z" fill="${p.n}"/>`
+    + `<rect x="4.4" y="24" width="23.2" height="2.4" rx="0.6" fill="${p.d}"/>`
+    + `<path d="M6 12q10 -5.4 20 0" fill="none" stroke="${p.g}" stroke-width="1.4"/>`;
+  E.hanok = p => // 한옥마을 (북촌·교촌·행궁동)
+    `<path d="M2.6 14.6q6.4 -5.4 12.4 -5.4q6 0 12.4 5.4l-2.4 0q-4.6 -3.4 -10 -3.4q-5.4 0 -10 3.4z" fill="${p.o}"/>`
+    + `<rect x="6.6" y="14.8" width="16.8" height="9.6" fill="${p.w}"/>`
+    + `<path d="M10.4 24.4v-4.8h4.2v4.8M17 18.4h4.4v2.8H17z" fill="${p.n}"/>`
+    + `<path d="M19.4 8.6q5.6 -3.8 9.4 -1.4l-1.6 1.2q-3.4 -1.6 -7.8 0.2z" fill="${p.c}"/>`
+    + `<path d="M2.4 25.8h27.2" stroke="${p.d}" stroke-width="1.8" stroke-linecap="round"/>`
+    + `<circle cx="5.2" cy="21.4" r="2.4" fill="${p.e}"/>`;
+  E.temple = p => // 사찰·향교·서원
+    `<path d="M3 27V13.6q13 -7.4 26 0V27z" fill="${p.w}" opacity=".14"/>`
+    + `<path d="M3.4 15q6.2 -6 12.6 -6q6.4 0 12.6 6l-2.6 0q-4.4 -4 -10 -4q-5.6 0 -10 4z" fill="${p.o}"/>`
+    + `<rect x="8" y="15.2" width="16" height="10.8" fill="${p.w}"/>`
+    + `<rect x="9.6" y="15.2" width="2.6" height="10.8" fill="${p.c}"/><rect x="19.8" y="15.2" width="2.6" height="10.8" fill="${p.c}"/>`
+    + `<rect x="13.6" y="18.2" width="4.8" height="7.8" fill="${p.n}"/>`
+    + `<path d="M16 4.2V1.8" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="3" r="1.5" fill="${p.g}"/>`
+    + `<path d="M5 26.2h22" stroke="${p.d}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.pagoda = p => // 석탑
+    `<rect x="8" y="24.6" width="16" height="3" rx="1" fill="${p.d}"/>`
+    + `<path d="M9.6 24V20h12.8v4zM11.4 20v-3.4h9.2V20zM13 16.6v-3h6v3z" fill="${p.w}"/>`
+    + `<path d="M7.4 21h17.2l-1.4 -2.4H8.8zM10.4 16.6h11.2l-1.4 -2.2h-8.4zM12.4 13.2h7.2l-1.2 -2h-4.8z" fill="${p.o}"/>`
+    + `<path d="M16 11V5.4" stroke="${p.g}" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="4.4" r="1.8" fill="${p.g}"/>`
+    + `<rect x="14.8" y="21.4" width="2.4" height="2.6" fill="${p.n}"/>`;
+  E.cheomseongdae = p => // 첨성대
+    `<path d="M12.4 27l1.8 -15.6h3.6L19.6 27z" fill="${p.w}"/>`
+    + `<path d="M11 12.4h10v2.2H11zM13.4 8.6h5.2v3.8h-5.2zM12.6 4.6h6.8l1.2 1.6H11.4z" fill="${p.o}"/>`
+    + `<path d="M12.6 19h7.2M12.2 22.4h8M11.8 25.6h8.8" stroke="${p.d}" stroke-width="1.1"/>`
+    + `<path d="M14.4 9.2h3.2v3h-3.2z" fill="${p.n}"/>`
+    + `<path d="M4 27.2h24" stroke="${p.d}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.mountain = p => // 산·봉
+    `<path d="M2 27l8.6 -15.6l4.6 6.4L19.4 8.4L30 27z" fill="${p.e}"/>`
+    + `<path d="M15.4 20.4l4 -12l5.4 9.4l-4.2 -2.6l-2.8 4.6z" fill="${p.t}"/>`
+    + `<path d="M10.6 11.4l2.2 3.4l2 -2.6l1.2 2.2l-2.4 -3z" fill="${p.w}"/>`
+    + `<path d="M19.4 8.4l2.6 4.4l2 -1.8l2.4 3.4l-2.2 -1.2z" fill="${p.w}"/>`
+    + `<ellipse cx="24.6" cy="6.6" rx="4" ry="1.9" fill="${p.w}" opacity=".8"/>`
+    + `<circle cx="7.4" cy="6.6" r="2.4" fill="${p.o}"/>`;
+  E.waterfall = p => // 폭포
+    `<path d="M2 7h9v20H2zM21 5h9v22h-9z" fill="${p.d}" opacity=".55"/>`
+    + `<path d="M11 7h10v14h-10z" fill="${p.e}" opacity=".8"/>`
+    + `<path d="M13.4 7h5v14q-2.5 2.4 -5 0z" fill="${p.w}"/>`
+    + `<path d="M15.9 8v13" stroke="${p.s}" stroke-width="1.0" opacity=".8"/>`
+    + `<ellipse cx="15.9" cy="24.4" rx="8.6" ry="2.6" fill="${p.s}" opacity=".65"/>`
+    + wave(p.b, 28.6, 0.9);
+  E.lake = p => // 호수·댐·저수지
+    `<path d="M2 25.6l7.4 -11l4.6 6l4 -4.6l8 9.6z" fill="${p.d}" opacity=".55"/>`
+    + `<path d="M2 19h28" stroke="${p.w}" stroke-width="0.9" opacity=".3"/>`
+    + `<path d="M4 21.6h24" stroke="${p.s}" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>`
+    + `<path d="M6.6 25.4h20.8M9 28.8h16" stroke="${p.s}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`
+    + `<circle cx="24" cy="8" r="3.2" fill="${p.o}"/><path d="M6 12.6l4 -5.4l3.4 4.4z" fill="${p.e}"/>`;
+  E.river_bridge = p => // 강·다리
+    `<path d="M2 20h28" stroke="${p.w}" stroke-width="2.4" stroke-linecap="round"/>`
+    + `<path d="M4 20a12 9 0 0 1 24 0" fill="none" stroke="${p.o}" stroke-width="2"/>`
+    + `<path d="M8 17.6v2.4M12 15.4v4.6M20 15.4v4.6M24 17.6v2.4" stroke="${p.o}" stroke-width="1.3"/>`
+    + `<path d="M8 7.4h16" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M10 7.4V20M22 7.4V20" stroke="${p.w}" stroke-width="1.6"/>`
+    + wave(p.b, 24.4) + wave2(p.b, 28, 0.65);
+  E.beach = p => // 해변·해수욕장
+    `<circle cx="23.4" cy="8" r="3.6" fill="${p.o}"/>`
+    + `<path d="M2 20.6h28" stroke="${p.g}" stroke-width="1.6" opacity=".8"/>`
+    + wave(p.s, 22.4) + wave2(p.s, 25.8) + wave(p.b, 28.8, 0.7)
+    + `<path d="M5 19.4l3.4 -6.4l3.4 6.4z" fill="${p.c}"/><path d="M11.8 19.4l2.8 -5.2l2.8 5.2z" fill="${p.w}"/>`;
+  E.lighthouse = p => // 등대
+    `<path d="M13 27V10h6v17z" fill="${p.w}"/><path d="M13 13.4h6v2.8h-6zM13 19.4h6v2.8h-6z" fill="${p.c}"/>`
+    + `<rect x="11.6" y="6.2" width="8.8" height="3.8" rx="1" fill="${p.g}"/><path d="M11.6 6.2l4.4 -4 4.4 4z" fill="${p.r}"/>`
+    + `<path d="M11.6 7.6L3.4 4.4M11.6 7.6L3.4 10.4M20.4 7.6L28.6 4.4M20.4 7.6L28.6 10.4" stroke="${p.g}" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>`
+    + `<rect x="8" y="26.6" width="16" height="2.2" rx="1" fill="${p.d}"/>`;
+  E.harbor = p => // 항구·포구·수산시장
+    `<path d="M4 5.6h10" stroke="${p.w}" stroke-width="2" stroke-linecap="round"/><path d="M6.4 5.6V21" stroke="${p.w}" stroke-width="2"/><path d="M4 11.8l7 0" stroke="${p.w}" stroke-width="1.5"/>`
+    + `<path d="M13 27l1.4 -5.8h13l1.6 5.8z" fill="${p.w}"/><rect x="17" y="15.8" width="7" height="5.4" fill="${p.s}"/>`
+    + `<rect x="19.4" y="12" width="2.2" height="3.8" fill="${p.o}"/>`
+    + `<circle cx="15.4" cy="23.4" r="1.1" fill="${p.n}"/><circle cx="19.4" cy="23.4" r="1.1" fill="${p.n}"/><circle cx="23.4" cy="23.4" r="1.1" fill="${p.n}"/>`
+    + wave(p.b, 28, 0.85);
+  E.cable_car = p => // 케이블카·스카이
+    `<path d="M2 9L30 15" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`
+    + `<path d="M6 10.6V27M26 14.2V27" stroke="${p.w}" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M15 12.8V8.8h4v4l-2 1.4z" fill="${p.d}" opacity=".8"/>`
+    + `<path d="M11 14.6h12v7.4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" fill="${p.c}"/>`
+    + `<path d="M13.6 15.6h6.8v3.8h-6.8z" fill="${p.s}"/><path d="M17 12.8v1.8" stroke="${p.w}" stroke-width="1.6"/>`
+    + `<path d="M2 27l5 -6l4 4l3 -3l4 5z" fill="${p.e}" opacity=".8"/>`;
+  E.rail_bike = p => // 레일바이크·모노레일
+    `<path d="M2 23.6h28M2 27h28" stroke="${p.d}" stroke-width="1.8" stroke-linecap="round"/><path d="M5 23.6v3.4M9.4 23.6v3.4M13.8 23.6v3.4M18.2 23.6v3.4M22.6 23.6v3.4M27 23.6v3.4" stroke="${p.d}" stroke-width="1.4"/>`
+    + `<rect x="7" y="14" width="18" height="7.6" rx="2" fill="${p.g}"/><rect x="9" y="10.6" width="14" height="3.8" rx="1.4" fill="${p.c}"/>`
+    + `<circle cx="10.4" cy="23.2" r="2.4" fill="${p.n}"/><circle cx="21.6" cy="23.2" r="2.4" fill="${p.n}"/>`
+    + `<circle cx="10.4" cy="23.2" r="1" fill="${p.w}"/><circle cx="21.6" cy="23.2" r="1" fill="${p.w}"/>`
+    + `<circle cx="18" cy="6.4" r="2.8" fill="${p.o}"/>`;
+  E.museum = p => // 박물관·기념관·전시관·문학관·도서관
+    `<path d="M3.4 13L16 4.4L28.6 13z" fill="${p.w}"/><rect x="4.4" y="13.6" width="23.2" height="2" fill="${p.g}"/>`
+    + `<rect x="6.4" y="15.6" width="3.2" height="8.6" fill="${p.w}"/><rect x="14.4" y="15.6" width="3.2" height="8.6" fill="${p.w}"/><rect x="22.4" y="15.6" width="3.2" height="8.6" fill="${p.w}"/>`
+    + `<rect x="3.6" y="24.2" width="24.8" height="2.6" rx="0.8" fill="${p.d}"/>`
+    + `<circle cx="16" cy="9" r="1.7" fill="${p.n}" opacity=".6"/>`;
+  E.art_gallery = p => // 미술관·아트·갤러리
+    `<path d="M4 21a11 11 0 1 1 21.6 2.2c-1.4 2.8 -5.2 1.4 -6.4 3.4c-1.2 2 -4.4 0.8 -4.4 -1.6c0 -2 -3.6 -1 -4.4 -2c-1.6 -2 -4.4 -0.8 -6.4 -2z" fill="${p.w}"/>`
+    + `<circle cx="9.4" cy="16.4" r="2" fill="${p.r}"/><circle cx="14" cy="11.6" r="2" fill="${p.o}"/><circle cx="19.6" cy="12.6" r="2" fill="${p.s}"/><circle cx="21.4" cy="17.6" r="1.8" fill="${p.e}"/>`
+    + `<path d="M20.4 22.4L27.4 7.6" stroke="${p.g}" stroke-width="2.2" stroke-linecap="round"/><path d="M26 9.8l1.4 -2.8l0.8 2.8z" fill="${p.c}"/>`;
+  E.tower = p => // 타워·전망대
+    `<path d="M13.4 28l1.2 -14h2.8l1.2 14z" fill="${p.w}"/>`
+    + `<ellipse cx="16" cy="13.4" rx="6.4" ry="2.8" fill="${p.c}"/><ellipse cx="16" cy="11.6" rx="4.8" ry="2.2" fill="${p.w}"/>`
+    + `<path d="M16 9.4V3" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="2.8" r="1.5" fill="${p.g}"/>`
+    + `<path d="M15 20.6h2M14.6 24.4h2.8" stroke="${p.c}" stroke-width="1.2"/>`
+    + `<path d="M4 28h24" stroke="${p.d}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.city_modern = p => // 현대 도시·랜드마크 건축
+    `<path d="M2 27V19q7 -1 9 -7q3 5 9 6l10 2v7z" fill="${p.s}"/><path d="M11 12l4.4 -6.4l4.4 6.4z" fill="${p.c}"/>`
+    + `<path d="M4.6 27V20h4v7zM15 27V19h5v8zM23 27v-5h4.4v5z" fill="${p.n}" opacity=".45"/>`
+    + `<path d="M2 27.4h28" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<circle cx="24.6" cy="7" r="2.6" fill="${p.o}"/>` + spark(6.4, 8.4, 1.6, p.w);
+  E.island = p => // 섬·도
+    `<path d="M3 27q4.6 -9 13 -9q8.4 0 13 9z" fill="${p.t}"/>`
+    + `<path d="M14 27V16.6" stroke="${p.o}" stroke-width="1.9" stroke-linecap="round"/>`
+    + `<path d="M14 16.4q-4.4 -4.6 -9.6 -2.4q4.2 -0.4 7.2 2.4zM14 16.4q4.4 -4.6 9.6 -2.4q-4.2 -0.4 -7.2 2.4zM14 16.2q-2 -5.4 -7.4 -5.8q3.4 1.6 5.2 4.8z" fill="${p.e}"/>`
+    + wave(p.b, 28.6, 0.95) + `<circle cx="24.6" cy="7.4" r="2.8" fill="${p.o}"/>`;
+  E.rock = p => // 바위·주상절리·해식암
+    `<path d="M4 27l1.8 -9l2.6 1.4L11 14l3.4 4.4L16 13l3.4 5.4L22 14l2.8 5.4l3.4 -1.2L28 27z" fill="${p.d}"/>`
+    + `<path d="M9.4 18.2v8.8M14.4 18.4V27M19.4 18.4V27M24.8 19.2V27" stroke="${p.w}" stroke-width="1.2" opacity=".55"/>`
+    + wave(p.s, 28.8, 0.95) + `<circle cx="25" cy="7" r="2.8" fill="${p.o}"/>`;
+  E.cave = p => // 동굴
+    `<path d="M2 27V13q14 -12 28 0V27h-8V19a6 6 0 0 0 -12 0v8z" fill="${p.d}"/>`
+    + `<path d="M6 11h3.4l-1.2 4.6zM11.4 8h3.4l-1.4 4.8zM17.4 8h3.4l-2 4.6zM22.4 10.6h3.4l-1.4 4.4z" fill="${p.w}" opacity=".85"/>`
+    + `<path d="M10 27v-7.4a6 6 0 0 1 12 0V27z" fill="${p.n}"/>`
+    + `<path d="M13 27v-3.4h6V27z" fill="${p.s}" opacity=".8"/>`
+    + `<circle cx="26" cy="6" r="1.6" fill="${p.g}"/>`;
+  E.fortress = p => // 성곽·산성·읍성
+    `<path d="M2 17h4v-3.4h4.4V17h4v-3.4h3.2V17h4v-3.4h4.4V17h4v10.4H2z" fill="${p.d}"/>`
+    + `<path d="M12.4 27.4V22a3.6 3.6 0 0 1 7.2 0v5.4z" fill="${p.n}"/>`
+    + `<path d="M5.4 20h4M15 20h2M22 20h4" stroke="${p.w}" stroke-width="1.3" opacity=".6"/>`
+    + `<path d="M26.6 13.6V5" stroke="${p.w}" stroke-width="1.7" stroke-linecap="round"/><path d="M26.6 5.4l4.6 1.6l-4.6 2.2z" fill="${p.c}"/>`
+    + `<path d="M2 27.8h28" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`;
+  E.pavilion = p => // 정자·대·루
+    `<path d="M4 15.6q12 -8 24 0l-2.4 0q-4.4 -5.4 -9.6 -5.4q-5.2 0 -9.6 5.4z" fill="${p.o}"/>`
+    + `<rect x="7.4" y="16" width="17.2" height="2" fill="${p.g}"/>`
+    + `<path d="M9 18v8.6M23 18v8.6M13 18v8.6M19 18v8.6" stroke="${p.w}" stroke-width="1.9"/>`
+    + `<path d="M6 27h20" stroke="${p.w}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M2 27.8q7 -2.4 14 -2.4t14 2.4" fill="none" stroke="${p.s}" stroke-width="1.6" opacity=".8"/>`;
+  E.park = p => // 공원·수목원·식물원·숲
+    `<rect x="9" y="15.4" width="2.4" height="10.4" fill="${p.o}"/><circle cx="10.2" cy="12.6" r="5.6" fill="${p.e}"/><circle cx="7.6" cy="14.4" r="3" fill="${p.t}"/>`
+    + `<rect x="20.4" y="17.4" width="2" height="8.4" fill="${p.o}"/><circle cx="21.4" cy="15.4" r="4.2" fill="${p.t}"/>`
+    + `<circle cx="16.4" cy="22.6" r="2" fill="${p.c}"/><circle cx="16.4" cy="22.6" r=".8" fill="${p.g}"/>`
+    + `<path d="M2 27h28" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>`;
+  E.cherry = p => // 벚꽃
+    `<path d="M2 27Q10 20 16 12Q21 6 29 3" fill="none" stroke="${p.o}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M12 17q5 1 7 4M19 9q-4 1 -6 4" fill="none" stroke="${p.o}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<circle cx="13" cy="12" r="3.4" fill="${p.p}"/><circle cx="21" cy="14.4" r="3.6" fill="${p.p}"/><circle cx="9" cy="20" r="3.4" fill="${p.r}"/><circle cx="19" cy="21.4" r="3" fill="${p.p}"/><circle cx="26" cy="9.4" r="2.8" fill="${p.r}"/>`
+    + `<circle cx="13" cy="12" r="1.2" fill="${p.g}"/><circle cx="21" cy="14.4" r="1.2" fill="${p.g}"/><circle cx="9" cy="20" r="1.2" fill="${p.g}"/>`;
+  E.flower = p => // 꽃·화원·약초
+    `<circle cx="16" cy="12" r="4.6" fill="${p.p}"/><circle cx="10.6" cy="16.4" r="4.4" fill="${p.r}"/><circle cx="21.4" cy="16.4" r="4.4" fill="${p.r}"/><circle cx="13" cy="21.4" r="4.2" fill="${p.c}"/><circle cx="19" cy="21.4" r="4.2" fill="${p.c}"/>`
+    + `<circle cx="16" cy="17" r="3.2" fill="${p.g}"/>`
+    + `<path d="M16 20v8" stroke="${p.e}" stroke-width="2.2" stroke-linecap="round"/><path d="M16 24.4q-4.4 0.4 -6 -3.4q4 0.4 6 3.4zM16 26q4 -0.4 5.6 -3.6q-3.8 0.4 -5.6 3.6z" fill="${p.e}"/>`;
+  E.hot_spring2 = p => // 온천 (일반)
+    `<path d="M8 13c2 -2 -2 -3.6 0 -5.8M16 13c2 -2 -2 -3.6 0 -5.8M24 13c2 -2 -2 -3.6 0 -5.8" fill="none" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>`
+    + `<path d="M5 16.6h22v5.6a5 5 0 0 1 -5 5H10a5 5 0 0 1 -5 -5z" fill="none" stroke="${p.s}" stroke-width="2.4"/>`
+    + `<path d="M8.4 21.6q2.4 -2.2 4.8 0t4.8 0t4.8 0" fill="none" stroke="${p.s}" stroke-width="1.7" stroke-linecap="round"/>`;
+  E.surf = p => // 서핑
+    `<path d="M13.6 21.4L25 5.4q2.4 1.8 2.6 5.4L17 25.6q-1.8 -1.8 -3.4 -4.2z" fill="${p.w}"/>`
+    + `<path d="M17.4 11.6l6.2 5.2" stroke="${p.c}" stroke-width="1.8" stroke-linecap="round"/>`
+    + wave(p.s, 24.4) + wave2(p.s, 27.8, 0.75)
+    + `<circle cx="6" cy="8" r="3" fill="${p.o}"/>` + spark(26, 14, 1.8, p.g);
+  E.cafe = p => // 카페·커피거리
+    `<path d="M10.4 12.4c1.8 -1.8 -1.8 -3.2 0 -5.4M16 12.4c1.8 -1.8 -1.8 -3.2 0 -5.4M21.6 12.4c1.8 -1.8 -1.8 -3.2 0 -5.4" fill="none" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`
+    + `<path d="M6.6 15.6h18.8v5.6a6.4 6.4 0 0 1 -6.4 6.4h-6a6.4 6.4 0 0 1 -6.4 -6.4z" fill="${p.o}"/>`
+    + `<path d="M25.4 17.4h2a3 3 0 0 1 0 6h-1.8" fill="none" stroke="${p.o}" stroke-width="1.9"/>`
+    + `<ellipse cx="16" cy="15.6" rx="9.4" ry="2" fill="${p.n}" opacity=".55"/>`
+    + `<ellipse cx="16" cy="28.6" rx="10.6" ry="1.6" fill="${p.d}" opacity=".5"/>` + spark(27, 8.4, 1.8, p.g);
+  E.food_street = p => // 시장·먹거리 거리·골목
+    `<path d="M3 13h26l-2.4 5H5.4z" fill="${p.c}"/><path d="M8 13l2 -5h4l2 5zM20 13l2 -5h4l2 5z" fill="${p.w}" opacity=".85"/>`
+    + `<path d="M5.4 18h21.2v9.4H5.4z" fill="${p.w}"/>`
+    + `<path d="M7.6 21.6h17.6a6.2 3.8 0 0 1 -17.6 0z" fill="${p.o}"/>`
+    + `<path d="M11.6 19.8c1 -1 1 -2.2 0 -3.2M16 19.8c1 -1 1 -2.2 0 -3.2M20.4 19.8c1 -1 1 -2.2 0 -3.2" fill="none" stroke="${p.n}" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>`
+    + `<circle cx="7" cy="11" r="1.8" fill="${p.g}"/><circle cx="25" cy="11" r="1.8" fill="${p.g}"/>`;
+  E.village = p => // 마을·민속촌·체험마을
+    `<path d="M3.4 15.6q7 -5.6 13.6 -5.6q6.6 0 13.6 5.6l-2.4 0q-5 -3.6 -11.2 -3.6q-6.2 0 -11.2 3.6z" fill="${p.o}"/>`
+    + `<rect x="7" y="15.8" width="18.6" height="10" fill="${p.w}"/>`
+    + `<rect x="13.4" y="19" width="5.4" height="6.8" fill="${p.n}"/><rect x="8.8" y="18.2" width="3" height="3" fill="${p.s}"/><rect x="20.8" y="18.2" width="3" height="3" fill="${p.s}"/>`
+    + `<path d="M24.4 14V6.4" stroke="${p.w}" stroke-width="1.7" stroke-linecap="round"/><path d="M24.4 6.8l4.6 1.6l-4.6 2.2z" fill="${p.c}"/>`
+    + `<path d="M2.6 25.8h26.8" stroke="${p.d}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.tea_field = p => // 오설록·차밭
+    `<path d="M2 27q14 -11 28 -3" fill="none" stroke="${p.e}" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M2 22q13 -10 28 -3.4" fill="none" stroke="${p.t}" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M5 17q10 -8 24 -3.4" fill="none" stroke="${p.l}" stroke-width="3" stroke-linecap="round"/>`
+    + `<circle cx="24.6" cy="7.4" r="3.2" fill="${p.o}"/><path d="M8 12q0 -4 3.4 -4q0.4 3 -3.4 4z" fill="${p.e}"/>`;
+  E.observatory = p => // 천문대·별
+    `<path d="M4 27V16a12 12 0 0 1 24 0v11z" fill="${p.w}"/>`
+    + `<path d="M16 4v23" stroke="${p.n}" stroke-width="1.4" opacity=".5"/>`
+    + `<path d="M13.6 9.4l7 -5.4" stroke="${p.g}" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<rect x="9" y="20.4" width="14" height="6.6" rx="1" fill="${p.c}"/><rect x="13.6" y="22" width="4.8" height="5" fill="${p.n}"/>`
+    + spark(25.4, 7, 1.8, p.g) + spark(7, 8.4, 1.5, p.w) + spark(26.6, 15.4, 1.2, p.s);;
+  E.church = p => // 성당
+    `<path d="M8 27V14l8 -9l8 9v13z" fill="${p.w}"/>`
+    + `<path d="M16 5V1.6M16 5h3.4" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<path d="M13.4 27v-6.4a2.6 2.6 0 0 1 5.2 0V27z" fill="${p.n}"/>`
+    + `<path d="M16 10.4l2.6 4.4h-5.2z" fill="${p.s}"/><circle cx="16" cy="11.8" r="1.2" fill="${p.o}"/>`
+    + `<path d="M5.4 27V17l3 -3.4l3 3.4v10zM20.6 27V17l3 -3.4l3 3.4v10z" fill="${p.d}" opacity=".75"/>`;
+  E.mural = p => // 벽화마을·골목 벽화
+    `<rect x="4" y="6" width="24" height="19" rx="1.6" fill="${p.w}"/>`
+    + `<path d="M4 19l7 -7l5 5l4 -4l8 8v4H4z" fill="${p.t}"/><circle cx="22.6" cy="11.4" r="2.6" fill="${p.o}"/>`
+    + `<path d="M20.4 26.6l7.2 -8.6" stroke="${p.g}" stroke-width="2.2" stroke-linecap="round"/><path d="M26.4 19.4l1.6 -3.4l0.6 3.2z" fill="${p.c}"/>`
+    + `<path d="M2.6 27.4h26.8" stroke="${p.d}" stroke-width="1.6" stroke-linecap="round"/>`;
+  E.dam = p => // 댐
+    `<path d="M2 28l14 -15l14 15z" fill="${p.d}" opacity=".55"/>`
+    + `<path d="M4 15h24v6.4H4z" fill="${p.w}"/>`
+    + `<path d="M6 15v6.4M10 15v6.4M14 15v6.4M18 15v6.4M22 15v6.4M26 15v6.4" stroke="${p.d}" stroke-width="1.2"/>`
+    + `<path d="M12 21.4V28M16 21.4V28M20 21.4V28" stroke="${p.s}" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<path d="M3 21.4h26" stroke="${p.s}" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`
+    + `<circle cx="25" cy="7" r="2.8" fill="${p.o}"/>`;
+  E.valley = p => // 계곡·협곡·적벽·유람선
+    `<path d="M2 27V5l7 5l1 17zM30 27V5l-7 5l-1 17z" fill="${p.d}"/>`
+    + `<path d="M2 9v18l7 -2V10zM30 9v18l-7 -2V10z" fill="${p.o}" opacity=".35"/>`
+    + `<path d="M10 25.6h12l-2.4 -4H12.4z" fill="${p.w}"/><rect x="13.4" y="18.6" width="5.2" height="3.4" fill="${p.c}"/>`
+    + `<path d="M11 22q2.6 -2.6 5 0t5 0" fill="none" stroke="${p.s}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<path d="M6 27.4h20" stroke="${p.b}" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>`;
+  E.bamboo = p => // 대숲·죽림
+    `<path d="M9 28V4M16 28V6M23 28V4M28 28V9" stroke="${p.e}" stroke-width="3.2" stroke-linecap="round"/>`
+    + `<path d="M7.6 10.4h3M7.6 17.4h3M14.6 12.4h3M14.6 19.4h3M21.6 10h3M21.6 17h3" stroke="${p.t}" stroke-width="1.4"/>`
+    + `<path d="M9 8q5 -3 8 -1q-4 1 -8 1zM23 7q-5 -3 -8 -1q4 1 8 1zM16 10q4 -3 7 -2q-3 1 -7 2z" fill="${p.t}"/>`
+    + `<path d="M2 27.6h28" stroke="${p.g}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;
+  E.wetland = p => // 습지·갯벌·생태원·억새
+    `<path d="M6 28V15q0 -4 2.4 -6v19zM12 28V21q0 -6 2 -8v15zM18 28V14q0 -4 2.4 -6v20zM24 28V19q0 -5 2 -7v16z" fill="${p.g}"/>`
+    + `<path d="M7.4 27V12M13 27V17M19.4 27V10M25 27V16" stroke="${p.w}" stroke-width="1.5" stroke-linecap="round"/>`
+    + `<path d="M15 11q3 -4 6 0l-2 0.6q-1.2 -1.6 -2.4 0z" fill="${p.s}"/>`
+    + `<path d="M3 26.6h26" stroke="${p.t}" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+  E.statue = p => // 충무공·대첩·기념비
+    `<rect x="10" y="20.4" width="12" height="6.4" rx="0.8" fill="${p.d}"/>`
+    + `<path d="M14.6 20.4v-6.6M17.4 20.4v-6.6" stroke="${p.w}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M13.4 13.6l1.2 -5.4h3l1.2 5.4z" fill="${p.w}"/><circle cx="16.2" cy="6.4" r="2.2" fill="${p.w}"/>`
+    + `<path d="M16 9l7 -3" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round"/><path d="M12 16l-4.4 2" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round"/>`
+    + `<path d="M4 27.4h24" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round"/>`
+    + `<circle cx="24.4" cy="6.4" r="2.2" fill="${p.o}"/>`;
+  E.gate_traditional = p => // 전통 문·성문
+    `<path d="M3 13.6q6.4 -5.6 13 -5.6q6.6 0 13 5.6l-2.4 0q-4.8 -4 -10.6 -4q-5.8 0 -10.6 4z" fill="${p.o}"/>`
+    + `<rect x="5.4" y="14" width="21.2" height="3.4" fill="${p.c}"/>`
+    + `<rect x="8" y="17.4" width="4" height="9.4" fill="${p.w}"/><rect x="20" y="17.4" width="4" height="9.4" fill="${p.w}"/>`
+    + `<path d="M12.6 26.8v-5.4a3.4 3.4 0 0 1 6.8 0v5.4z" fill="${p.n}"/>`
+    + `<rect x="3.4" y="26.2" width="25.2" height="2.4" rx="0.8" fill="${p.d}"/>`;
+  E.amusement = p => // 놀이공원·테마파크
+    `<circle cx="16" cy="14" r="10" fill="none" stroke="${p.w}" stroke-width="2.2"/>`
+    + `<path d="M16 4v20M6 14h20M8.6 7.6l14.8 12.8M23.4 7.6L8.6 20.4" stroke="${p.s}" stroke-width="1.4" opacity=".85"/>`
+    + `<circle cx="16" cy="4" r="1.7" fill="${p.c}"/><circle cx="26" cy="14" r="1.7" fill="${p.g}"/><circle cx="16" cy="24" r="1.7" fill="${p.p}"/><circle cx="6" cy="14" r="1.7" fill="${p.t}"/>`
+    + `<path d="M9 27.4l7 -5l7 5z" fill="${p.o}"/><circle cx="16" cy="14" r="2.2" fill="${p.g}"/>`;
+  E.sunrise = p => // 일출·해맞이
+    `<path d="M2 19h28" stroke="${p.o}" stroke-width="1.8" opacity=".85"/>`
+    + `<path d="M7 19a9 9 0 0 1 18 0z" fill="${p.o}"/><circle cx="16" cy="15.4" r="4.4" fill="${p.g}"/>`
+    + `<path d="M16 4.6v2.8M5.6 8l2 2M26.4 8l-2 2M2.6 14.4h2.6M26.8 14.4h2.6" stroke="${p.g}" stroke-width="1.7" stroke-linecap="round"/>`
+    + wave(p.s, 22.6) + wave2(p.s, 26.2) + wave2(p.b, 29.4, 0.65);
+  E.paraglider = p => // 패러글라이딩·레포츠
+    `<path d="M3 10q13 -8 26 0q-4.4 3.4 -9.4 4.6q-3.6 -2.4 -7.2 0q-5 -1.2 -9.4 -4.6z" fill="${p.c}"/>`
+    + `<path d="M8.6 11.4L16 21.4l7.4 -10" fill="none" stroke="${p.w}" stroke-width="1.2" opacity=".8"/>`
+    + `<circle cx="16" cy="22.4" r="2.4" fill="${p.w}"/><path d="M13.6 25.4h4.8l1.6 3.4h-8z" fill="${p.g}"/>`
+    + `<path d="M2 28l5 -5l4 3.4l4 -3l5 4.6z" fill="${p.e}" opacity=".65"/>`;
+  E.ski = p => // 대관령·안반데기·눈꽃
+    `<path d="M2 27l9 -16l5 7l5 -11l9 20z" fill="${p.d}"/>`
+    + `<path d="M11 11l2.4 4l2.2 -2.6l2.4 4.6l-2.8 -2.8zM21 7l2.8 5l2 -2l2.4 4.8z" fill="${p.w}"/>`
+    + spark(25.4, 4.4, 2.4, p.s) + `<path d="M4 27.6h24" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>`
+    + `<circle cx="6.4" cy="7" r="2.2" fill="${p.o}"/>`;
+  E.wellspring = p => // 약수·샘터
+    `<path d="M10 13l6 -6l6 6z" fill="${p.o}"/><rect x="8" y="13" width="16" height="4" fill="${p.d}"/>`
+    + `<path d="M9.4 17h13.2l-1.4 9H10.8z" fill="${p.w}"/>`
+    + `<path d="M16 21.4c2.8 2 2.8 4.4 0 4.4s-2.8 -2.4 0 -4.4z" fill="${p.s}"/>`
+    + `<circle cx="5.4" cy="10.4" r="1.6" fill="${p.s}"/><circle cx="26.6" cy="8.4" r="1.6" fill="${p.s}"/>`
+    + `<path d="M4 27.4h24" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.train = p => // 기차역·KTX
+    `<rect x="8" y="6" width="16" height="16.4" rx="5" fill="${p.w}"/>`
+    + `<rect x="10" y="8.4" width="12" height="6.6" rx="2.2" fill="${p.s}"/>`
+    + `<path d="M10 17.4h12" stroke="${p.o}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<circle cx="11.6" cy="20.4" r="1.5" fill="${p.g}"/><circle cx="20.4" cy="20.4" r="1.5" fill="${p.g}"/>`
+    + `<path d="M9.4 22.8L5.6 27M22.6 22.8l3.8 4.2" stroke="${p.w}" stroke-width="1.8" stroke-linecap="round"/>`
+    + `<path d="M13 27.4h6" stroke="${p.d}" stroke-width="1.4" stroke-linecap="round"/>`;
+  E.aquarium = p => // 아쿠아리움·해양관
+    `<circle cx="16" cy="15" r="11" fill="${p.s}" opacity=".28"/><circle cx="16" cy="15" r="11" fill="none" stroke="${p.s}" stroke-width="1.8"/>`
+    + `<path d="M8.4 15q4.6 -4.4 9.4 -1q-4.6 4.4 -9.4 1z" fill="${p.w}"/><path d="M17.8 14l3.4 -2.2q-0.8 2.2 0 4.4z" fill="${p.w}"/>`
+    + `<circle cx="11.4" cy="14.4" r=".9" fill="${p.n}"/>`
+    + `<path d="M19 22.6q2.4 -1.6 4 0M10 9.4q1.6 -1 2.8 0" fill="none" stroke="${p.w}" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>`
+    + spark(23.8, 8.4, 1.4, p.w);;
+  E.paw = p => // 동물원·동물
+    `<circle cx="8" cy="12.4" r="2.6" fill="${p.w}"/><circle cx="13.4" cy="8.6" r="2.6" fill="${p.w}"/><circle cx="19" cy="8.6" r="2.6" fill="${p.w}"/><circle cx="24.4" cy="12.4" r="2.6" fill="${p.w}"/>`
+    + `<path d="M16.2 14.4q6.4 0 6.4 6.4q-0.4 4.4 -3.4 2.4q-1.6 -1.2 -3 -1.2q-1.4 0 -3 1.2q-3 2 -3.4 -2.4q0 -6.4 6.4 -6.4z" fill="${p.w}"/>`
+    + `<circle cx="16.2" cy="19" r="2" fill="${p.o}"/>`;
+  E.ridge_walk = p => // 출렁다리·스카이워크
+    `<path d="M2 13v14M30 13v14" stroke="${p.w}" stroke-width="2.4" stroke-linecap="round"/>`
+    + `<path d="M2 15q14 9 28 0" fill="none" stroke="${p.c}" stroke-width="2.6" stroke-linecap="round"/>`
+    + `<path d="M2 13q14 6 28 0" fill="none" stroke="${p.w}" stroke-width="1.4"/>`
+    + `<path d="M6 16.6v5M11 18.6v5M16 19.4v5M21 18.6v5M26 16.6v5" stroke="${p.w}" stroke-width="1.3" opacity=".85"/>`
+    + `<path d="M2 27.4h28" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>`;
+  E.campus = p => // 대학·포스텍
+    `<path d="M3.4 14L16 6.4L28.6 14L16 21.6z" fill="${p.w}"/><path d="M9 17.4v4.4q7 4.4 14 0v-4.4L16 21.6z" fill="${p.s}"/>`
+    + `<path d="M25.4 16v5.4" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round"/><circle cx="25.4" cy="22.4" r="1.6" fill="${p.g}"/>`
+    + `<path d="M3 27.4h26" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.factory = p => // 산업·포스코
+    `<path d="M3 27V15l6 3.4V15l6 3.4V15l6 3.4V15l8 4v8z" fill="${p.d}"/>`
+    + `<path d="M24 15V6h4v9z" fill="${p.d}"/><path d="M9 18h3v3H9zM15 18h3v3h-3zM21 18h3v3h-3z" fill="${p.g}"/>`
+    + `<path d="M26 6l3 -2.6" stroke="${p.o}" stroke-width="1.4" stroke-linecap="round"/>`
+    + `<circle cx="12.4" cy="9.4" r="3" fill="none" stroke="${p.s}" stroke-width="1.8"/><circle cx="12.4" cy="9.4" r="1" fill="${p.s}"/>`
+    + `<path d="M2 27.4h28" stroke="${p.s}" stroke-width="1.8" stroke-linecap="round"/>`;
+  E.stadium = p => // 운동장·스포츠타운
+    `<path d="M3 21q0 -11 13 -11t13 11q-13 4.4 -26 0z" fill="${p.w}"/>`
+    + `<ellipse cx="16" cy="19.4" rx="8.4" ry="3.4" fill="${p.e}"/>`
+    + `<path d="M3.4 21h25.2" stroke="${p.c}" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M8 10.4l2 4M12 8.4l1.4 4.6M20 8.4l-1.4 4.6M24 10.4l-2 4" stroke="${p.d}" stroke-width="1.3"/>`
+    + `<path d="M26 6.4V2.8" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round"/><path d="M26 3l4 1.4L26 6.6z" fill="${p.r}"/>`;
+  E.orchard = p => // 사과·알밤·과수원
+    `<circle cx="16" cy="17.4" r="8.6" fill="${p.r}"/><path d="M16 9.4q0.4 -3.4 3.4 -4.4" fill="none" stroke="${p.o}" stroke-width="2" stroke-linecap="round"/>`
+    + `<path d="M18.6 11.4q4.4 -2.8 7 0q-3 3 -7 0z" fill="${p.e}"/>`
+    + `<path d="M10.6 14.4q2 -3 5.4 -3.4" fill="none" stroke="${p.w}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`
+    + `<path d="M4 27.4h24" stroke="${p.g}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
+
+  // ---------- smart keyword mapping (specific → general, works for every city / language) ----------
+  const RULES = [
+    // --- start tiles (all cities) ---
+    [/출발/, 'station'],
+    // --- Busan bespoke first (ko name fragments) ---
+    [/국제시장/, 'market_gate'], [/자갈치/, 'fish'], [/용두산(?!암)/, 'tower_hill'],
+    [/광안대교|Gwangan Bridge/, 'bridge_suspension'], [/감천/, 'pastel_hill'], [/흰여울/, 'cliff_alley'],
+    [/태종대/, 'cliff_lighthouse'], [/다대포/, 'sunset_fountain'], [/을숙도/, 'birds_reeds'],
+    [/부산항|요트/, 'yacht'], [/삼락/, 'park_river'], [/^서면$|Seomyeon/, 'neon_city'], [/전포/, 'coffee_cup'],
+    [/시민공원/, 'park_pavilion'], [/동래읍성/, 'fortress_wall'], [/범어사/, 'temple_hall'], [/오륙도/, 'skywalk'],
+    [/온천장/, 'hot_spring'], [/공항/, 'airport'], [/기장연화|연화/, 'lighthouse_rocks'], [/용궁사/, 'seaside_temple'],
+    [/동백섬/, 'camellia'], [/LCT|마린시티/, 'glass_towers'], [/해운대|Haeundae/, 'beach_parasol'],
+    [/광안리|Gwangalli/, 'beach_bridge'], [/축제|Fest/, 'festival'], [/무인도|파도쉼터/, 'island_palm'],
+    [/황금열쇠|Golden Key/, 'gold_key'], [/국세청|세금|Tax/, 'tax_pillars'],
+    // --- busy neighborhoods & streets ---
+    [/성수|홍대|연남|합정|이태원|한남|명동|강남|청담|가로수|충장로|금남로|화양|성수동/, 'neon_city'],
+    [/포차|포장마차|야시장|노포|적산가옥|찻집|다방/, 'food_street'],
+    [/등대|영금정|등대전망대|방파제/, 'lighthouse'],
+    [/항$|항구|포구|여객선|선착장|부두|마리나|대포항|물치항|장사항|포항신항|구룡포항|북항|목포항|통영항|강릉항|고현항|장승포항|아바이/, 'harbor'],
+    [/출렁|구름다리|하늘다리|소금산|출렁다리/, 'ridge_walk'],
+    [/차밭|녹차|오설록/, 'tea_field'],
+    [/아쿠아|수족관|해양관|다누리|해양레일/, 'aquarium'],
+    [/온천|스파|탄산/, 'hot_spring2'],
+    [/약수|샘터|약수터|우물|상록|용천|광천|약수/, 'wellspring'],
+    [/서핑|파도|서핑비치/, 'surf'],
+    [/커피|카페|브루어리|로스터리/, 'cafe'],
+    [/부채길|해안|갯바위|해파랑길|바닷길|바다열차|바다/, 'beach'],
+    [/협재|월정|함덕|중문|곽지|세화|표선|김녕|김녕|해수욕|모래사장|비치|해변|송정솔바람|사촌|명사|구조라|학동|농소|문암|외옹치|속초해변|경포해변|강문|사천해변|일산|주전|강동|방죽포|무슬목|만성리|장사항/, 'beach'],
+    // --- famous landmarks ---
+    [/경복궁|광화문/, 'palace_gate'], [/남산타워|N서울타워/, 'tower'], [/롯데타워|Lotte Tower/, 'glass_towers'],
+    [/DDP|동대문/, 'city_modern'], [/코엑스|COEX|롯데월드/, 'amusement'], [/한강|청계천/, 'river_bridge'],
+    [/북촌|한옥|인사동|익선동|교촌|양동마을|군자마을|하회마을|하회탈|문배마을|행궁동|민속촌|오죽헌|선교장|고택|생가|당$/, 'hanok'],
+    [/성산일출봉|호미곶|상생의손|정동진|해맞이|간절곶|일출|해맞이공원/, 'sunrise'],
+    [/대관령|안반데기|스키|눈꽃|설경/, 'ski'],
+    [/케이블카|스카이워크|스카이|모노레일|케이블|짚라인|짚와이어/, 'cable_car'],
+    [/레일바이크|레일|기차|인클라인|KTX/, 'rail_bike'],
+    [/박물관|기념관|전시관|문학관|문학촌|도서관|문화관|기념|역사관|과학관|체험관|엑스포/, 'museum'],
+    [/미술관|아트|갤러리|아르떼|비엔날레|아트월드|아트플랫폼|뮤지엄|솔거/, 'art_gallery'],
+    [/타워|전망대|83|스페이스워크|하늘공원|전망|스카이밸리/, 'tower'],
+    [/대교|교$|철교|교량|다리|인도교/, 'river_bridge'],
+    [/폭포|비룡|등선|구곡|십이폭포/, 'waterfall'],
+    [/댐|수력/, 'dam'],
+    [/호수|호$|저수지|소양호|대청호|충주호|청풍호|주암호|의암호|춘천호|의림지|상사호|소양강댐|아중호수|백운호|마식령/, 'lake'],
+    [/강$|천$/, 'river_bridge'],
+    [/숲|숲길|휴양림|수목원|식물원|공원|정원|가든|생태|녹지|유원지|소공원|솔밭|사려니|비자림|보타니아|도원|목장|수림|평화의숲/, 'park'],
+    [/대나무|죽림|죽녹원|맹종죽|금대숲|죽도봉|대숲|대밭|십리대숲|상록수림/, 'bamboo'],
+    [/시장|골목|거리|길$|단길|먹자|통닭|찜닭|국수|들안길|골목길|소주박물관/, 'food_street'],
+    [/성당|교회|성지|배론|임당동|계산|매산|전동|명동성당/, 'church'],
+    [/첨성대/, 'cheomseongdae'],
+    [/석굴암|석탑|분황사|정림사지|오층석탑|왕릉|릉원|릉$|고분|무열왕릉|천마총|오릉|릉|사지$/, 'pagoda'],
+    [/사$|암$|향교|서원|동화사|해인사|봉정사|부석사|병산서원|도산서원|화엄사|송광사|선암사|마곡사|갑사|동학사|낙산사|신흥사|유점사|흥국사|용화사|금둔사|상원사|구룡사|법천사|덕주사|보적사|백담사|휴휴암|봉정|법주사|금산사|위봉사|선운사|불국사|황룡사지|미륵사지|개원사/, 'temple'],
+    [/용두암|갓바위|주상절리|해금강|바위|입암|암각화|기암|괴암|거북선바위|촛대바위|병풍바위/, 'rock'],
+    [/동굴|만장굴|온달|고수|화암|천연동굴/, 'cave'],
+    [/계곡|협곡|적벽|유람선|회룡포|선유|상선암|굽이|휘돌이|선암계곡|송계계곡|탁트인/, 'valley'],
+    [/습지|갯벌|억새|갈대|순천만|철새|염전|생태원/, 'wetland'],
+    [/과수|사과|알밤|감귤|유자|밤나무/, 'orchard'],
+    [/꽃|화훼|약초|유채|장미|해바라기|연꽃|카멜리아힐|선인장|수선화|동백/, 'flower'],
+    [/벚꽃|벚나무|진해루|여좌천|경화역|진해벚꽃|경화/, 'cherry'],
+    [/역$|기차역|KTX역/, 'train'],
+    [/민속촌|마을|부촌|체험마을|동화마을|벽화마을|펭귄마을|아바이마을|예술마을|산촌|고분군|고인돌|선사유적|유적지|유적|박물관마을/, 'village'],
+    [/천문대|천문|관측|별자리|우주|항공우주/, 'observatory'],
+    [/벽화|그라피티|드라마촬영장|촬영장|영화촬영/, 'mural'],
+    [/이순신|대첩|충렬사|의암|의병|민주|광장|독립|유배|장군|현충|보훈|추모|동상|충의사|포로수용소|사묘|묘$|묘역|의총|승전/, 'statue'],
+    [/문$|성문|홍살문|관문|산성문/, 'gate_traditional'],
+    [/운동장|경기장|스타디움|스포츠|야구장|축구장/, 'stadium'],
+    [/월드|랜드|파크$|놀이|에버랜드|레고랜드|오월드|루지|패밀리랜드|판타지아|드림랜드|어린이|키즈/, 'amusement'],
+    [/패러글라이딩|레포츠|짚라인|짚와이어|집라인|챌린지|씨클라운/, 'paraglider'],
+    [/동물원|동물|사파리|조류원|토피어리/, 'paw'],
+    [/대학|포스텍|캠퍼스|학교|교정/, 'campus'],
+    [/포스코|산업|철강|공장|산단|조선해양|조선소/, 'factory'],
+    [/산$|봉$|봉우리|산성$|산기|호반|한라산|무등산|월악산|금수산|금전산|오대산|청량산|학가산|소백산|덕유산|가야산|금산|보문산|계룡산|대둔산|마이산|모악산|주왕산|비슬산|화악산|향로봉|태백|대청봉|설악산|울산바위|권금성|서출지|남산/, 'mountain'],
+    [/성$|산성|읍성|성곽|나성|행궁|성지$|산성터|성터/, 'fortress'],
+    [/정$|대$|루$|정자|누각|오목대|한벽당|태화루|영호루|진해루|북포루|망경대|누리마루|월화원|경회루|십경대|연무대|방화수류정|비비정|달아공원|남망산/, 'pavilion'],
+    [/섬$|도$|우도|마라도|울릉|독도|강화도|장봉도|신도|모도|시도|직도|하도|낙도|저도|가조도|율도|외달도|백도|거문도|금오도|낭도|사도|장도|소안도|청산도|보길도|선도|사량도|추도|좌도|추봉도|이락사|장자도|선유도|비안도|신시도|횡간도|대장도/, 'island'],
+  ];
+  const cityCache = {};
+  function pickKey(koName, t, cityId, idx) {
+    const s = String(koName || '');
+    for (let i = 0; i < RULES.length; i++) { if (RULES[i][0].test(s)) return RULES[i][1]; }
+    // type fallback (decorated with a stable hash so neighbours differ)
+    if (t && t.type === 'resort') return ['beach_parasol', 'glass_towers', 'bridge_suspension', 'island_palm'][(s.length + idx) % 4];
+    if (t && t.type === 'city') {
+      const generic = ['park', 'tower', 'pavilion', 'lake', 'mountain', 'village', 'temple', 'city_modern'];
+      let h = idx * 7 + (cityId ? cityId.length * 3 : 0);
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 1023;
+      return generic[h % generic.length];
+    }
+    return null;
+  }
+  function svg(key, tone) {
+    const fn = E[key];
+    if (!fn) return '';
+    const p = tone === 'gold' ? GOLD : DARK;
+    return '<svg class="tile-emblem-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' + fn(p) + '</svg>';
+  }
+  function forTile(t, cityId, idx) {
+    if (!t) return '';
+    const ko = (t.name && (t.name[0] || t.name[1] || '')) || '';
+    const key = pickKey(ko, t, cityId, idx);
+    const tone = (t.type === 'start' || t.type === 'island' || t.type === 'festival' || t.type === 'airport') ? 'gold' : 'dark';
+    return svg(key || 'park', tone) || svg('park', tone);
+  }
+  return { E: E, RULES: RULES, DARK: DARK, GOLD: GOLD, pickKey: pickKey, svg: svg, forTile: forTile };
+})();
+
+function hexA(hex, a) {
+  const h = String(hex || '#3366cc').replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  if (isNaN(n)) return 'rgba(130,160,210,' + a + ')';
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function tileEmblemSvg(t, cityId, idx) {
+  try { return TILE_EMBLEM.forTile(t, cityId, idx); } catch (_) { return ''; }
+}
+
 function buildBoardDOM() {
   const grid = document.getElementById('boardGrid');
   const center = grid.querySelector('.board-center');
@@ -19306,7 +20407,7 @@ function buildBoardDOM() {
   TILES.forEach((t, idx) => {
     const { row, col } = getGridCoord(idx);
     const el = document.createElement('div');
-    el.className = 'tile';
+    el.className = 'tile t-' + t.type;
     if (['start', 'island', 'festival', 'airport'].includes(t.type)) el.classList.add('corner');
     else if (t.type === 'chance') el.classList.add('special', 'chance');
     else if (t.type === 'resort' || t.type === 'tax') el.classList.add('special');
@@ -19314,19 +20415,25 @@ function buildBoardDOM() {
     el.style.gridRow = row;
     el.style.gridColumn = col;
     el.dataset.idx = idx;
+    const em = tileEmblemSvg(t, currentCity, idx);
 
     let html = '';
     if (t.type === 'city') {
+      const grp = COLOR_GROUPS[t.group] || { hex: '#5b6f9a' };
       const barText = t.bar ? L(t.bar) : L(BOARD.groups[t.group]);
-      html += `<div class="tile-bar" style="background:${COLOR_GROUPS[t.group].hex};">${esc(barText)}</div>`;
-      html += `<div class="tile-buildings" id="bld-${idx}"></div>`;
+      el.style.setProperty('--tg', grp.hex);
+      el.style.setProperty('--tg-line', hexA(grp.hex, 0.72));
+      el.style.setProperty('--tg-glow', hexA(grp.hex, 0.40));
+      html += `<div class="tile-bar" style="background:linear-gradient(180deg, ${grp.hex} 0%, ${shadeHex(grp.hex, 0.68)} 100%);">${esc(barText)}</div>`;
+      html += `<div class="tile-crest">${em}<div class="tile-buildings" id="bld-${idx}"></div></div>`;
       html += `<div class="tile-name">${tileNameHtml(t)}</div>`;
       html += `<div class="tile-price">${mShort(t.price)}</div>`;
     } else if (t.type === 'resort') {
-      html += `<div class="tile-name"><span class="tile-ico">${t.icon}</span> ${tileNameHtml(t)}</div>`;
+      html += `<div class="tile-crest">${em}</div>`;
+      html += `<div class="tile-name">${tileNameHtml(t)}</div>`;
       html += `<div class="tile-price">${mShort(t.price)}</div>`;
     } else {
-      html += `<div style="font-size:clamp(12px,3.2vw,18px);line-height:1;">${t.icon}</div>`;
+      html += `<div class="tile-crest tile-crest-lg">${em}</div>`;
       html += `<div class="tile-name">${tileNameHtml(t)}</div>`;
     }
     html += `<div class="tile-owner-ring" id="ring-${idx}"></div>`;
@@ -19509,6 +20616,7 @@ function setDieFace(el, n) {
   if (!(n >= 1 && n <= 6)) return;
   if (el.dataset) el.dataset.face = String(n);
   el.setAttribute('aria-label', 'dice ' + n);
+  if (typeof diceSetIdleValue === 'function') diceSetIdleValue(el, n);
 }
 function myPlayerForCard() {
   if (!state.players || !state.players.length) return null;
@@ -20093,7 +21201,7 @@ function applyOnlineState(d) {
     setTimeout(() => {
       if (state.mode === 'online' && state.roomVer === scheduledVer)
         sendOnlineAction({ action: 'roll' });
-    }, 700);
+    }, 900);
   }
 }
 
@@ -20258,6 +21366,8 @@ function playerNameFor(charId, isAI, isMe) {
 }
 
 function initGame(mode, count, myCharId, maxRounds) {
+  state.epoch = (state.epoch || 0) + 1;
+  if (typeof diceReset === 'function') { try { diceReset(); } catch (_) {} }
   state.mode = mode;
   state.playerCount = count;
   if (maxRounds !== undefined) {
@@ -20311,7 +21421,7 @@ function initGame(mode, count, myCharId, maxRounds) {
   // turn interest for the first player (Dodalssu +3 / Bitdori +5 ...)
   applyTurnInterest(state.players[0], true);
   renderAll();
-  if (state.players[0].isAI) setTimeout(() => handleRoll(null), 650);
+  if (state.players[0].isAI) scheduleAiRoll();
 }
 
 function applyTurnInterest(p, silentRender) {
@@ -20356,8 +21466,10 @@ async function handleRoll(forcedDice = null, power = 1) {
   const isDouble = d1 === d2;
   const sum = d1 + d2;
 
-  // v10.2: 시네마틱 3D 주사위 연출(포물선·바운스·충격파·스파크·결과 배지) 완료 후 게임 로직 진행
+  // v10.4: 진짜 3D 물리 주사위(포물선 비행·텀블링·3회 감쇠 바운스·착지 정렬·충격파·결과 배지) 완료 후 게임 로직 진행
+  const rollEpoch = state.epoch || 0;
   await playDiceCinematic(d1, d2, { isDouble, power: power || 1 });
+  if ((state.epoch || 0) !== rollEpoch) return;   // 새 게임/도시 전환으로 취소된 굴림
 
   if (p.islandTurns > 0) {
     const bail = islandBailCost(p);
@@ -20482,9 +21594,9 @@ async function movePlayerSteps(p, steps, isDouble = false) {
       const dst = document.querySelector(`#tok-${p.pos} .token[data-pid="${p.id}"]`);
       if (dst) {
         dst.classList.remove('land-pop'); void dst.offsetWidth; dst.classList.add('land-pop');
-        setTimeout(() => { try { dst.classList.remove('land-pop'); } catch (_) {} }, 360);
+        setTimeout(() => { try { dst.classList.remove('land-pop'); } catch (_) {} }, 430);
       }
-      await new Promise(r => setTimeout(r, 24));
+      await new Promise(r => setTimeout(r, 40));
     }
   }
   await resolveLanding(p, isDouble);
@@ -20615,7 +21727,7 @@ function showArrival(p, idx) {
   clearTimeout(arrivalTimer);
   arrivalTimer = setTimeout(() => {
     card.classList.remove('show'); tileEl.classList.remove('arrive-focus'); grid.style.scale = '';
-  }, 2300);
+  }, 2900);
 }
 
 async function resolveLanding(p, isDouble) {
@@ -20623,7 +21735,7 @@ async function resolveLanding(p, isDouble) {
   const tName = plainName(t);
   showArrival(p, p.pos);
   // v10.2: 도착 카드를 먼저 보여준 뒤 액션 모달/정산이 이어지도록 짧은 비트(동작 줄이기 설정 시 생략)
-  if (!reducedMotion.matches) await new Promise(r => setTimeout(r, 650));
+  if (!reducedMotion.matches) await new Promise(r => setTimeout(r, 850));
 
   if (t.type === 'start') {
     const stopBonus = 20 + pvNum(p, 'startBonus', 0);
@@ -21000,6 +22112,11 @@ function onTileClick(idx) {
   }
 }
 
+function scheduleAiRoll() {
+  const ep = state.epoch || 0;
+  setTimeout(() => { if ((state.epoch || 0) === ep) handleRoll(null); }, 900);
+}
+
 function endTurn(isDouble) {
   state.busy = false;
   if (state.gameOver) return;
@@ -21007,7 +22124,7 @@ function endTurn(isDouble) {
   if (isDouble && !state.players[state.turnIdx].bankrupt) {
     renderAll();
     if (state.players[state.turnIdx].isAI) {
-      setTimeout(() => handleRoll(null), 650);
+      scheduleAiRoll();
     }
     return;
   }
@@ -21027,7 +22144,7 @@ function endTurn(isDouble) {
   renderAll();
 
   if (state.players[state.turnIdx].isAI) {
-    setTimeout(() => handleRoll(null), 650);
+    scheduleAiRoll();
   }
 }
 
@@ -21453,6 +22570,7 @@ function updateDefBar() {
 // ---------- boot ----------
 updateSoundButton();
 applyStaticText();
+try { diceLayout(); diceDrawView(); } catch (_) {}
 updateBgmButton();
 bgmEl();
 applyTilt();
@@ -21462,7 +22580,7 @@ initGame('ai', 2, state.myChar, selRoundsForSetup);
 renderAll();
 buildIntro();
 if (typeof window !== 'undefined' && window.addEventListener) {
-  window.addEventListener('resize', fitBoard);
+  window.addEventListener('resize', () => { fitBoard(); diceRedraw(); });
   window.addEventListener('orientationchange', () => setTimeout(fitBoard, 220));
 }
 (function introFirstEntry() {
