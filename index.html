@@ -18541,7 +18541,9 @@ function spawnHopLandFx(tileIdx, isFinal) {
   } catch (_) {}
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let onlineActionInFlight = false;
+let onlineActionInFlight = null;
+let onlineSessionGeneration = 0;
+let onlineEntryRequest = 0;
 
 function getGridCoord(idx) {
   if (idx <= 8) return { row: 9, col: 9 - idx };
@@ -20982,6 +20984,7 @@ function openModal(title, color, html, kind) {
 }
 
 function closeModal() {
+  if (setupModalOpen) onlineEntryRequest++;
   document.getElementById('modalBackdrop').classList.remove('open');
   modalKind = null;
   setupModalOpen = false;
@@ -21001,6 +21004,7 @@ function charOptionHtml(c, active) {
 }
 
 function openSetupModal() {
+  onlineEntryRequest++;
   defHintOverride = null;
   let selMode = state.mode === 'online' ? 'online' : state.mode;
   let selCount = state.playerCount || 2;
@@ -21081,8 +21085,8 @@ function openSetupModal() {
       </div>
     `, 'setup');
     document.getElementById('mOnline').onclick = () => { selMode = 'online'; renderSetup(); };
-    document.getElementById('mAI').onclick = () => { selMode = 'ai'; renderSetup(); };
-    document.getElementById('mLocal').onclick = () => { selMode = 'local'; renderSetup(); };
+    document.getElementById('mAI').onclick = () => { onlineEntryRequest++; selMode = 'ai'; renderSetup(); };
+    document.getElementById('mLocal').onclick = () => { onlineEntryRequest++; selMode = 'local'; renderSetup(); };
     document.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => { selCount = parseInt(b.dataset.c, 10); renderSetup(); }; });
     document.querySelectorAll('#cityGrid [data-city]').forEach(b => { b.onclick = () => { selCity = b.dataset.city; renderSetup(); }; });
     document.querySelectorAll('#roundSeg [data-rounds]').forEach(b => { b.onclick = () => { selRounds = parseInt(b.dataset.rounds, 10); renderSetup(); }; });
@@ -21119,35 +21123,69 @@ function openSetupModal() {
   renderSetup();
 }
 
+// A completed async request is only valid for the same online session/room.
+function onlineContext() {
+  return state.mode === 'online' && state.roomCode
+    ? { code: state.roomCode, epoch: state.epoch || 0, generation: onlineSessionGeneration }
+    : null;
+}
+function currentOnlineContext(ctx) {
+  return !!ctx && state.mode === 'online' && state.roomCode === ctx.code &&
+    (state.epoch || 0) === ctx.epoch && onlineSessionGeneration === ctx.generation;
+}
+function newerOnlineResponse(d, ctx) {
+  return currentOnlineContext(ctx) && d && d.state && d.code === ctx.code &&
+    Number.isInteger(d.ver) && d.ver > state.roomVer;
+}
 function stopOnlinePoll() {
+  onlineSessionGeneration++;
+  onlineEntryRequest++;
+  onlineActionInFlight = null;
   if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+}
+function beginOnlineEntry() {
+  return { request: ++onlineEntryRequest, epoch: state.epoch || 0 };
+}
+function currentOnlineEntry(entry) {
+  return setupModalOpen && entry.request === onlineEntryRequest &&
+    entry.epoch === (state.epoch || 0);
+}
+function acceptOnlineEntry(d, charId) {
+  onlineSessionGeneration++;
+  onlineActionInFlight = null;
+  state.myChar = charId;
+  applyOnlineState(d);
 }
 
 async function createOnlineRoom(nick, city, charId, rounds) {
+  const entry = beginOnlineEntry();
   try {
     const r = await fetch('api/room/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: nick, city, lang, char: charId, rounds: rounds === undefined ? selRoundsForSetup : rounds }) });
     const d = await r.json();
+    if (!currentOnlineEntry(entry)) return;
     if (d.ok) {
       if (city && city !== currentCity) { try { localStorage.setItem('marble_city', city); } catch (_) {} setCityBoard(city); }
-      state.myChar = charId;
-      applyOnlineState(d);
+      acceptOnlineEntry(d, charId);
     }
-  } catch (e) { showToast(tr('onlineServerNeeded')); }
+  } catch (e) { if (currentOnlineEntry(entry)) showToast(tr('onlineServerNeeded')); }
 }
 
 async function joinOnlineRoom(code, nick, city, charId, rounds) {
+  const entry = beginOnlineEntry();
   try {
     const r = await fetch('api/room/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, name: nick, city, lang, char: charId, rounds: rounds === undefined ? selRoundsForSetup : rounds }) });
     const d = await r.json();
-    if (d.ok) { state.myChar = charId; applyOnlineState(d); }
-  } catch (e) { showToast(tr('onlineServerNeeded')); }
+    if (currentOnlineEntry(entry) && d.ok) acceptOnlineEntry(d, charId);
+  } catch (e) { if (currentOnlineEntry(entry)) showToast(tr('onlineServerNeeded')); }
 }
 
 async function setOnlineRounds(rounds) {
+  const ctx = onlineContext();
+  if (!ctx) return;
   try {
-    const r = await fetch('api/room/options', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: state.roomCode, rounds }) });
+    const r = await fetch('api/room/options', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: ctx.code, rounds }) });
     const d = await r.json();
-    if (d.ok) { applyOnlineState(d); showToast(tr('roundsToast', { r: rounds === 0 ? tr('roundsUnlimited') : tr('roundsN', { n: rounds }) })); }
+    if (d.ok && newerOnlineResponse(d, ctx)) { applyOnlineState(d); showToast(tr('roundsToast', { r: rounds === 0 ? tr('roundsUnlimited') : tr('roundsN', { n: rounds }) })); }
   } catch (_) {}
 }
 
@@ -21243,8 +21281,9 @@ function applyOnlineState(d) {
   const cur = st.players[st.turnIdx];
   if (st.phase === 'playing' && cur && cur.isAI && st.owner === state.myUid && !st.pending) {
     const scheduledVer = d.ver;
+    const scheduledContext = onlineContext();
     setTimeout(() => {
-      if (state.mode === 'online' && state.roomVer === scheduledVer)
+      if (currentOnlineContext(scheduledContext) && state.roomVer === scheduledVer)
         sendOnlineAction({ action: 'roll' });
     }, 900);
   }
@@ -21279,37 +21318,44 @@ function showOnlineLobby(st) {
 }
 
 async function startOnlineGame(fillAI) {
-  const r = await fetch('api/room/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: state.roomCode, fillAI }) });
-  const d = await r.json();
-  closeModal();
-  if (d.ok) applyOnlineState(d);
+  const ctx = onlineContext();
+  if (!ctx) return;
+  try {
+    const r = await fetch('api/room/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: ctx.code, fillAI }) });
+    const d = await r.json();
+    if (d.ok && newerOnlineResponse(d, ctx)) { closeModal(); applyOnlineState(d); }
+  } catch (_) { if (currentOnlineContext(ctx)) showToast(tr('onlineServerNeeded')); }
 }
 
 async function pollOnlineRoom() {
-  if (state.mode !== 'online' || !state.roomCode) return;
+  const ctx = onlineContext();
+  if (!ctx) return;
   try {
-    const r = await fetch(`api/room/state?code=${encodeURIComponent(state.roomCode)}`);
+    const r = await fetch(`api/room/state?code=${encodeURIComponent(ctx.code)}`);
     const d = await r.json();
-    if (d.ok && d.ver !== state.roomVer) applyOnlineState(d);
+    if (d.ok && newerOnlineResponse(d, ctx)) applyOnlineState(d);
   } catch (_) {}
 }
 
 async function sendOnlineAction(payload) {
-  if (onlineActionInFlight || state.mode !== 'online') return;
-  onlineActionInFlight = true;
+  const ctx = onlineContext();
+  if (!ctx || (onlineActionInFlight && currentOnlineContext(onlineActionInFlight))) return;
+  onlineActionInFlight = ctx;
   try {
     const r = await fetch('api/room/action', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: state.roomCode, ver: state.roomVer, ...payload })
+      body: JSON.stringify({ ...payload, code: ctx.code, ver: state.roomVer })
     });
     const d = await r.json();
-    if (d.ok || (d.error === 'stale_version' && d.state)) applyOnlineState(d);
-    else showToast(tr('onlineServerNeeded'));
+    if (!currentOnlineContext(ctx)) return;
+    if (d.ok || (d.error === 'stale_version' && d.state)) {
+      if (newerOnlineResponse(d, ctx)) applyOnlineState(d);
+    } else showToast(tr('onlineServerNeeded'));
   } catch (_) {
-    showToast(tr('onlineServerNeeded'));
+    if (currentOnlineContext(ctx)) showToast(tr('onlineServerNeeded'));
   } finally {
-    onlineActionInFlight = false;
+    if (onlineActionInFlight === ctx) onlineActionInFlight = null;
   }
 }
 

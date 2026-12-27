@@ -284,13 +284,14 @@ def L(st, key, **kw):
     return s
 
 
-def get_db():
+def get_db(write=True):
     conn = sqlite3.connect(DB_PATH, timeout=8)
     conn.execute(
         "CREATE TABLE IF NOT EXISTS rooms (code TEXT PRIMARY KEY, state_json TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1)"
     )
     # Serialize room mutations within a transaction.
-    conn.execute("BEGIN IMMEDIATE")
+    if write:
+        conn.execute("BEGIN IMMEDIATE")
     return conn
 
 
@@ -664,7 +665,8 @@ def room_join():
 def room_state():
     uid = get_user_id()
     code = (request.args.get("code") or "BUSAN1").strip().upper()
-    conn = get_db()
+    # Polls read a committed snapshot; do not compete for the writer reservation.
+    conn = get_db(write=False)
     row = conn.execute("SELECT state_json, ver FROM rooms WHERE code=?", (code,)).fetchone()
     conn.close()
     if not row:
