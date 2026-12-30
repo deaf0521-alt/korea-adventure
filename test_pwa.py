@@ -51,7 +51,7 @@ def main():
           r.headers.get("Cache-Control") == "no-cache, no-store, must-revalidate", str(r.headers.get("Cache-Control")))
 
     # ---------- 2. sw.js 캐시 가드 ----------
-    check("sw.js cache name ka-pwa-v1", "const CACHE_NAME = 'ka-pwa-v1'" in sw)
+    check("sw.js cache name ka-pwa-v2", "const CACHE_NAME = 'ka-pwa-v2'" in sw)
     check("sw.js: /api/* bypass", "pathname.startsWith('/api/')" in sw and "pathname === '/api'" in sw)
     check("sw.js: /healthz bypass", "pathname === '/healthz'" in sw and "pathname === '/sw.js'" in sw)
     check("sw.js: non-GET never intercepted", "if (request.method !== 'GET') return;" in sw)
@@ -111,6 +111,29 @@ def main():
           "new URLSearchParams(location.search).get('lang')" in html
           and "if (!changed) return;\n  lang = code;" in html
           and "b.onclick = () => setLang(b.dataset.lang);" in html)
+    # ---------- 4b. v10.5 invite + dice top-face markers ----------
+    check("v10.5 invite helpers (normalizeInviteCode / readInviteCode / makeInviteUrl / shareInvite)",
+          "function normalizeInviteCode(value)" in html and "function readInviteCode(search)" in html
+          and "function makeInviteUrl(href, code, language)" in html and "async function shareInvite(code)" in html)
+    check("v10.5 invite URL keeps only lang + room params (no tokens)",
+          "url.search = ''; url.hash = '';" in html
+          and "url.searchParams.set('lang', language);" in html and "url.searchParams.set('room', normalized);" in html)
+    check("v10.5 lobby [친구 초대] button + fallback inviteUrl input",
+          'id="btnInviteFriend"' in html and 'id="inviteUrl"' in html and "inviteBtn:" in html)
+    check("v10.5 4-lang invite/room error keys (not_found / room_full / already_started)",
+          "inviteNotFound:" in html and "roomFull:" in html and "alreadyStarted:" in html
+          and "'Check the invite code" in html and "'This room is full (4 players max).'" in html
+          and "'This game has already started." in html)
+    check("v10.5 invalid ?room= opens online setup focused on room code input",
+          "openSetupModal(null, '', roomRaw.trim().toUpperCase().slice(0, 16), { forceOnline: true, focusRoom: true })" in html)
+    check("v10.5 dice lands rolled face UP (+Y) with elevated tabletop camera",
+          "return qMul(TILT, qFromTo(f.n, [0, 1, 0]));" in html and "const CAM_EL = 0.4189" in html
+          and "function camProject(x, y, z, cx, cy, size)" in html)
+    check("v10.5 tiered dice callouts (double1 / double2 / island, 4-lang) + settle beat + particle cap",
+          "diceCalloutDouble1:" in html and "diceCalloutDouble2:" in html and "diceCalloutIsland:" in html
+          and "const DICE_SETTLE_BEAT = 120;" in html and "const DICE_PARTICLE_CAP = 60;" in html)
+    check("v10.5 header: narrow-screen pills hidden + brand fit-to-width helper",
+          "#btnIntro, #audioMix { display: none; }" in html and "function fitHeaderBrand()" in html)
 
     # ---------- 5. 기존 서빙 회귀 ----------
     r = c.get("/healthz")

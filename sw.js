@@ -1,4 +1,4 @@
-/* Korea Adventure — PWA service worker (v10.4.3)
+/* Korea Adventure — PWA service worker (v10.5)
  *
  * Cache policy (deliberately conservative):
  *   - NEVER cache /api/*, /healthz, /sw.js, or any non-GET request. Those always go straight to the network.
@@ -7,7 +7,7 @@
  *   - Static /assets/* , /chars/* , /manifest.json : stale-while-revalidate — instant from cache, refreshed in background.
  *   - Everything else (cross-origin, Range requests, other same-origin GETs) is not cached.
  */
-const CACHE_NAME = 'ka-pwa-v1';
+const CACHE_NAME = 'ka-pwa-v2';
 const CACHE_PREFIX = 'ka-';
 const PRECACHE_URLS = ['/', '/manifest.json', '/assets/icon-192.png', '/assets/icon-512.png'];
 

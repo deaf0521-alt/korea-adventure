@@ -658,9 +658,12 @@ def room_join():
     st = normalize_state(json.loads(row[0]))
     ver = row[1]
     existing = next((p for p in st["players"] if p["uid"] == uid), None)
-    if not existing and (st["phase"] != "lobby" or len(st["players"]) >= 4):
+    if not existing and st["phase"] != "lobby":
         conn.close()
-        return jsonify(ok=False, error="room_unavailable"), 409
+        return jsonify(ok=False, error="already_started"), 409
+    if not existing and len(st["players"]) >= 4:
+        conn.close()
+        return jsonify(ok=False, error="room_full"), 409
     if not existing and st["phase"] == "lobby" and len(st["players"]) < 4:
         idx = len(st["players"])
         p = make_player(st, idx, uid, nick, False, char)

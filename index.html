@@ -1157,11 +1157,12 @@ body::after {
   gap: 0;
   min-width: 0;
   flex: 1 1 auto;
-  overflow: visible;
+  overflow: hidden;
 }
 .brand-title {
   position: relative;
   display: inline-block;
+  transform-origin: left center;
   font-family: 'Jua', 'Black Han Sans', 'Pretendard', sans-serif;
   font-weight: 400;
   font-size: clamp(17px, 4.9vw, 28px);
@@ -1711,7 +1712,7 @@ html.tilt-2d .board-stage .board-wrap {
   margin: 1px 0;
 }
 .dice-pair {
-  --die: clamp(35px, 9.6vw, 50px);
+  --die: clamp(38px, 10.4vw, 52px);
   position: relative;
   display: flex;
   align-items: center;
@@ -2648,6 +2649,8 @@ button:focus-visible { outline: 3px solid #00bcd4; outline-offset: 3px; }
 @media (max-width:520px) { .audio-mix-panel { position:fixed; top:54px; right:8px; } }
 @media (max-width: 520px) {
   .brand-title { font-size: clamp(15px, 4.0vw, 22px); }
+  /* v10.5 header fix: drop the two secondary pills on narrow phones so the brand never collides with the actions */
+  #btnIntro, #audioMix { display: none; }
   .lang-chip { min-width: 24px; min-height: 30px; padding: 0 2px; }
   .lang-chip .lc-flag { font-size: 9px; }
   .lang-chip .lc-code { font-size: 6.5px; }
@@ -3041,7 +3044,73 @@ body:has(#audioMix[open]) .onboard-hint { visibility: hidden; pointer-events: no
 .dice-pair .die-cube { background: none; border: 0; box-shadow: none; }
 .dice-pair.charging .dice-sparkles span { animation-duration: .45s; }
 .dice-result-badge { z-index: 9; bottom: calc(50% + var(--die) * 0.78 + 6px); }
-.dice-fx-layer { z-index: 4; }
+/* v10.5: FX layer sits BEHIND the 3D dice canvas (z 3) so particles/waves can never hide the landed top face. */
+.dice-fx-layer { z-index: 2; }
+/* ===== v10.5 DICE TELEMETRY · TIERED CALLOUTS · BONUS ROLL FEEL ===== */
+.dice-meta { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 20px; flex-wrap: wrap; }
+.dice-telemetry {
+  font-family: 'Jua', var(--font-display); font-size: clamp(10px, 2.9vw, 13px);
+  color: #eaf6ff; background: rgba(6, 24, 48, .78); border: 1px solid rgba(120, 200, 255, .45);
+  padding: 1px 9px; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .2s;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+.dice-telemetry.show { opacity: 1; }
+.dice-meta .double-tag.streak2 { color: #fff; background: linear-gradient(180deg, #ffb347, #ff6a3d); border-color: #ffe08a; box-shadow: 0 0 10px rgba(255, 140, 60, .7); }
+.dice-meta .double-tag.show { animation: doubleTagPulse .9s ease-in-out infinite; }
+@keyframes doubleTagPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.dice-callout {
+  position: absolute; left: 50%; bottom: calc(50% + var(--die) * 2.18 + 8px);
+  translate: -50% 0; z-index: 12; pointer-events: none;
+  display: none; flex-direction: column; align-items: center; gap: 2px;
+  white-space: nowrap; text-align: center; max-width: 86vw;
+  font-family: 'Jua', var(--font-display); font-size: clamp(13px, 3.8vw, 18px); line-height: 1.05;
+  padding: 4px 12px; border-radius: 12px;
+  color: #fff; background: rgba(8, 22, 46, .82);
+  border: 1.5px solid rgba(255, 214, 100, .8);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .5), 0 0 14px rgba(255, 214, 100, .35);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+}
+.dice-callout.show { display: flex; animation: diceCalloutPop 1.6s cubic-bezier(.18, 1.4, .35, 1) forwards; }
+@keyframes diceCalloutPop {
+  0% { opacity: 0; transform: translateY(10px) scale(.7); }
+  12% { opacity: 1; transform: translateY(0) scale(1.08); }
+  22% { transform: scale(1); }
+  82% { opacity: 1; transform: translateY(-2px) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(.96); }
+}
+.dice-callout .dc-sub { font-size: .74em; color: #ffe3a8; }
+.dice-callout.t-double1 { border-color: #7fe6ff; box-shadow: 0 4px 14px rgba(0, 0, 0, .5), 0 0 16px rgba(94, 220, 255, .65); }
+.dice-callout.t-double2 { border-color: #ffb347; color: #fff7d6; box-shadow: 0 4px 14px rgba(0, 0, 0, .5), 0 0 18px rgba(255, 140, 40, .75); }
+.dice-callout.t-double2 .dc-sub { color: #ffd0a0; animation: warnShimmer .7s ease-in-out infinite; }
+@keyframes warnShimmer { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+.dice-callout.t-island { border-color: #ff2d55; background: rgba(46, 6, 26, .9); color: #ffe1e6; box-shadow: 0 4px 16px rgba(0, 0, 0, .6), 0 0 22px rgba(255, 45, 85, .85); }
+.dice-callout.t-island.show { animation: diceCalloutIsland 1.7s cubic-bezier(.18, 1.4, .35, 1) forwards; }
+@keyframes diceCalloutIsland {
+  0% { opacity: 0; transform: scale(.5) rotate(-4deg); }
+  10% { opacity: 1; transform: scale(1.18) rotate(2deg); }
+  16% { transform: translateX(-3px) scale(1.04); }
+  20% { transform: translateX(3px) scale(1.04); }
+  24% { transform: translateX(0) scale(1); }
+  84% { opacity: 1; }
+  100% { opacity: 0; transform: scale(.94); }
+}
+.roll-btn { position: relative; }
+.roll-btn.bonus-pulse { animation: rollBonusPulse 1.15s ease-in-out infinite; }
+@keyframes rollBonusPulse {
+  0%, 100% { box-shadow: 0 4px 0 #9c1027, 0 8px 14px rgba(160, 20, 40, .45), inset 0 2px 0 rgba(255, 255, 255, .45), 0 0 14px 2px rgba(52, 211, 153, .55); }
+  50% { box-shadow: 0 4px 0 #9c1027, 0 8px 14px rgba(160, 20, 40, .45), inset 0 2px 0 rgba(255, 255, 255, .45), 0 0 20px 5px rgba(52, 211, 153, .9), 0 0 34px 8px rgba(251, 191, 36, .55); }
+}
+.roll-btn.launch-burst { animation: rollLaunchBurst .62s ease-out; }
+@keyframes rollLaunchBurst {
+  0% { transform: scale(.94); filter: brightness(1.5); box-shadow: 0 0 0 0 rgba(52, 211, 153, .95), 0 0 28px 10px rgba(251, 191, 36, .85); }
+  100% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 12px rgba(52, 211, 153, 0), 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+.dice-stamp-pop { animation: diceStampPop .9s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes diceStampPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); filter: brightness(1.4); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .dice-callout.show, .dice-callout.t-island.show, .dice-meta .double-tag.show, .roll-btn.bonus-pulse, .roll-btn.launch-burst, .dice-stamp-pop { animation: none !important; }
+  .dice-callout.show { opacity: 1; }
+}
 
 /* ===== v10.4 LUXURY BESPOKE LANDMARK TILES (night-edition jewel cards) ===== */
 .board-grid .tile {
@@ -3305,9 +3374,13 @@ body.has-install-bar .onboard-hint { top: calc(58px + 40px + env(safe-area-inset
                 <div class="dice-sparkles" id="diceSparkles"><span>✨</span><span>✨</span><span>✨</span><span>✨</span></div>
                 <div class="dice-fx-layer" id="diceFxLayer" aria-hidden="true"></div>
                 <div class="dice-result-badge" id="diceResultBadge" role="status" aria-live="polite"></div>
+                <div class="dice-callout" id="diceCallout" role="status" aria-live="polite"></div>
                 <div class="dice-charge-ring" id="diceChargeRing" aria-hidden="true"></div>
               </div>
-              <div class="double-tag" id="doubleTag">✨ DOUBLE! 한 번 더!</div>
+              <div class="dice-meta">
+                <div class="dice-telemetry" id="diceTelemetry" aria-live="polite"></div>
+                <div class="double-tag" id="doubleTag">✨ DOUBLE! 한 번 더!</div>
+              </div>
               <div class="dice-buttons">
                 <button class="roll-btn" id="btnRoll" type="button">주사위 굴리기</button>
               </div>
@@ -17721,6 +17794,19 @@ const I18N = {
   btnNewGame: ['🔄 새게임', '🔄 New Game', '🔄 新ゲーム', '🔄 新游戏'],
   btnRoll: ['주사위 굴리기', 'Roll Dice', 'サイコロを振る', '掷骰子'],
   doubleTag: ['✨ DOUBLE! 한 번 더!', '✨ DOUBLE! Roll again!', '✨ ダブル！もう一度！', '✨ 双骰！再来一次！'],
+  doubleTagStreak1: ['✨ DOUBLE! 한 번 더! · 더블 1/3', '✨ DOUBLE! Roll again! · Double 1/3', '✨ ダブル！もう一度！ · ダブル 1/3', '✨ 双骰！再来一次！ · 双骰 1/3'],
+  doubleTagStreak2: ['🔥 2연속 더블! 한 번 더! · 더블 2/3', '🔥 2 Doubles in a row! Roll again! · Double 2/3', '🔥 2連続ダブル！もう一度！ · ダブル 2/3', '🔥 连续2次双骰！再来一次！ · 双骰 2/3'],
+  diceTelemetry: ['🎲 {a} + {b} = {sum}{dbl}', '🎲 {a} + {b} = {sum}{dbl}', '🎲 {a} + {b} = {sum}{dbl}', '🎲 {a} + {b} = {sum}{dbl}'],
+  diceTelemetryDouble: [' · 더블!', ' · DOUBLE!', ' · ダブル！', ' · 双骰！'],
+  diceCalloutDouble1: ['✨ DOUBLE! 한 번 더!', '✨ DOUBLE! Roll again!', '✨ ダブル！もう一度！', '✨ 双骰！再来一次！'],
+  diceCalloutDouble2: ['🔥 2연속 더블! 한 번 더!', '🔥 2 Doubles in a row! Roll again!', '🔥 2連続ダブル！もう一度！', '🔥 连续2次双骰！再来一次！'],
+  diceCalloutDouble2Warn: ['다음 더블 시 무인도!', 'Next double → Island!', '次もダブルなら無人島！', '再次双骰将前往无人岛！'],
+  diceCalloutIsland: ['⚠️ 3연속 더블! 무인도 직행!', '⚠️ 3 Doubles in a row! Straight to the island!', '⚠️ 3連続ダブル！無人島直行！', '⚠️ 连续3次双骰！直送无人岛！'],
+  diceBonusBadge: ['보너스 굴림', 'Bonus roll', 'ボーナスロール', '奖励掷骰'],
+  badgeStamp: ['여정 스탬프', 'Journey stamps', '旅のスタンプ', '旅程印章'],
+  stampBadgeTitle: ['🧭 여정 스탬프 {n}/24', '🧭 Journey stamps {n}/24', '🧭 旅のスタンプ {n}/24', '🧭 旅程印章 {n}/24'],
+  stampMilestone: ['🧭 여정 스탬프 {n}곳 달성!', '🧭 Journey stamps: {n} places!', '🧭 旅のスタンプ {n}か所達成！', '🧭 旅程印章达成 {n} 处！'],
+  stampFeed: ['{icon} {name}: 여정 스탬프 {n}곳 달성! 🧭', '{icon} {name}: Journey stamp milestone — {n} places! 🧭', '{icon} {name}: 旅のスタンプ {n}か所達成！🧭', '{icon} {name}: 旅程印章达成 {n} 处！🧭'],
   panelHud: ['🏆 독점 & 전적 현황', '🏆 Monopoly & Record', '🏆 独占 & 戦績', '🏆 垄断与战绩'],
   panelFeed: ['📜 실시간 중계', '📜 Live Feed', '📜 実況中継', '📜 实时播报'],
   hudTip: ['• 컬러 독점 3개 / 한 줄(라인) 독점 / 관광지 4곳 독점 시 즉시 승리!', '• Win instantly: 3 color groups / a full line / all 4 resorts!', '• カラー3組 / 1ライン / 観光地4か所の独占で即勝利！', '• 3个色组 / 一条线 / 4处景点全部垄断即获胜！'],
@@ -17753,6 +17839,16 @@ const I18N = {
   islandArriveToast: ['🏝️ 무인도에 갇혔습니다! (3턴)', '🏝️ Trapped on the island! (3 turns)', '🏝️ 無人島に閉じ込められました！（3ターン）', '🏝️ 被困在无人岛了！（3回合）'],
   islandArriveLog: ['{icon} {name}: 무인도 도착! 3턴 휴식.', '{icon} {name}: Reached the island! Rest 3 turns.', '{icon} {name}: 無人島到着！3ターン休憩。', '{icon} {name}: 到达无人岛！休息3回合。'],
   tripleDoubleToast: ['🏝️ 3연속 더블! 무인도로!', '🏝️ 3 doubles in a row! To the island!', '🏝️ 3連続ダブル！無人島へ！', '🏝️ 连续3次双骰！去无人岛！'],
+  inviteBtn: ['👥 친구 초대', '👥 Invite friends', '👥 友達を招待', '👥 邀请好友'],
+  inviteCopied: ['초대 링크가 복사됐어요', 'Invite link copied', '招待リンクをコピーしました', '邀请链接已复制'],
+  inviteCopyManual: ['아래 링크를 복사해 주세요', 'Copy the link below', '下のリンクをコピーしてください', '请复制下方链接'],
+  inviteNotFound: ['초대 코드를 확인해 주세요. 방이 사라졌을 수 있어요. 새 방을 만들어 다시 초대해 주세요.', 'Check the invite code. The room may be gone. Create a new room and invite again.', '招待コードをご確認ください。部屋が消えた可能性があります。新しく部屋を作って再度招待してください。', '请检查邀请码。房间可能已不存在。请创建新房间后重新邀请。'],
+  roomFull: ['방 정원(4명)이 가득 찼어요.', 'This room is full (4 players max).', '満員です（最大4人）。', '房间已满（最多4人）。'],
+  alreadyStarted: ['이미 시작된 방이에요. 새 방을 만들어 초대해 주세요.', 'This game has already started. Create a new room and invite again.', 'すでに始まっている部屋です。新しく部屋を作って招待してください。', '游戏已经开始。请创建新房间后重新邀请。'],
+  inviteCodeInvalid: ['초대 코드는 4~16자의 문자/숫자여야 해요.', 'Room code must be 4–16 letters or numbers.', 'ルームコードは4〜16文字の英数字で入力してください。', '房间代码须为4~16位字母或数字。'],
+  nickRequired: ['닉네임을 입력해 주세요.', 'Enter your nickname.', 'ニックネームを入力してください。', '请输入昵称。'],
+  inviteJoinFailed: ['방에 입장할 수 없어요. 코드·정원·시작 여부를 확인해 주세요.', 'Unable to join. Check the code, capacity or game status.', '入室できません。コード・定員・開始状況を確認してください。', '无法加入。请检查房间代码、人数或游戏状态。'],
+  codeExists: ['이미 사용 중인 방 코드예요. 다른 코드를 입력하거나 비워 두면 자동 생성돼요.', 'That room code is already in use. Pick another or leave it empty for an automatic code.', 'すでに使用中のルームコードです。別のコードを入れるか、空欄なら自動生成されます。', '该房间代码已被使用。请换一个，或留空自动生成。'],
   tripleDoubleLog: ['{icon} {name}: 3연속 더블로 무인도 직행!', '{icon} {name}: 3 doubles in a row → island!', '{icon} {name}: 3連続ダブルで無人島直行！', '{icon} {name}: 连续3次双骰直达无人岛！'],
   airportReadyToast: ['✈️ {airport}! 다음 턴 원하는 곳으로!', '✈️ {airport}! Next turn, fly anywhere!', '✈️ {airport}！次のターン行き先を選ぼう！', '✈️ {airport}！下回合飞往任意地点！'],
   airportReadyLog: ['{icon} {name}: {airport} 도착! 다음 턴 원하는 칸으로 직행합니다.', '{icon} {name}: Reached {airport}! Next turn fly to any tile.', '{icon} {name}: {airport}到着！次のターン好きなマスへ直行。', '{icon} {name}: 到达{airport}！下回合直达任意格。'],
@@ -17844,7 +17940,7 @@ const I18N = {
   setupLang: ['언어', 'Language', '言語', '语言'],
   setupRoomRow: ['방 코드 & 내 닉네임', 'Room Code & Nickname', 'ルームコード & ニックネーム', '房间代码与昵称'],
   phRoomCode: ['방 코드', 'Room code', 'ルームコード', '房间代码'],
-  phNick: ['닉네임 (선택)', 'Nickname (optional)', 'ニックネーム（任意）', '昵称（可选）'],
+  phNick: ['닉네임', 'Nickname', 'ニックネーム', '昵称'],
   onlineInviteNote: ['• 상단 <b>⋯ → 공유(함께 사용하기)</b>로 초대한 친구 4명이 각자 폰에서 같은 방 코드로 입장할 수 있어요!', '• Friends invited via <b>⋯ → Share (Use together)</b> up to 4 can join from their own phones with the same room code!', '• 上部の<b>⋯ → 共有（一緒に使う）</b>で招待した友達4人が、それぞれのスマホから同じルームコードで参加できます！', '• 通过顶部<b>⋯ → 分享（共同使用）</b>邀请的4位朋友可在各自手机上用同一房间代码加入！'],
   setupCount: ['참여 인원', 'Players', '参加人数', '参与人数'],
   countPlayers: ['{n}명', '{n}P', '{n}人', '{n}人'],
@@ -18693,6 +18789,21 @@ function setQuickLabel(id, key) {
     ? `<span class="qb-ico">${esc(m[1])}</span><span class="qb-lbl">${esc(m[2])}</span>`
     : `<span class="qb-lbl">${esc(txt)}</span>`;
 }
+// v10.5 header fix: scale the brand title down to fit the space left by the action pills (all 4 languages, 360–430px)
+function fitHeaderBrand() {
+  const brand = document.querySelector('.hero-bar .brand');
+  if (!brand) return;
+  const t = document.getElementById('brandTitle');
+  if (!t) return;
+  t.style.transform = '';
+  const avail = brand.clientWidth;
+  if (!avail) return;
+  const need = Math.max(t.scrollWidth || 0, t.offsetWidth || 0);
+  if (need > avail && need > 0) {
+    const s = Math.max(0.5, avail / need);
+    t.style.transform = 'scale(' + s.toFixed(3) + ')';
+  }
+}
 function applyStaticText() {
   document.documentElement.lang = lang;
   document.title = tr('brandTitle');
@@ -18706,7 +18817,7 @@ function applyStaticText() {
   setQuickLabel('btnRules', 'btnRules');
   setQuickLabel('btnNewGame', 'btnNewGame');
   document.getElementById('btnRoll').textContent = tr('btnRoll');
-  document.getElementById('doubleTag').textContent = tr('doubleTag');
+  if (typeof updateDoubleTag === 'function') updateDoubleTag(); else document.getElementById('doubleTag').textContent = tr('doubleTag');
   document.getElementById('panelHudTitle').textContent = tr('panelHud');
   document.getElementById('panelFeedTitle').textContent = tr('panelFeed');
   document.getElementById('hudTip').textContent = tr('hudTip');
@@ -18728,6 +18839,7 @@ function applyStaticText() {
   applyTilt();
   updateRecordText();
   applyInstallText();
+  if (typeof fitHeaderBrand === 'function') { try { fitHeaderBrand(); } catch (_) {} }
 }
 
 // ---------- 3D <-> 2D tilt toggle ----------
@@ -18819,34 +18931,41 @@ function diceChargeToneStop() {
     s.osc.onended = () => { try { s.osc.disconnect(); s.osc2.disconnect(); s.lp.disconnect(); s.g.disconnect(); } catch (_) {} };
   } catch (_) {}
 }
-function diceWhooshSfx(power) {
+// v10.5: whoosh/bounce/result SFX adapt to the roll tier (normal · high · double1 · double2 · island · bonus)
+function diceWhooshSfx(power, tier) {
   const ctx = diceAudio(); if (!ctx) return;
   try {
     const buf = diceNoise(ctx); if (!buf) return;
     const now = ctx.currentTime;
+    const t = tier || 'normal';
+    const peak = t === 'island' ? 1150 : t === 'double2' ? 1900 : t === 'double1' ? 2100 : t === 'high' ? 1650 : 1500;
+    const tail = t === 'island' ? 200 : t === 'double1' ? 820 : 520;
+    const dur = t === 'island' ? 0.62 : (t === 'double1' || t === 'double2') ? 0.56 : 0.48;
     const src = ctx.createBufferSource(); src.buffer = buf;
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
-    bp.frequency.setValueAtTime(360, now);
-    bp.frequency.exponentialRampToValueAtTime(1500 + 420 * power, now + 0.16);
-    bp.frequency.exponentialRampToValueAtTime(520, now + 0.46);
+    bp.frequency.setValueAtTime(t === 'island' ? 240 : 360, now);
+    bp.frequency.exponentialRampToValueAtTime(peak + 420 * power, now + 0.16);
+    bp.frequency.exponentialRampToValueAtTime(tail, now + dur * 0.95);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.14 + 0.045 * power, now + 0.08);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+    g.gain.exponentialRampToValueAtTime((0.14 + 0.045 * power) * (t === 'island' ? 1.15 : 1), now + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     src.connect(bp); bp.connect(g); g.connect(sfxOutput(ctx));
-    src.start(now); src.stop(now + 0.5);
+    src.start(now); src.stop(now + dur + 0.02);
     src.onended = () => { try { src.disconnect(); bp.disconnect(); g.disconnect(); } catch (_) {} };
   } catch (_) {}
 }
-function diceBounceSfx(i, power) {
+function diceBounceSfx(i, power, tier) {
   const ctx = diceAudio(); if (!ctx) return;
   try {
     const buf = diceNoise(ctx);
     const now = ctx.currentTime;
+    const t = tier || 'normal';
     const f = [310, 236, 178, 132][i] || 120;
-    const vol = [0.2, 0.13, 0.085, 0.05][i] || 0.04;
+    const mult = t === 'island' ? 0.82 : t === 'double2' ? 0.94 : t === 'double1' ? 1.12 : 1;
+    const vol = ([0.2, 0.13, 0.085, 0.05][i] || 0.04) * (t === 'island' ? 1.25 : (t === 'double1' || t === 'double2') ? 1.1 : 1);
     const osc = ctx.createOscillator(); osc.type = 'triangle';
-    const fr = f * (1 + 0.08 * (power - 1));
+    const fr = f * mult * (1 + 0.08 * (power - 1));
     osc.frequency.setValueAtTime(fr, now);
     osc.frequency.exponentialRampToValueAtTime(fr * 0.5, now + 0.085);
     const g = ctx.createGain();
@@ -18872,6 +18991,7 @@ function diceResultSfx(kind) {
   const ctx = diceAudio(); if (!ctx) return;
   try {
     const now = ctx.currentTime;
+    const out = sfxOutput(ctx);
     const tone = (freq, at, dur, vol, type) => {
       const osc = ctx.createOscillator(); osc.type = type || 'sine';
       osc.frequency.setValueAtTime(freq, now + at);
@@ -18879,17 +18999,54 @@ function diceResultSfx(kind) {
       g.gain.setValueAtTime(0.0001, now + at);
       g.gain.exponentialRampToValueAtTime(vol, now + at + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
-      osc.connect(g); g.connect(sfxOutput(ctx));
+      osc.connect(g); g.connect(out);
       osc.start(now + at); osc.stop(now + at + dur + 0.02);
       osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (_) {} };
     };
-    if (kind === 'double') {
-      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(f, i * 0.05, 0.36, 0.13, i % 2 ? 'sine' : 'triangle'));
-      tone(1046.5, 0.34, 0.55, 0.08, 'sine');
-    } else if (kind === 'high') {
+    const sweep = (f0, f1, at, dur, vol, type) => {
+      const osc = ctx.createOscillator(); osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(f0, now + at);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), now + at + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now + at);
+      g.gain.exponentialRampToValueAtTime(vol, now + at + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + at + dur);
+      osc.connect(g); g.connect(out);
+      osc.start(now + at); osc.stop(now + at + dur + 0.02);
+      osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (_) {} };
+    };
+    const bell = (freq, at, dur, vol) => { tone(freq, at, dur, vol, 'sine'); tone(freq * 2.01, at, dur * 0.5, vol * 0.32, 'sine'); };
+    const tier = kind === 'double' ? 'double1' : (kind || 'normal');
+    if (tier === 'island') {
+      // dramatic crimson siren + falling drop synth
+      sweep(1046, 130, 0, 0.6, 0.13, 'sawtooth');
+      sweep(180, 42, 0, 0.65, 0.2, 'sine');
+      tone(740, 0.06, 0.18, 0.11, 'square');
+      tone(587.33, 0.24, 0.18, 0.11, 'square');
+      tone(740, 0.42, 0.2, 0.11, 'square');
+      tone(587.33, 0.62, 0.34, 0.09, 'square');
+    } else if (tier === 'double2') {
+      // rising chord fanfare + warning shimmer
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => tone(f, i * 0.055, 0.34, 0.125, i % 2 ? 'sine' : 'triangle'));
+      [523.25, 659.25, 783.99].forEach(f => tone(f, 0.34, 0.62, 0.07, 'triangle'));
+      tone(1568, 0.42, 0.5, 0.06, 'sine');
+      tone(2093, 0.78, 0.12, 0.045, 'sine');
+      tone(2093, 0.93, 0.16, 0.045, 'sine');
+    } else if (tier === 'double1') {
+      // crisp double-bell chime
+      bell(1318.5, 0, 0.34, 0.13);
+      bell(1568, 0.11, 0.42, 0.13);
+      tone(2093, 0.22, 0.34, 0.06, 'triangle');
+      bell(1318.5, 0.3, 0.28, 0.07);
+    } else if (tier === 'high') {
       tone(880, 0, 0.13, 0.12, 'triangle');
       tone(1174.66, 0.08, 0.3, 0.13, 'triangle');
       tone(1318.5, 0.19, 0.42, 0.07, 'sine');
+      tone(1568, 0.27, 0.34, 0.06, 'sine');
+      tone(2093, 0.34, 0.3, 0.04, 'sine');
+    } else if (tier === 'bonus') {
+      tone(659.25, 0, 0.16, 0.1, 'triangle');
+      tone(987.77, 0.09, 0.26, 0.1, 'triangle');
     } else {
       tone(783.99, 0, 0.13, 0.11, 'triangle');
       tone(1046.5, 0.095, 0.3, 0.12, 'triangle');
@@ -18954,6 +19111,7 @@ function endDiceCharge(cancel) {
 function hideDiceBadge() {
   const b = document.getElementById('diceResultBadge');
   if (b) { b.classList.remove('show', 'double'); b.innerHTML = ''; }
+  if (typeof hideDiceCallout === 'function') hideDiceCallout();
 }
 function showDiceBadge(sum, isDouble) {
   const b = document.getElementById('diceResultBadge');
@@ -18967,6 +19125,44 @@ function showDiceBadge(sum, isDouble) {
   }
   void b.offsetWidth;
   b.classList.add('show');
+}
+// v10.5 — tiered roll callout ("DOUBLE! 한 번 더!" / "🔥 2연속 더블!" / "⚠️ 3연속 더블! 무인도 직행!") + roll telemetry pill
+let diceCalloutTimer = null;
+function hideDiceCallout() {
+  clearTimeout(diceCalloutTimer); diceCalloutTimer = null;
+  const el = document.getElementById('diceCallout');
+  if (el) { el.className = 'dice-callout'; el.innerHTML = ''; }
+}
+function showDiceCallout(mainText, subText, kind) {
+  const el = document.getElementById('diceCallout');
+  if (!el) return;
+  el.className = 'dice-callout';
+  el.innerHTML = '';
+  const m = document.createElement('span'); m.className = 'dc-main'; m.textContent = mainText; el.appendChild(m);
+  if (subText) { const s = document.createElement('span'); s.className = 'dc-sub'; s.textContent = subText; el.appendChild(s); }
+  void el.offsetWidth;
+  el.classList.add('show');
+  if (kind) el.classList.add('t-' + kind);
+  clearTimeout(diceCalloutTimer);
+  diceCalloutTimer = setTimeout(() => { try { el.classList.remove('show'); } catch (_) {} }, 1750);
+}
+function hideDiceTelemetry() {
+  const el = document.getElementById('diceTelemetry');
+  if (el) { el.textContent = ''; el.classList.remove('show'); }
+}
+function showDiceTelemetry(d1, d2, isDouble) {
+  const el = document.getElementById('diceTelemetry');
+  if (!el || !(d1 >= 1 && d2 >= 1)) return;
+  el.textContent = tr('diceTelemetry', { a: d1, b: d2, sum: d1 + d2, dbl: isDouble ? tr('diceTelemetryDouble') : '' });
+  el.classList.add('show');
+}
+function updateDoubleTag() {
+  const el = document.getElementById('doubleTag');
+  if (!el) return;
+  const s = state.doubleStreak || 0;
+  el.classList.toggle('show', s > 0);
+  el.classList.toggle('streak2', s >= 2);
+  el.textContent = s >= 2 ? tr('doubleTagStreak2') : (s === 1 ? tr('doubleTagStreak1') : tr('doubleTag'));
 }
 function spawnDiceTrail(layer, x, y, size, angle, color, elong) {
   if (!layer) return;
@@ -19092,8 +19288,17 @@ const DICE3D = (function () {
   }
   // ---- die geometry (edge = 1, centered at origin) ----
   const A = 0.5, BR = 0.095, B = A - BR, D_CAM = 5.0, FLOOR_Y = -0.60;
-  // rest tilt: target face toward the camera, top + side faces visible (pitch +15°, yaw -20°)
-  const TILT = qMul(qAxis([0, 1, 0], -0.4538), qAxis([1, 0, 0], 0.4189)); // yaw -26°, pitch +24° — target face toward camera, top + right faces clearly visible
+  // v10.5 tabletop camera: elevated ~24° looking down so the landed TOP face is clearly legible.
+  const CAM_EL = 0.4189, CAM_S = Math.sin(CAM_EL), CAM_C = Math.cos(CAM_EL);
+  const CAM_POS = [0, D_CAM * CAM_S, D_CAM * CAM_C];
+  function camProject(x, y, z, cx, cy, size) {
+    const depth = D_CAM - (y * CAM_S + z * CAM_C);
+    const f = D_CAM / (depth > 0.2 ? depth : 0.2);
+    return [cx + x * f * size, cy - (y * CAM_C - z * CAM_S) * f * size, f];
+  }
+  // v10.5 rest tilt: the rolled face lands UP (+Y) like a real tabletop die; gentle yaw -20° + pitch +20°
+  // keeps the top face legible from the elevated camera while its normal stays within 20° of straight up (dot > 0.9).
+  const TILT = qMul(qAxis([0, 1, 0], -0.3491), qAxis([1, 0, 0], 0.3491));
   // standard die: opposite faces sum to 7 · 1=+Z 6=-Z · 2=+X 5=-X · 3=+Y 4=-Y
   const FACES = [
     { v: 1, n: [0, 0, 1], u: [1, 0, 0], w: [0, 1, 0] },
@@ -19157,7 +19362,8 @@ const DICE3D = (function () {
   })();
   function qFinal(v) {
     const f = FACE_BY_V[v] || FACES[0];
-    return qMul(TILT, qFromTo(f.n, [0, 0, 1]));
+    // v10.5: land the rolled face UP (+Y) — opposite faces still sum to 7 — then apply the subtle TILT.
+    return qMul(TILT, qFromTo(f.n, [0, 1, 0]));
   }
   const L1 = vNorm([-0.40, 0.62, 0.68]);   // key light: upper-left-front
   const L2 = vNorm([0.72, -0.18, 0.67]);   // fill light: lower-right-front
@@ -19176,6 +19382,7 @@ const DICE3D = (function () {
   return { vAdd: vAdd, vScale: vScale, vDot: vDot, vCross: vCross, vLen: vLen, vNorm: vNorm, qMul: qMul, qAxis: qAxis,
     qNorm: qNorm, qConj: qConj, qFromTo: qFromTo, qRot: qRot, qSlerp: qSlerp, qMat: qMat, qFinal: qFinal,
     A: A, BR: BR, B: B, D_CAM: D_CAM, FLOOR_Y: FLOOR_Y, TILT: TILT, FACES: FACES, FACE_BY_V: FACE_BY_V,
+    CAM_EL: CAM_EL, CAM_S: CAM_S, CAM_C: CAM_C, CAM_POS: CAM_POS, camProject: camProject,
     PIPS: PIPS, PR: PR, PR_ONE: PR_ONE, PG: PG, POLYS: POLYS, L1: L1, L2: L2, STYLES: STYLES };
 })();
 
@@ -19235,8 +19442,7 @@ function diceLayout() {
 }
 function diceProject(x, y, z) {
   const v = diceView;
-  const f = DICE3D.D_CAM / (DICE3D.D_CAM - z);
-  return [v.cx + x * f * v.size, v.cy - y * f * v.size, f];
+  return DICE3D.camProject(x, y, z, v.cx, v.cy, v.size);
 }
 function diceShadow(ctx, d) {
   const v = diceView, D = DICE3D, size = v.size;
@@ -19266,17 +19472,18 @@ function diceCube(ctx, d, idx) {
     return [cx + R[0] * lx + R[1] * ly + R[2] * lz, cy + R[3] * lx + R[4] * ly + R[5] * lz, cz + R[6] * lx + R[7] * ly + R[8] * lz];
   };
   const rn = (n) => [R[0] * n[0] + R[1] * n[1] + R[2] * n[2], R[3] * n[0] + R[4] * n[1] + R[5] * n[2], R[6] * n[0] + R[7] * n[1] + R[8] * n[2]];
-  const proj = (w) => { const f = D.D_CAM / (D.D_CAM - w[2]); return [v.cx + w[0] * f * size, v.cy - w[1] * f * size]; };
+  const proj = (w) => { const q = D.camProject(w[0], w[1], w[2], v.cx, v.cy, size); return [q[0], q[1]]; };
   // double roll: golden aura glow behind the die
   if (d.aura > 0.01) {
     const c = diceProject(d.x, d.y, d.z);
+    const ac = d.auraCol || [255, 214, 96];
     const rad = size * (1.55 + 0.12 * Math.sin(d.pop * 9));
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     const ag = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], rad);
-    ag.addColorStop(0, 'rgba(255,214,96,' + (0.55 * d.aura).toFixed(3) + ')');
-    ag.addColorStop(0.55, 'rgba(255,170,60,' + (0.24 * d.aura).toFixed(3) + ')');
-    ag.addColorStop(1, 'rgba(255,150,40,0)');
+    ag.addColorStop(0, 'rgba(' + ac[0] + ',' + ac[1] + ',' + ac[2] + ',' + (0.55 * d.aura).toFixed(3) + ')');
+    ag.addColorStop(0.55, 'rgba(' + ac[0] + ',' + ac[1] + ',' + ac[2] + ',' + (0.24 * d.aura).toFixed(3) + ')');
+    ag.addColorStop(1, 'rgba(' + ac[0] + ',' + ac[1] + ',' + ac[2] + ',0)');
     ctx.fillStyle = ag;
     ctx.beginPath(); ctx.arc(c[0], c[1], rad, 0, 6.2832); ctx.fill();
     ctx.restore();
@@ -19286,7 +19493,7 @@ function diceCube(ctx, d, idx) {
     const p = polys[pi];
     const nW = rn(p.n);
     const cW = tw(p.c);
-    const vx = -cW[0], vy = -cW[1], vz = D.D_CAM - cW[2];
+    const vx = D.CAM_POS[0] - cW[0], vy = D.CAM_POS[1] - cW[1], vz = D.CAM_POS[2] - cW[2];
     const vl = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1;
     const ndv = (nW[0] * vx + nW[1] * vy + nW[2] * vz) / vl;
     if (ndv <= 0.002) continue;
@@ -19441,29 +19648,74 @@ function diceChargePulse(on) {
 function diceTumble(t, sd) {
   return DICE3D.qMul(DICE3D.qMul(DICE3D.qAxis([1, 0, 0], sd.wx * t), DICE3D.qAxis([0, 1, 0], sd.wy * t)), DICE3D.qMul(DICE3D.qAxis([0, 0, 1], sd.wz * t), sd.qS));
 }
+// v10.5: roll tier from (sum, streak, flags). Streak is 1-based (the streak this roll would produce).
+function diceRollTier(sum, opts) {
+  opts = opts || {};
+  if (opts.isThreeDoubleIsland) return 'island';
+  if (opts.isDouble) {
+    const st = Math.max(1, opts.doubleStreak || 1);
+    return st >= 3 ? 'island' : (st === 2 ? 'double2' : 'double1');
+  }
+  return sum >= 10 ? 'high' : 'normal';
+}
+const DICE_TIER_CFG = {
+  normal:  { colors: ['#ffd23f', '#5edcff', '#fff27a', '#7dd3fc'], trail: 0, bounceSparks: 10, bounceWaves: [['#ffe066', 7.2, 580], ['#5edcff', 5.2, 480]], revealWaves: [['#ffd23f', 6.4, 460]], revealSparks: 10, confetti: 0, shake: 2.6, aura: [255, 214, 96], sfx: 'normal' },
+  high:    { colors: ['#ffd23f', '#ffb300', '#fff27a', '#ff8a2b'], trail: 8, bounceSparks: 14, bounceWaves: [['#ffb300', 8.6, 560], ['#ffd23f', 5.8, 480]], revealWaves: [['#ffb300', 10.2, 600], ['#fff27a', 7.4, 540]], revealSparks: 18, confetti: 0, shake: 3, aura: [255, 205, 90], sfx: 'high' },
+  double1: { colors: ['#5edcff', '#a6f6ff', '#e0fbff', '#7dd3fc'], trail: 8, bounceSparks: 14, bounceWaves: [['#5edcff', 10.4, 600], ['#a6f6ff', 6.8, 520]], revealWaves: [['#5edcff', 11.6, 640], ['#a6f6ff', 9.2, 580], ['#ffffff', 5.8, 480]], revealSparks: 16, confetti: 10, shake: 3.5, aura: [100, 220, 255], sfx: 'double1' },
+  double2: { colors: ['#ffd23f', '#ff8a2b', '#ffb347', '#fff27a'], trail: 8, bounceSparks: 14, bounceWaves: [['#ff8a2b', 10.8, 600], ['#ffd23f', 7.2, 520]], revealWaves: [['#ffd23f', 12.6, 680], ['#ff8a2b', 10.2, 620], ['#ff5a36', 6.6, 500]], revealSparks: 16, confetti: 12, shake: 5.5, aura: [255, 170, 70], sfx: 'double2' },
+  island:  { colors: ['#ff2d55', '#c026d3', '#8b5cf6', '#ff6b81'], trail: 10, bounceSparks: 14, bounceWaves: [['#ff2d55', 11.5, 620], ['#c026d3', 7.6, 560]], revealWaves: [['#ff2d55', 13.5, 700], ['#8b5cf6', 10.5, 640], ['#ffd23f', 6.8, 520]], revealSparks: 18, confetti: 8, shake: 7.5, aura: [255, 60, 90], sfx: 'island' },
+};
+const DICE_SETTLE_BEAT = 120; // crystal-clear beat after landing before the big burst — effects never hide the top face
+const DICE_PARTICLE_CAP = 60; // hard cap on particles spawned per roll
+function diceRollParticleBudget(tier, isBonus) {
+  const c = DICE_TIER_CFG[tier] || DICE_TIER_CFG.normal;
+  return c.trail + c.bounceSparks + c.revealSparks + c.confetti + (isBonus ? 8 : 0);
+}
+
 function dicePlay(d1, d2, opts) {
   opts = opts || {};
   const isDouble = !!opts.isDouble;
   const power = Math.max(1, Math.min(3, opts.power || 1));
   const sum = d1 + d2;
+  const tier = diceRollTier(sum, opts);
+  const cfg = DICE_TIER_CFG[tier] || DICE_TIER_CFG.normal;
+  const isBonus = !!opts.isBonusRoll;
   const pair = document.getElementById('dicePair');
   const die1 = document.getElementById('die1');
   const die2 = document.getElementById('die2');
   const center = document.querySelector('.board-center');
   const layer = document.getElementById('diceFxLayer');
   if (!pair || !die1 || !die2) return Promise.resolve();
+  const budget = { left: DICE_PARTICLE_CAP };
+  const spend = (n) => { const k = Math.max(0, Math.min(n, budget.left)); budget.left -= k; return k; };
+  const sparks = (x, y, count, colors, spread, size) => { const n = spend(count); if (n > 0 && layer) spawnDiceSparks(layer, x, y, n, colors, spread, size); };
+  const confetti = (x, y, count, colors) => { const n = spend(count); if (n > 0 && layer) spawnDiceConfetti(layer, x, y, n, colors); };
+  const bonusAura = () => {
+    if (!isBonus) return;
+    const b = document.getElementById('btnRoll');
+    if (b) { b.classList.add('launch-burst'); setTimeout(() => { try { b.classList.remove('launch-burst'); } catch (_) {} }, 640); }
+  };
+  const showTierCallout = () => {
+    if (tier === 'island') showDiceCallout(tr('diceCalloutIsland'), '', 'island');
+    else if (tier === 'double2') showDiceCallout(tr('diceCalloutDouble2'), tr('diceCalloutDouble2Warn'), 'double2');
+    else if (tier === 'double1') showDiceCallout(tr('diceCalloutDouble1'), '', 'double1');
+  };
   if (reducedMotion.matches || typeof requestAnimationFrame !== 'function' || !diceCtx() || !diceLayout()) {
-    hideDiceBadge();
+    hideDiceBadge(); hideDiceTelemetry();
     setDieFace(die1, d1); setDieFace(die2, d2);
     diceForceIdle(d1, d2);
     die1.dataset.face = String(d1); die2.dataset.face = String(d2);
     die1.setAttribute('aria-label', 'dice ' + d1); die2.setAttribute('aria-label', 'dice ' + d2);
     try { diceDrawView(); } catch (_) {}
     showDiceBadge(sum, isDouble);
+    showDiceTelemetry(d1, d2, isDouble);
+    showTierCallout();
+    diceResultSfx(cfg.sfx);
+    bonusAura();
     return Promise.resolve();
   }
   const token = ++diceAnimToken;
-  hideDiceBadge();
+  hideDiceBadge(); hideDiceTelemetry();
   const v = diceView, sz = v.size;
   const FLY = DICE_T.FLY, SETTLE = DICE_T.SETTLE, HOLD = isDouble ? DICE_T.HOLD_DBL : DICE_T.HOLD;
   const APEX = DICE_T.APEX + 0.18 * (power - 1), Y0 = DICE_T.START_Y;
@@ -19486,16 +19738,25 @@ function dicePlay(d1, d2, opts) {
   ];
   spin[0].qL = diceTumble(FLY, spin[0]);
   spin[1].qL = diceTumble(FLY, spin[1]);
-  for (let i = 0; i < 2; i++) { v.dies[i].value = i === 0 ? d1 : d2; v.dies[i].hist = []; v.dies[i].trail = 0; v.dies[i].aura = 0; }
+  for (let i = 0; i < 2; i++) { v.dies[i].value = i === 0 ? d1 : d2; v.dies[i].hist = []; v.dies[i].trail = 0; v.dies[i].aura = 0; v.dies[i].auraCol = null; }
   v.animating = true;
   if (center) center.classList.add('dice-tossing');
   const landX = (v.restX[0] + v.restX[1]) / 2;
   const fx = (x, y) => [v.cx0 + x * sz, v.cy0 - y * sz];
-  const colorsBase = isDouble ? ['#ffd23f', '#ff4fd8', '#5edcff', '#fff27a']
-    : (sum >= 10 ? ['#ff8a2b', '#ffd23f', '#ff5a36', '#fff27a'] : ['#ffd23f', '#5edcff', '#fff27a', '#7dd3fc']);
+  const toLayer = (p) => [p[0] - v.cx + v.cx0, p[1] - v.cy + v.cy0];
   const timers = [];
-  let lastB = -1, revealed = false, done = false, lastHist = 0;
-  diceWhooshSfx(power);
+  let lastB = -1, revealed = false, burst = false, done = false, lastHist = 0, lastTrail = 0, trailLeft = cfg.trail;
+  diceWhooshSfx(power, cfg.sfx);
+  // bonus roll feel: emerald/amber launch burst around the dice + aura flash on the roll button
+  if (isBonus) {
+    bonusAura();
+    if (layer) {
+      const bc = fx(landX, 0.1);
+      spawnDiceWave(layer, bc[0], bc[1], '#34d399', 8.2, 560);
+      spawnDiceWave(layer, bc[0], bc[1], '#fbbf24', 5.4, 480);
+      sparks(bc[0], bc[1], 8, ['#34d399', '#10b981', '#fbbf24', '#fde68a'], sz * 2.0, sz);
+    }
+  }
 
   const ease = (t) => { const u = 1 - Math.max(0, Math.min(1, (t - FLY) / (tSettleEnd - FLY))); return 1 - u * u * u; };
   function updateDie(i, t) {
@@ -19524,7 +19785,9 @@ function dicePlay(d1, d2, opts) {
       d.x = sd.restX; d.y = 0; d.z = 0; d.q = sd.qF; d.sq = 1; d.trail = 0; d.hist = [];
       const dt = t - tSettleEnd;
       d.pop = 1 + 0.14 * Math.sin(Math.PI * Math.min(1, dt / 340));
-      d.aura = isDouble ? Math.max(0, 1 - dt / HOLD) * (0.72 + 0.28 * Math.sin(dt * 0.026)) : 0;
+      const auraOn = isDouble || tier === 'high' || isBonus;
+      d.aura = auraOn ? Math.max(0, 1 - dt / HOLD) * (0.72 + 0.28 * Math.sin(dt * 0.026)) : 0;
+      d.auraCol = cfg.aura;
     }
   }
   const finish = (resolve) => {
@@ -19533,7 +19796,7 @@ function dicePlay(d1, d2, opts) {
     if (center) center.classList.remove('dice-tossing');
     for (let i = 0; i < 2; i++) {
       const d = v.dies[i];
-      d.x = spin[i].restX; d.y = 0; d.z = 0; d.q = spin[i].qF; d.sq = 1; d.pop = 1; d.aura = 0; d.trail = 0; d.hist = []; d.jx = 0; d.jy = 0;
+      d.x = spin[i].restX; d.y = 0; d.z = 0; d.q = spin[i].qF; d.sq = 1; d.pop = 1; d.aura = 0; d.auraCol = null; d.trail = 0; d.hist = []; d.jx = 0; d.jy = 0;
     }
     v.animating = false;
     try { diceDrawView(); } catch (_) {}
@@ -19547,6 +19810,17 @@ function dicePlay(d1, d2, opts) {
       const t = now - tStart;
       lastHist = t;
       updateDie(0, t); updateDie(1, t);
+      // tiered sparkle trail while airborne (normal tier: no trail, keeps it crisp)
+      if (trailLeft > 0 && layer && t < FLY - 20 && t - lastTrail > 50) {
+        lastTrail = t;
+        for (let i = 0; i < 2 && trailLeft > 0; i++) {
+          if (!spend(1)) break;
+          trailLeft--;
+          const d = v.dies[i];
+          const lp = toLayer(diceProject(d.x, d.y, d.z));
+          spawnDiceTrail(layer, lp[0], lp[1], sz, t * 0.35 + i * 45, cfg.colors[(Math.floor(t / 50) + i) % cfg.colors.length], 1.3);
+        }
+      }
       // bounce contact clacks (3 bounces + final settle tap)
       let bi = -1;
       if (t >= FLY) {
@@ -19556,43 +19830,43 @@ function dicePlay(d1, d2, opts) {
       }
       if (bi > lastB) {
         lastB = bi;
-        diceBounceSfx(bi, power);
+        diceBounceSfx(bi, power, cfg.sfx);
         if (bi === 0) {
-          diceShake(2 + power * 0.6);
+          diceShake(cfg.shake + power * 0.6);
           if (layer) {
             const fy = fx(landX, DICE3D.FLOOR_Y + 0.06);
-            const waveCol = isDouble ? '#ffd23f' : (sum >= 10 ? '#ffa32b' : '#ffe066');
-            const big = sum >= 10 || isDouble;
-            spawnDiceWave(layer, fy[0], fy[1], waveCol, big ? 9.5 : 7.2, 580);
-            spawnDiceWave(layer, fy[0], fy[1], '#5edcff', 5.2, 480);
-            spawnDiceSparks(layer, fy[0], fy[1] - sz * 0.06, big ? 16 : 10, colorsBase, sz * (1.6 + 0.22 * power), sz);
+            cfg.bounceWaves.forEach(w => spawnDiceWave(layer, fy[0], fy[1], w[0], w[1], w[2]));
+            sparks(fy[0], fy[1] - sz * 0.06, cfg.bounceSparks, cfg.colors, sz * (1.5 + 0.22 * power), sz);
           }
         }
       }
       if (t >= tSettleEnd && !revealed) {
         revealed = true;
         showDiceBadge(sum, isDouble);
+        showDiceTelemetry(d1, d2, isDouble);
         if (die1.dataset) die1.dataset.face = String(d1);
         if (die2.dataset) die2.dataset.face = String(d2);
         die1.setAttribute('aria-label', 'dice ' + d1); die2.setAttribute('aria-label', 'dice ' + d2);
-        const kind = isDouble ? 'double' : (sum >= 10 ? 'high' : 'normal');
-        diceResultSfx(kind);
+        diceResultSfx(cfg.sfx);
         if (layer) {
-          const lx = fx(landX, -0.18)[0], ly = fx(landX, -0.18)[1];
-          if (isDouble) {
-            spawnDiceWave(layer, lx, ly, '#ffd23f', 11, 620);
-            timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#ff4fd8', 8.5, 560), 110));
-            timers.push(setTimeout(() => spawnDiceWave(layer, lx, ly, '#5edcff', 13, 700), 210));
-            spawnDiceSparks(layer, lx, ly, 26, colorsBase, sz * 2.9, sz);
-            spawnDiceConfetti(layer, lx, ly - sz * 0.6, 22, colorsBase);
-          } else if (sum >= 10) {
-            spawnDiceWave(layer, lx, ly, '#ff8a2b', 10.5, 600);
-            spawnDiceSparks(layer, lx, ly, 20, colorsBase, sz * 2.4, sz);
-          } else {
-            spawnDiceWave(layer, lx, ly, '#ffd23f', 6.4, 460);
-            spawnDiceSparks(layer, lx, ly, 10, colorsBase, sz * 1.5, sz);
-          }
+          // clean, subtle landing ring at floor level (the fx layer sits BEHIND the canvas, so numbers are never hidden)
+          const fy = fx(landX, DICE3D.FLOOR_Y + 0.04);
+          spawnDiceWave(layer, fy[0], fy[1], tier === 'normal' ? '#ffffff' : cfg.colors[0], 4.4, 380);
         }
+      }
+      // 120ms settle beat: the landed TOP face + sum badge are read first, THEN the tier burst plays
+      if (revealed && !burst && t >= tSettleEnd + DICE_SETTLE_BEAT) {
+        burst = true;
+        if (layer) {
+          const fy = fx(landX, DICE3D.FLOOR_Y + 0.04);
+          cfg.revealWaves.forEach((w, wi) => {
+            if (wi === 0) spawnDiceWave(layer, fy[0], fy[1], w[0], w[1], w[2]);
+            else timers.push(setTimeout(() => { try { spawnDiceWave(layer, fy[0], fy[1], w[0], w[1], w[2]); } catch (_) {} }, 95 * wi));
+          });
+          sparks(fy[0], fy[1] - sz * 0.05, cfg.revealSparks, cfg.colors, sz * 2.6, sz);
+          if (cfg.confetti > 0) confetti(fy[0], fy[1] - sz * 0.55, cfg.confetti, cfg.colors);
+        }
+        showTierCallout();
       }
       try { diceDrawView(); } catch (_) {}
       if (t >= tEnd) { finish(resolve); return; }
@@ -19665,6 +19939,7 @@ function renderChips() {
     try { act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
     catch (_) { try { act.scrollIntoView(); } catch (__) {} }
   }
+  if (typeof fitHeaderBrand === 'function') { try { fitHeaderBrand(); } catch (_) {} }
 }
 
 function updateCityOwnBadge() {
@@ -19754,7 +20029,7 @@ function setLang(code) {
   renderChips();
   if (TILES.length) { buildBoardDOM(); renderAll(); }
   if (typeof diceRedraw === 'function') diceRedraw();
-  if (modalKind === 'setup') openSetupModal();
+  if (modalKind === 'setup') openSetupModal(activeSetupInvite, (document.getElementById('inpNick') || {}).value || '', (document.getElementById('inpRoomCode') || {}).value || '');
   else if (modalKind === 'onlinePending' && state.onlineSt) handleOnlinePending(state.onlineSt);
   else if (document.getElementById('modalBackdrop').classList.contains('open')) closeModal();
 }
@@ -20806,8 +21081,40 @@ function renderMyCard() {
       + `<span class="my-item" title="${esc(tr('badgeMission'))}"><span class="mi-ico">🎯</span><b>${mDone}/3</b></span>`
       + `<span class="my-item ${angel ? 'up' : 'dim'}" title="${esc(tr('badgeAngel'))}"><span class="mi-ico">👼</span><b>${angel}</b></span>`
       + `<span class="my-item ${air ? 'up' : 'dim'}" title="${esc(tr('badgeAirport'))}"><span class="mi-ico">✈️</span><b>${air}</b></span>`
-      + (isl > 0 ? `<span class="my-item warn" title="${esc(tr('badgeIsland'))}"><span class="mi-ico">🏝️</span><b>${isl}</b></span>` : '');
+      + (isl > 0 ? `<span class="my-item warn" title="${esc(tr('badgeIsland'))}"><span class="mi-ico">🏝️</span><b>${isl}</b></span>` : '')
+      + `<span class="my-item my-stamp ${stampCountFor(p) >= 5 ? 'up' : ''}" id="myStamp" title="${esc(tr('stampBadgeTitle', { n: stampCountFor(p) }))}"><span class="mi-ico">🧭</span><b>${stampCountFor(p)}</b></span>`;
   }
+}
+// ---------- v10.5 Journey stamps (여정 스탬프): unique city/resort tiles visited this game (cosmetic milestones only — zero economy change) ----------
+function stampKeyFor(p) { return String(p.uid || ('p' + p.id)); }
+function stampCountFor(p) {
+  if (!p) return 0;
+  const arr = (state.stamps && state.stamps[stampKeyFor(p)]) || [];
+  return arr.length;
+}
+function addStampFor(p, pos) {
+  if (!p || p.bankrupt) return;
+  const t = TILES[pos];
+  if (!t || (t.type !== 'city' && t.type !== 'resort')) return;
+  if (!state.stamps) state.stamps = {};
+  const k = stampKeyFor(p);
+  const arr = state.stamps[k] || (state.stamps[k] = []);
+  if (arr.indexOf(pos) >= 0) return;
+  arr.push(pos);
+  const n = arr.length;
+  const isMe = state.mode === 'online' ? p.uid === state.myUid : p.id === 0;
+  if (n === 5 || n === 10) {
+    showToast(tr('stampMilestone', { n }));
+    addFeed(tr('stampFeed', { icon: p.icon || '', name: p.name, n }));
+    if (isMe) stampCelebrate();
+  }
+  if (isMe) { try { renderMyCard(); } catch (_) {} }
+}
+function stampCelebrate() {
+  const el = document.getElementById('myStamp');
+  if (!el) return;
+  el.classList.remove('dice-stamp-pop'); void el.offsetWidth; el.classList.add('dice-stamp-pop');
+  setTimeout(() => { try { el.classList.remove('dice-stamp-pop'); } catch (_) {} }, 950);
 }
 function fitBoard() {
   const st = document.getElementById('boardStage');
@@ -20937,6 +21244,8 @@ function renderAll() {
   const rollBtn = document.getElementById('btnRoll');
   rollBtn.disabled = dis;
   rollBtn.textContent = tr('btnRoll');
+  // v10.5 bonus-roll feel: pulsing emerald/amber aura while the player rolls again after a double
+  if (rollBtn.classList) rollBtn.classList.toggle('bonus-pulse', !dis && (state.doubleStreak || 0) > 0);
   // island bail button (local + online): shown when my stranded player can pay bail right now
   const bailEl = document.getElementById('btnBail');
   if (bailEl) {
@@ -21109,16 +21418,71 @@ function charOptionHtml(c, active) {
     </button>`;
 }
 
-function openSetupModal() {
+// ===== v10.5 Friend Invite (?room=CODE) — clean invite URLs only; no session credentials in shared data =====
+function normalizeInviteCode(value) {
+  const code = typeof value === 'string' ? value.trim().toUpperCase() : '';
+  return /^[\p{L}\p{N}]{4,16}$/u.test(code) ? code : null;
+}
+function readInviteCode(search) {
+  const values = new URLSearchParams(search || '').getAll('room');
+  return values.length === 1 ? normalizeInviteCode(values[0]) : null;
+}
+function makeInviteUrl(href, code, language) {
+  const normalized = normalizeInviteCode(code);
+  if (!normalized || ['ko', 'en', 'ja', 'zh'].indexOf(language) < 0) return null;
+  const url = new URL(href);
+  // Preserve the deployed path, but never forward unrelated query params, tokens or fragments.
+  url.search = ''; url.hash = '';
+  url.searchParams.set('lang', language);
+  url.searchParams.set('room', normalized);
+  return url.toString();
+}
+function inviteErrorText(status, error) {
+  if (error === 'not_found' || status === 404) return tr('inviteNotFound');
+  if (error === 'room_full') return tr('roomFull');
+  if (error === 'already_started') return tr('alreadyStarted');
+  if (error === 'invalid_code' || error === 'invalid_request') return tr('inviteCodeInvalid');
+  if (error === 'code_exists') return tr('codeExists');
+  if (status === 400) return tr('inviteCodeInvalid');
+  return tr('inviteJoinFailed');
+}
+let activeSetupInvite = null;
+async function shareInvite(code) {
+  const url = makeInviteUrl(location.href, code, lang);
+  if (!url) { showToast(tr('inviteNotFound')); return; }
+  if (typeof navigator.share === 'function') {
+    try { await navigator.share({ title: tr('brandTitle'), url: url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('clipboard');
+    await navigator.clipboard.writeText(url); showToast(tr('inviteCopied'));
+  } catch (_) {
+    const input = document.getElementById('inviteUrl');
+    if (input) { input.hidden = false; input.focus(); try { input.select(); } catch (_) {} }
+    showToast(tr('inviteCopyManual'));
+  }
+}
+
+function openSetupModal(inviteCode = null, initialNick = '', initialCode = '', opts = {}) {
+  activeSetupInvite = inviteCode || null;
+  let setupNick = initialNick || '';
+  let setupCode = initialCode || inviteCode || '';
   onlineEntryRequest++;
   defHintOverride = null;
-  let selMode = state.mode === 'online' ? 'online' : state.mode;
+  let selMode = (inviteCode || opts.forceOnline) ? 'online' : (state.mode === 'online' ? 'online' : state.mode);
   let selCount = state.playerCount || 2;
   let selCity = selCityForSetup && CITY_BOARDS[selCityForSetup] ? selCityForSetup : currentCity;
   let selChar = pendingSetupChar || state.myChar || 'boogi';
   if (!CHAR_MAP[selChar]) selChar = 'boogi';
   let selRounds = ROUND_OPTIONS.indexOf(selRoundsForSetup) >= 0 ? selRoundsForSetup : (ROUND_OPTIONS.indexOf(state.maxRounds) >= 0 ? state.maxRounds : 20);
   const renderSetup = () => {
+    if (setupModalOpen) {
+      const prevNick = document.getElementById('inpNick');
+      const prevCode = document.getElementById('inpRoomCode');
+      if (prevNick) setupNick = prevNick.value;
+      if (prevCode) setupCode = prevCode.value;
+    }
     selCityForSetup = selCity;
     selRoundsForSetup = selRounds;
     const cityOpts = Object.keys(CITY_BOARDS).map(id => {
@@ -21165,8 +21529,8 @@ function openSetupModal() {
         <div class="setup-row">
           <div class="setup-label">${esc(tr('setupRoomRow'))}</div>
           <div style="display:flex;gap:6px;">
-            <input id="inpRoomCode" value="${selCity.toUpperCase().slice(0, 8)}1" placeholder="${esc(tr('phRoomCode'))}" style="flex:1;min-height:38px;border:2px solid #dce3ee;border-radius:10px;padding:0 10px;font-weight:700;">
-            <input id="inpNick" value="" placeholder="${esc(tr('phNick'))}" style="flex:1;min-height:38px;border:2px solid #dce3ee;border-radius:10px;padding:0 10px;">
+            <input id="inpRoomCode" value="${esc(setupCode)}" placeholder="${esc(tr('phRoomCode'))}" autocomplete="off" autocapitalize="characters" maxlength="16" style="flex:1;min-width:0;min-height:38px;border:2px solid #dce3ee;border-radius:10px;padding:0 10px;font-weight:700;text-transform:uppercase;">
+            <input id="inpNick" value="${esc(setupNick)}" placeholder="${esc(tr('phNick'))}" maxlength="12" style="flex:1;min-width:0;min-height:38px;border:2px solid #dce3ee;border-radius:10px;padding:0 10px;">
           </div>
           <div style="font-size:11px;color:#5c6b7f;line-height:1.4;">${tr('onlineInviteNote')}</div>
         </div>
@@ -21205,11 +21569,20 @@ function openSetupModal() {
     if (selMode === 'online') {
       document.getElementById('btnNewRoom').onclick = async () => {
         const nick = document.getElementById('inpNick').value.trim();
-        await createOnlineRoom(nick, selCity, selChar, selRounds);
+        if (!nick) { showToast(tr('nickRequired')); return; }
+        const rawCode = document.getElementById('inpRoomCode').value.trim();
+        let customCode = null;
+        if (rawCode) {
+          customCode = normalizeInviteCode(rawCode);
+          if (!customCode) { showToast(tr('inviteCodeInvalid')); return; }
+        }
+        await createOnlineRoom(nick, selCity, selChar, selRounds, customCode);
       };
       document.getElementById('startBtn').onclick = async () => {
-        const code = document.getElementById('inpRoomCode').value.trim() || (selCity.toUpperCase().slice(0, 8) + '1');
+        const code = normalizeInviteCode(document.getElementById('inpRoomCode').value);
+        if (!code) { showToast(tr('inviteCodeInvalid')); return; }
         const nick = document.getElementById('inpNick').value.trim();
+        if (!nick) { showToast(tr('nickRequired')); return; }
         await joinOnlineRoom(code, nick, selCity, selChar, selRounds);
       };
     } else {
@@ -21227,6 +21600,13 @@ function openSetupModal() {
     }
   };
   renderSetup();
+  if (opts.focusRoom) {
+    const rc = document.getElementById('inpRoomCode');
+    if (rc) { try { rc.focus(); rc.select(); } catch (_) {} }
+  } else if (inviteCode) {
+    const nk = document.getElementById('inpNick');
+    if (nk) { try { nk.focus(); } catch (_) {} }
+  }
 }
 
 // A completed async request is only valid for the same online session/room.
@@ -21260,28 +21640,37 @@ function acceptOnlineEntry(d, charId) {
   onlineSessionGeneration++;
   onlineActionInFlight = null;
   state.myChar = charId;
+  state.prevOnlineDice = undefined;
+  state.stamps = {};
   applyOnlineState(d);
 }
 
-async function createOnlineRoom(nick, city, charId, rounds) {
+async function createOnlineRoom(nick, city, charId, rounds, customCode) {
   const entry = beginOnlineEntry();
   try {
-    const r = await fetch('api/room/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: nick, city, lang, char: charId, rounds: rounds === undefined ? selRoundsForSetup : rounds }) });
-    const d = await r.json();
+    const payload = { name: nick, city, lang, char: charId, rounds: rounds === undefined ? selRoundsForSetup : rounds };
+    const normCode = normalizeInviteCode(customCode);
+    if (normCode) payload.code = normCode;
+    const r = await fetch('api/room/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const d = await r.json().catch(() => ({}));
     if (!currentOnlineEntry(entry)) return;
-    if (d.ok) {
+    if (r.ok && d && d.ok) {
       if (city && city !== currentCity) { try { localStorage.setItem('marble_city', city); } catch (_) {} setCityBoard(city); }
       acceptOnlineEntry(d, charId);
-    }
+    } else if (d && d.error === 'code_exists') showToast(tr('codeExists'));
+    else if (d && d.error === 'invalid_code') showToast(tr('inviteCodeInvalid'));
+    else showToast(tr('inviteJoinFailed'));
   } catch (e) { if (currentOnlineEntry(entry)) showToast(tr('onlineServerNeeded')); }
 }
 
 async function joinOnlineRoom(code, nick, city, charId, rounds) {
   const entry = beginOnlineEntry();
   try {
-    const r = await fetch('api/room/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, name: nick, city, lang, char: charId, rounds: rounds === undefined ? selRoundsForSetup : rounds }) });
-    const d = await r.json();
-    if (currentOnlineEntry(entry) && d.ok) acceptOnlineEntry(d, charId);
+    const r = await fetch('api/room/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: normalizeInviteCode(code) || code, name: nick, city, lang, char: charId, rounds: rounds === undefined ? selRoundsForSetup : rounds }) });
+    const d = await r.json().catch(() => ({}));
+    if (!currentOnlineEntry(entry)) return;
+    if (r.ok && d && d.ok) { acceptOnlineEntry(d, charId); return; }
+    showToast(inviteErrorText(r.status, d && d.error));
   } catch (e) { if (currentOnlineEntry(entry)) showToast(tr('onlineServerNeeded')); }
 }
 
@@ -21339,7 +21728,15 @@ function applyOnlineState(d) {
   setDieFace(document.getElementById('die2'), st.dice[1]);
   hideDiceBadge();
   if (st.phase !== 'playing') hideArrivalCard();
-  document.getElementById('doubleTag').classList.toggle('show', st.doubleStreak > 0);
+  if (typeof updateDoubleTag === 'function') updateDoubleTag();
+  // v10.5 telemetry: show the last online roll once the server dice change
+  try {
+    const dk = Array.isArray(st.dice) ? st.dice.join(',') : '';
+    if (state.prevOnlineDice !== undefined && state.prevOnlineDice !== dk && st.phase === 'playing') {
+      if (typeof showDiceTelemetry === 'function') showDiceTelemetry(st.dice[0], st.dice[1], st.dice[0] === st.dice[1]);
+    }
+    state.prevOnlineDice = dk;
+  } catch (_) {}
   const feed = document.getElementById('feedList');
   feed.innerHTML = '';
   (st.logs || []).forEach(msg => {
@@ -21369,7 +21766,7 @@ function applyOnlineState(d) {
   renderAll();
   try {
     st.players.forEach(p => {
-      if (p.uid && prevPosByUid[p.uid] !== undefined && prevPosByUid[p.uid] !== p.pos && !p.bankrupt) showArrival(p, p.pos);
+      if (p.uid && prevPosByUid[p.uid] !== undefined && prevPosByUid[p.uid] !== p.pos && !p.bankrupt) { addStampFor(p, p.pos); showArrival(p, p.pos); }
     });
     if (!reducedMotion.matches) {
       st.players.forEach(p => {
@@ -21410,10 +21807,14 @@ function showOnlineLobby(st) {
     <div style="font-size:13px;color:#5c6b7f;">${tr('lobbyCount', { n: st.players.length })}${cityTxt ? ' · ' + esc(cityTxt) : ''}</div>
     <div style="display:flex;flex-direction:column;gap:6px;">${listHtml}</div>
     ${roundsHtml}
+    <button class="btn-secondary" id="btnInviteFriend" type="button" style="width:100%;margin-top:8px;">${esc(tr('inviteBtn'))}</button>
+    <input id="inviteUrl" type="text" readonly hidden aria-label="${esc(tr('inviteBtn'))}" value="${esc(makeInviteUrl(location.href, st.code, lang) || '')}" style="width:100%;min-height:38px;border:2px solid #dce3ee;border-radius:10px;padding:0 10px;font-size:12px;color:#1c2c42;background:#fff;">
     <div class="modal-actions">
       ${isOwner ? `<button class="btn-secondary" id="btnStartAI">${esc(tr('lobbyStartAI'))}</button><button class="btn-primary" id="btnStartOnly">${esc(tr('lobbyStartOnly'))}</button>` : `<div style="text-align:center;width:100%;font-weight:700;color:#1e90ff;">${esc(tr('lobbyWaiting'))}</div>`}
     </div>
   `, 'onlineLobby');
+  const invBtn = document.getElementById('btnInviteFriend');
+  if (invBtn) invBtn.onclick = () => shareInvite(st.code);
   if (isOwner) {
     document.getElementById('btnStartAI').onclick = () => startOnlineGame(true);
     document.getElementById('btnStartOnly').onclick = () => startOnlineGame(false);
@@ -21610,8 +22011,12 @@ function initGame(mode, count, myCharId, maxRounds) {
   state.winnerName = '';
   defHintOverride = null;
   document.getElementById('feedList').innerHTML = '';
-  document.getElementById('doubleTag').classList.remove('show');
+  state.stamps = {};
+  state.prevOnlineDice = undefined;
+  if (typeof updateDoubleTag === 'function') updateDoubleTag(); else document.getElementById('doubleTag').classList.remove('show');
   hideDiceBadge();
+  if (typeof hideDiceTelemetry === 'function') hideDiceTelemetry();
+  const _rb = document.getElementById('btnRoll'); if (_rb && _rb.classList) _rb.classList.remove('bonus-pulse', 'launch-burst');
   hideArrivalCard();
   addFeed(tr('welcome', { start: plainName(TILES[0]), cash: mFull(state.players[0].cash) }));
   if (state.players[0].angel) addFeed(`${state.players[0].icon} ${state.players[0].name}: ` + tr('skillStartAngel'));
@@ -21668,10 +22073,15 @@ async function handleRoll(forcedDice = null, power = 1) {
   else { d1 = Math.floor(Math.random() * 6) + 1; d2 = Math.floor(Math.random() * 6) + 1; }
   const isDouble = d1 === d2;
   const sum = d1 + d2;
+  // v10.5 roll context: the streak THIS roll would produce (1-based), 3-double island, bonus roll (rolling again after a double / island escape)
+  const nextStreak = isDouble ? (state.doubleStreak || 0) + 1 : 0;
+  const isThreeDoubleIsland = nextStreak >= 3;
+  const isEscapeRoll = (p.islandTurns || 0) > 0 && isDouble;
+  const isBonusRoll = (state.doubleStreak || 0) > 0 || isEscapeRoll;
 
   // v10.4: 진짜 3D 물리 주사위(포물선 비행·텀블링·3회 감쇠 바운스·착지 정렬·충격파·결과 배지) 완료 후 게임 로직 진행
   const rollEpoch = state.epoch || 0;
-  await playDiceCinematic(d1, d2, { isDouble, power: power || 1 });
+  await playDiceCinematic(d1, d2, { isDouble, power: power || 1, doubleStreak: nextStreak, isThreeDoubleIsland, isBonusRoll, isEscapeRoll });
   if (!isLocalTurnCurrent(p, rollEpoch)) return;
 
   if (p.islandTurns > 0) {
@@ -21706,7 +22116,7 @@ async function handleRoll(forcedDice = null, power = 1) {
 
   if (isDouble) {
     state.doubleStreak++;
-    document.getElementById('doubleTag').classList.add('show');
+    if (typeof updateDoubleTag === 'function') updateDoubleTag(); else document.getElementById('doubleTag').classList.add('show');
     playBeep(660, 0.1);
     const db = pvNum(p, 'doubleBonus', 0);
     if (db) {
@@ -21728,7 +22138,7 @@ async function handleRoll(forcedDice = null, power = 1) {
     }
   } else {
     state.doubleStreak = 0;
-    document.getElementById('doubleTag').classList.remove('show');
+    if (typeof updateDoubleTag === 'function') updateDoubleTag(); else document.getElementById('doubleTag').classList.remove('show');
   }
 
   addFeed(tr('diceRoll', { icon: p.icon, name: p.name, d1, d2, sum, dbl: isDouble ? tr('diceDoubleTag') : '' }));
@@ -21812,6 +22222,7 @@ async function movePlayerSteps(p, steps, isDouble = false) {
     }
   }
   if (!current()) return;
+  addStampFor(p, p.pos);
   await resolveLanding(p, isDouble, epoch);
 }
 
@@ -22950,10 +23361,27 @@ initGame('ai', 2, state.myChar, selRoundsForSetup);
 renderAll();
 buildIntro();
 if (typeof window !== 'undefined' && window.addEventListener) {
-  window.addEventListener('resize', () => { fitBoard(); diceRedraw(); });
-  window.addEventListener('orientationchange', () => setTimeout(fitBoard, 220));
+  window.addEventListener('resize', () => { fitBoard(); diceRedraw(); if (typeof fitHeaderBrand === 'function') { try { fitHeaderBrand(); } catch (_) {} } });
+  window.addEventListener('orientationchange', () => setTimeout(() => { fitBoard(); if (typeof fitHeaderBrand === 'function') { try { fitHeaderBrand(); } catch (_) {} } }, 220));
+  window.addEventListener('load', () => { try { fitHeaderBrand(); } catch (_) {} });
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(() => { try { fitHeaderBrand(); } catch (_) {} });
 }
 (function introFirstEntry() {
+  // v10.5 invite link (?room=CODE): skip the intro and open online setup pre-filled with the code.
+  let hasRoom = false, roomRaw = '';
+  try {
+    const params = new URLSearchParams(location.search);
+    hasRoom = params.has('room');
+    roomRaw = params.get('room') || '';
+  } catch (_) {}
+  if (hasRoom) {
+    const invite = readInviteCode(location.search);
+    if (invite) { openSetupModal(invite); return; }
+    // invalid ?room= format: open the online setup modal focused on the room code input so it can be fixed right away
+    openSetupModal(null, '', roomRaw.trim().toUpperCase().slice(0, 16), { forceOnline: true, focusRoom: true });
+    showToast(tr('inviteCodeInvalid'));
+    return;
+  }
   let seen = false;
   try { seen = sessionStorage.getItem('marble_intro_played') === '1'; } catch (_) {}
   if (!seen) setTimeout(openIntro, 140);

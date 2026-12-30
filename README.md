@@ -3,6 +3,8 @@
 `mini-apps/busan-marble/`의 v4.0 풀옵션 미니앱을 피클 런타임 없이 일반 웹 서버(Render 등 Linux + Python 3)에
 그대로 올릴 수 있도록 독립 구성한 배포 패키지입니다. 원본 `mini-apps/busan-marble/`은 건드리지 않았습니다.
 
+> **v10.5 정밀·모험 업그레이드 (초대·주사위 윗면·연출)** — 3D 주사위 착지 면을 **윗면(+Y)**으로 수정(반대면 합 7 유지, 고도 24° 테이블톱 카메라 + 기울기 `TILT`, `qFinal(v) → qFromTo(f.n,[0,1,0])`), 굴림 티어별 VFX/SFX 5단계(normal·high·10+·double 1연속·2연속·3연속 무인도) + 보너스 굴림 오라, 120ms 정착 비트와 FX 레이어를 캔버스 뒤(z 2)로 내려 숫자를 절대 가리지 않음(입자 상한 60), 4개 언어 더블 콜아웃·마지막 굴림 텔레메트리·더블 1/3·2/3 배지, **친구 초대** `?room=CODE&lang=`(`makeInviteUrl`·`readInviteCode`·`normalizeInviteCode`, 로비 [친구 초대] → 공유/복사/직접복사 입력칸, `?room=` 진입 시 인트로 생략·코드 자동 입력, 형식 오류 시 방 코드 칸 포커스), 서버 오류 분리(`404 not_found` · `409 room_full` · `409 already_started`), 390px 헤더 비겹침(좁은 화면 보조 pill 숨김 + 브랜드 자동 맞춤 `fitHeaderBrand`), 여정 스탬프(도시·관광지 5/10곳 마일스톤 — 경제 수치 무변경), SW 캐시 `ka-pwa-v2`.
+
 > **v10.4.3 PWA·언어 통합** — `sw.js` 서비스 워커(`ka-pwa-v1`, `/` network-first·`/assets/*` stale-while-revalidate, `/api/*`·`/healthz`·비-GET 캐시 금지), 원탭 [앱 설치] 버튼(`beforeinstallprompt`, 4개 언어) + iOS 공유 팁, `?install=1` 강조 배너, `?lang=` BCP47 정규화(ko-KR/en-US/ja-JP/zh-Hans-CN 등, 번체는 미변환).
 
 > **v9.0 경량화·UX 업그레이드** — 캐릭터·배경·인트로 WebP 전환(이미지 9.07MB → 0.78MB), BGM `preload="none"`+첫 터치 로드, SEO/OG/Twitter 메타, PWA manifest, 첫 방문 온보딩 힌트, 게임 종료 「결과 공유하기」 버튼.
@@ -24,12 +26,14 @@ deploy/korea-marble/
 ├── assets/og-cover.jpg          # OG/Twitter 카드 1200×630
 ├── assets/icon-192.png, icon-512.png  # PWA 아이콘
 ├── manifest.json      # PWA 매니페스트
-├── sw.js              # PWA 서비스 워커 (v10.4.3)
+├── sw.js              # PWA 서비스 워커 (v10.5 · ka-pwa-v2)
 ├── chars/*.webp       # 캐릭터 8종 (원본 PNG 백업: scratch/korea_marble_orig_backup/)
 ├── requirements.txt   # flask, gunicorn
 ├── render.yaml        # Render Blueprint (Web Service, Python 3)
 ├── test_deploy.py     # 자가검증 스크립트 (Flask test client)
-├── test_pwa.py        # v10.4.3 PWA 회귀 검증 (/sw.js 헤더·manifest·index 마커)
+├── test_pwa.py        # v10.4.3+ v10.5 PWA 회귀 검증 (/sw.js 헤더·manifest·index 마커)
+├── test_v105.py       # v10.5 정적·API·3D 주사위 수학 검증 (node 불필요 시 자동 탐색)
+├── test_v105_e2e.py   # v10.5 Playwright E2E (헤더 360/390/430×4개 언어·초대 URL·주사위 윗면)
 └── .gitignore
 ```
 
@@ -67,7 +71,7 @@ PORT=8080 gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
 | GET | `/chars/<path>` | 캐릭터 PNG |
 | GET | `/api/load` | 앱 메타(도시 30, 캐릭터 34, PNG 캐릭터 8 …) |
 | POST | `/api/room/create` | 방 생성 |
-| POST | `/api/room/join` | 방 입장 (없으면 생성) |
+| POST | `/api/room/join` | 방 입장 (오류: `404 not_found`, `409 room_full` 정원 4명, `409 already_started` 이미 시작된 방) |
 | GET | `/api/room/state?code=...` | 방 상태 폴링 |
 | POST | `/api/room/options` | 라운드 옵션 변경(방장, 로비에서만) |
 | POST | `/api/room/start` | 게임 시작 (`fillAI`로 AI 채우기) |
