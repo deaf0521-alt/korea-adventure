@@ -3,6 +3,8 @@
 `mini-apps/busan-marble/`의 v4.0 풀옵션 미니앱을 피클 런타임 없이 일반 웹 서버(Render 등 Linux + Python 3)에
 그대로 올릴 수 있도록 독립 구성한 배포 패키지입니다. 원본 `mini-apps/busan-marble/`은 건드리지 않았습니다.
 
+> **v10.4.3 PWA·언어 통합** — `sw.js` 서비스 워커(`ka-pwa-v1`, `/` network-first·`/assets/*` stale-while-revalidate, `/api/*`·`/healthz`·비-GET 캐시 금지), 원탭 [앱 설치] 버튼(`beforeinstallprompt`, 4개 언어) + iOS 공유 팁, `?install=1` 강조 배너, `?lang=` BCP47 정규화(ko-KR/en-US/ja-JP/zh-Hans-CN 등, 번체는 미변환).
+
 > **v9.0 경량화·UX 업그레이드** — 캐릭터·배경·인트로 WebP 전환(이미지 9.07MB → 0.78MB), BGM `preload="none"`+첫 터치 로드, SEO/OG/Twitter 메타, PWA manifest, 첫 방문 온보딩 힌트, 게임 종료 「결과 공유하기」 버튼.
 
 > **v6.0 UI 업그레이드 반영** — 오프닝 시네마틱 인트로(켄 번즈 줌·크로스페이드 + 게임 시작/Skip, 상단 🎬 버튼으로 재생),
@@ -22,10 +24,12 @@ deploy/korea-marble/
 ├── assets/og-cover.jpg          # OG/Twitter 카드 1200×630
 ├── assets/icon-192.png, icon-512.png  # PWA 아이콘
 ├── manifest.json      # PWA 매니페스트
+├── sw.js              # PWA 서비스 워커 (v10.4.3)
 ├── chars/*.webp       # 캐릭터 8종 (원본 PNG 백업: scratch/korea_marble_orig_backup/)
 ├── requirements.txt   # flask, gunicorn
 ├── render.yaml        # Render Blueprint (Web Service, Python 3)
 ├── test_deploy.py     # 자가검증 스크립트 (Flask test client)
+├── test_pwa.py        # v10.4.3 PWA 회귀 검증 (/sw.js 헤더·manifest·index 마커)
 └── .gitignore
 ```
 
@@ -58,6 +62,7 @@ PORT=8080 gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
 | 메서드 | 경로 | 설명 |
 |---|---|---|
 | GET | `/` , `/index.html` | 게임 프런트엔드(`index.html`) |
+| GET | `/sw.js` | PWA 서비스 워커 (`application/javascript`, `Service-Worker-Allowed: /`, `no-store`) |
 | GET | `/assets/<path>` | 배경 이미지 등 정적 파일 |
 | GET | `/chars/<path>` | 캐릭터 PNG |
 | GET | `/api/load` | 앱 메타(도시 30, 캐릭터 34, PNG 캐릭터 8 …) |

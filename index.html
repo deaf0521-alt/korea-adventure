@@ -3156,6 +3156,85 @@ html[lang="zh"] .board-grid .tile.corner .tile-name { letter-spacing: 0; }
   .board-grid .tile:hover { transform: translateY(-1.5px) scale(1.035); z-index: 7; filter: brightness(1.08); }
   .board-grid .tile:hover .tile-crest > .tile-emblem-svg { transform: scale(1.06); }
 }
+/* ----- v10.4.3 PWA install bar : a slim in-flow row under the header (never overlaps board/dice/buttons) ----- */
+.install-bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 34px 3px 8px;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(40, 110, 186, 0.62), rgba(9, 40, 86, 0.76));
+  border: 1.5px solid rgba(180, 228, 255, 0.55);
+  box-shadow: 0 4px 10px rgba(0, 20, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.install-bar.show { display: flex; }
+.install-bar.emphasis { border-color: #ffe066; box-shadow: 0 0 0 2px rgba(255, 224, 102, 0.35), 0 4px 14px rgba(0, 20, 60, 0.45); }
+.install-bar.emphasis .install-btn { animation: installPulse 1.5s ease-in-out infinite; }
+@keyframes installPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 224, 102, 0.65); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 224, 102, 0); transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .install-bar.emphasis .install-btn { animation: none; } }
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid #fff3b0;
+  background: linear-gradient(180deg, #ffe066, #ffa726);
+  color: #3a2200;
+  font-family: 'Jua', var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.install-btn:active { transform: scale(0.95); }
+.install-btn[hidden] { display: none; }
+.install-tip {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #eaf6ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.install-bar.emphasis .install-tip { white-space: normal; }
+.install-tip[hidden] { display: none; }
+.install-close {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.install-close[hidden] { display: none; }
+/* While the install bar is open (in flow, +34px), move the transient onboarding hint below it so the two never overlap. */
+body.has-install-bar .onboard-hint { top: calc(58px + 40px + env(safe-area-inset-top)); }
 </style>
 </head>
 <body>
@@ -3175,6 +3254,12 @@ html[lang="zh"] .board-grid .tile.corner .tile-name { letter-spacing: 0; }
       <button class="top-pill" id="btnIntro" type="button" title="오프닝 인트로 다시 보기">🎬<span class="tp-lbl">인트로</span></button>
     </div>
   </header>
+
+  <div class="install-bar" id="installBar" role="region" aria-label="Install app">
+    <button class="install-btn" id="btnInstall" type="button" hidden>📲 <span id="installBtnLabel">앱 설치</span></button>
+    <span class="install-tip" id="installTip" hidden></span>
+    <button class="install-close" id="installClose" type="button" aria-label="닫기" hidden>✕</button>
+  </div>
 
   <div class="selector-bar">
     <button class="city-nav" id="cityNavL" type="button" aria-label="이전 도시">‹</button>
@@ -17933,6 +18018,12 @@ const I18N = {
   lvShort2: ['특산물 가게', 'Specialty Shop', '特産品ショップ', '特产商店'],
   lvShort3: ['명물 본점', 'Flagship Store', '名物本店', '招牌总店'],
   lvShort4: ['랜드마크', 'Landmark', 'ランドマーク', '地标'],
+  // ---- v10.4.3 PWA install bar ----
+  installBtn: ['앱 설치', 'Install App', 'アプリ追加', '安装应用'],
+  installTipIos: ['📲 공유 → 홈 화면에 추가', '📲 Share → Add to Home Screen', '📲 共有 → ホーム画面に追加', '📲 分享 → 添加到主屏幕'],
+  installTipMenu: ['📲 브라우저 메뉴 ⋮ → 앱 설치', '📲 Browser menu ⋮ → Install app', '📲 ブラウザメニュー ⋮ → アプリを追加', '📲 浏览器菜单 ⋮ → 安装应用'],
+  installPromptHint: ['확인 창에서 "설치"를 누르세요', 'Tap "Install" in the prompt', '確認画面で「インストール」を押す', '在弹窗中点击“安装”'],
+  installClose: ['설치 안내 닫기', 'Close install tip', 'インストール案内を閉じる', '关闭安装提示'],
 };
 
 
@@ -18198,6 +18289,17 @@ function plainName(t) { return L(t.name).replace(/\n/g, ' '); }
 
 let lang = 'ko';
 try { const s = localStorage.getItem('marble_lang'); if (LANGS.indexOf(s) >= 0) lang = s; } catch (_) {}
+// Platform deep links may choose a supported language for this visit.
+// Do not persist the URL override; explicit in-game language selection remains persistent.
+try {
+  const requested = new URLSearchParams(location.search).get('lang');
+  const tag = (requested || '').toLowerCase();
+  // Only supported base languages/region forms; never silently map Traditional Chinese to Simplified.
+  const base = /^(ko|en|ja)(?:-[a-z]{2}|-[0-9]{3})?$/.exec(tag);
+  const normalized = base ? base[1] : /^zh(?:-hans(?:-(?:cn|sg))?|-(?:cn|sg))?$/.test(tag) ? 'zh' : null;
+  if (LANGS.indexOf(normalized) >= 0) lang = normalized;
+} catch (_) {}
+
 let currentCity = 'busan';
 try { const s = localStorage.getItem('marble_city'); if (s && CITY_BOARDS[s]) currentCity = s; } catch (_) {}
 let BOARD = null;
@@ -18625,6 +18727,7 @@ function applyStaticText() {
   applyIntroText();
   applyTilt();
   updateRecordText();
+  applyInstallText();
 }
 
 // ---------- 3D <-> 2D tilt toggle ----------
@@ -19641,9 +19744,12 @@ function openCityInfo(id) {
 }
 
 function setLang(code) {
-  if (LANGS.indexOf(code) < 0 || code === lang) return;
-  lang = code;
+  if (LANGS.indexOf(code) < 0) return;
+  const changed = code !== lang;
+  // An explicit selection persists even when the URL already chose this language.
   try { localStorage.setItem('marble_lang', code); } catch (_) {}
+  if (!changed) return;
+  lang = code;
   applyStaticText();
   renderChips();
   if (TILES.length) { buildBoardDOM(); renderAll(); }
@@ -21094,7 +21200,7 @@ function openSetupModal() {
       b.onclick = () => { selChar = b.dataset.char; pendingSetupChar = null; renderSetup(); };
     });
     document.querySelectorAll('#langSeg [data-lang]').forEach(b => {
-      b.onclick = () => { if (b.dataset.lang !== lang) { setLang(b.dataset.lang); } };
+      b.onclick = () => setLang(b.dataset.lang);
     });
     if (selMode === 'online') {
       document.getElementById('btnNewRoom').onclick = async () => {
@@ -22683,6 +22789,154 @@ function updateDefBar() {
   el.title = a.text;
 }
 
+// ================= v10.4.3 PWA : safe service-worker registration + one-tap install =================
+const INSTALL_DISMISS_KEY = 'marble_install_tip_dismissed_v1';
+const INSTALL_DONE_KEY = 'marble_install_done_v1';
+let deferredInstallPrompt = null;
+let installBarMode = '';      // '' | 'prompt' | 'ios' | 'guide'
+let installEmphasis = false;  // true when opened with ?install=1
+
+function isStandaloneDisplay() {
+  try {
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    if (navigator.standalone === true) return true;
+  } catch (_) {}
+  return false;
+}
+function isIosDevice() {
+  try {
+    const ua = navigator.userAgent || '';
+    if (/iphone|ipad|ipod/i.test(ua)) return true;
+    return /macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1; // iPadOS 13+ desktop-mode UA
+  } catch (_) { return false; }
+}
+function installFlag(key) { try { return localStorage.getItem(key) === '1'; } catch (_) { return false; } }
+function setInstallFlag(key) { try { localStorage.setItem(key, '1'); } catch (_) {} }
+
+function registerKoreaAdventureSW() {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    const host = location.hostname;
+    const secure = location.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+    if (!secure) return; // service workers only work on HTTPS or localhost
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  } catch (_) {}
+}
+
+function applyInstallText() {
+  const btn = document.getElementById('btnInstall');
+  const lbl = document.getElementById('installBtnLabel');
+  const tip = document.getElementById('installTip');
+  const cls = document.getElementById('installClose');
+  const label = tr('installBtn');
+  if (lbl) lbl.textContent = label;
+  if (btn) { btn.title = label; btn.setAttribute('aria-label', label); }
+  if (tip) tip.textContent = installBarMode === 'prompt' ? tr('installPromptHint') : (installBarMode === 'ios' ? tr('installTipIos') : (installBarMode === 'guide' ? tr('installTipMenu') : ''));
+  if (cls) { cls.title = tr('installClose'); cls.setAttribute('aria-label', tr('installClose')); }
+}
+
+function refreshBoardAfterInstallBar() {
+  try { if (typeof fitBoard === 'function') fitBoard(); } catch (_) {}
+  try { if (typeof diceRedraw === 'function') diceRedraw(); } catch (_) {}
+}
+
+function showInstallBar(mode, emphasis) {
+  const bar = document.getElementById('installBar');
+  if (!bar) return;
+  const btn = document.getElementById('btnInstall');
+  const tip = document.getElementById('installTip');
+  const cls = document.getElementById('installClose');
+  installBarMode = mode;
+  installEmphasis = !!emphasis;
+  bar.classList.add('show');
+  bar.classList.toggle('emphasis', !!emphasis);
+  try { document.body.classList.add('has-install-bar'); } catch (_) {}
+  if (btn) btn.hidden = mode !== 'prompt';
+  if (tip) tip.hidden = !(mode === 'ios' || mode === 'guide' || (mode === 'prompt' && emphasis));
+  if (cls) cls.hidden = false;
+  applyInstallText();
+  refreshBoardAfterInstallBar();
+}
+
+function hideInstallBar() {
+  const bar = document.getElementById('installBar');
+  if (!bar) return;
+  bar.classList.remove('show', 'emphasis');
+  try { document.body.classList.remove('has-install-bar'); } catch (_) {}
+  installBarMode = '';
+  installEmphasis = false;
+  refreshBoardAfterInstallBar();
+}
+
+function onInstallButtonTap() {
+  const promptEvt = deferredInstallPrompt;
+  if (!promptEvt) {
+    // No native prompt available (browser policy not met yet) — show the manual guide instead.
+    if (!isStandaloneDisplay()) showInstallBar(isIosDevice() ? 'ios' : 'guide', true);
+    return;
+  }
+  try {
+    promptEvt.prompt();
+    Promise.resolve(promptEvt.userChoice).then((choice) => {
+      deferredInstallPrompt = null;
+      if (choice && choice.outcome === 'accepted') setInstallFlag(INSTALL_DONE_KEY);
+      hideInstallBar();
+    }).catch(() => { deferredInstallPrompt = null; hideInstallBar(); });
+  } catch (_) {
+    deferredInstallPrompt = null;
+    if (!isStandaloneDisplay()) showInstallBar(isIosDevice() ? 'ios' : 'guide', true);
+  }
+}
+
+function initPwaInstall() {
+  registerKoreaAdventureSW();
+  const btn = document.getElementById('btnInstall');
+  if (btn) btn.onclick = onInstallButtonTap;
+  const cls = document.getElementById('installClose');
+  if (cls) cls.onclick = () => { hideInstallBar(); setInstallFlag(INSTALL_DISMISS_KEY); };
+  try {
+    const mq = window.matchMedia('(display-mode: standalone)');
+    const onDisplayMode = () => { if (isStandaloneDisplay()) hideInstallBar(); };
+    if (mq.addEventListener) mq.addEventListener('change', onDisplayMode);
+    else if (mq.addListener) mq.addListener(onDisplayMode);
+  } catch (_) {}
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    setInstallFlag(INSTALL_DONE_KEY);
+    hideInstallBar();
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    try { e.preventDefault(); } catch (_) {}
+    deferredInstallPrompt = e;
+    if (isStandaloneDisplay() || installFlag(INSTALL_DONE_KEY)) return;
+    if (installEmphasis) showInstallBar('prompt', true);        // ?install=1: keep the emphasis, now with the native one-tap button
+    else if (!installFlag(INSTALL_DISMISS_KEY)) showInstallBar('prompt', false);
+  });
+
+  // ?install=1 deep link: highlight the install guide once (remove the flag from the URL so a refresh does not repeat it).
+  let wantInstall = false;
+  try {
+    const params = new URLSearchParams(location.search);
+    wantInstall = params.get('install') === '1';
+    if (wantInstall) {
+      params.delete('install');
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+  } catch (_) {}
+  if (isStandaloneDisplay() || installFlag(INSTALL_DONE_KEY)) { applyInstallText(); return; }
+  if (wantInstall) {
+    installEmphasis = true;
+    if (deferredInstallPrompt) showInstallBar('prompt', true);
+    else if (isIosDevice()) showInstallBar('ios', true);
+    else showInstallBar('guide', true);
+    return;
+  }
+  if (installFlag(INSTALL_DISMISS_KEY)) return;
+  if (deferredInstallPrompt) showInstallBar('prompt', false);
+  else if (isIosDevice()) showInstallBar('ios', false);
+}
+
 // ---------- boot ----------
 updateSoundButton();
 applyStaticText();
@@ -22713,6 +22967,9 @@ if (typeof window !== 'undefined' && window.addEventListener) {
     obc.onclick = () => hideOnboardHint(true);
   }
 })();
+
+// v10.4.3 PWA: register the service worker + show the install bar / iOS tip when applicable
+try { initPwaInstall(); } catch (_) {}
 
 </script>
 </body>

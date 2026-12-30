@@ -45,7 +45,19 @@ def index_html():
 
 @app.get("/manifest.json")
 def manifest():
-    return send_from_directory(ROOT, "manifest.json", mimetype="application/manifest+json")
+    resp = send_from_directory(ROOT, "manifest.json", mimetype="application/manifest+json")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
+
+
+@app.get("/sw.js")
+def service_worker():
+    # PWA service worker: must be served from the root scope with no HTTP caching.
+    resp = send_from_directory(ROOT, "sw.js", mimetype="application/javascript")
+    resp.headers["Content-Type"] = "application/javascript; charset=utf-8"
+    resp.headers["Service-Worker-Allowed"] = "/"
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    return resp
 
 
 @app.get("/healthz")
