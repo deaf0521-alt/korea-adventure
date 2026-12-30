@@ -3047,7 +3047,7 @@ body:has(#audioMix[open]) .onboard-hint { visibility: hidden; pointer-events: no
 /* v10.5: FX layer sits BEHIND the 3D dice canvas (z 3) so particles/waves can never hide the landed top face. */
 .dice-fx-layer { z-index: 2; }
 /* ===== v10.5 DICE TELEMETRY · TIERED CALLOUTS · BONUS ROLL FEEL ===== */
-.dice-meta { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 20px; flex-wrap: wrap; }
+.dice-meta { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 20px; flex-wrap: wrap; }
 .dice-telemetry {
   font-family: 'Jua', var(--font-display); font-size: clamp(10px, 2.9vw, 13px);
   color: #eaf6ff; background: rgba(6, 24, 48, .78); border: 1px solid rgba(120, 200, 255, .45);
