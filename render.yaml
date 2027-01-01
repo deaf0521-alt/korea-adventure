@@ -21,7 +21,7 @@ services:
         generateValue: true
     # 유료 Disk를 붙여 SQLite 데이터를 영구 보존하려면(플랜을 starter 이상으로 올린 뒤):
     # disks:
-    #   - name: marble-data
+    #   - name: ka-data
     #     mountPath: /var/data
     #     sizeGB: 1
     # 그리고 envVars의 DATA_DIR 값을 /var/data 로 바꾸세요.
