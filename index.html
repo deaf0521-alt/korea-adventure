@@ -2180,9 +2180,6 @@ html.intro-open, html.intro-open body { overflow: hidden; }
   0% { transform: scale(1.48) translate3d(1.5%, -16%, 0); }
   100% { transform: scale(1.34) translate3d(-1.2%, -12%, 0); }
 }
-@media (min-aspect-ratio: 1/1) {
-  .intro-top { display: none; }
-}
 .intro-vignette {
   position: absolute;
   inset: 0;
@@ -2366,9 +2363,21 @@ html.intro-open, html.intro-open body { overflow: hidden; }
 .intro-skip:active { transform: scale(0.96); }
 .intro-hint { font-size: 10.5px; font-weight: 700; color: #a9c6e8; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
 @media (min-aspect-ratio: 1/1) {
+  /* v10.5.2-fix: top-anchor title slides in landscape so the baked-in title is never cropped;
+     hide the top badge here (must follow the base .intro-top display:flex rule) */
+  .intro-slide img { object-position: 50% 0%; transform-origin: 50% 0%; }
+  .intro-top { display: none; }
   .intro-bottom { max-width: 640px; gap: 6px; }
   .intro-title-lg { font-size: clamp(36px, 5.6vw, 64px); }
-  .intro-content { padding: 12px 24px 14px; }
+  .intro-content { justify-content: flex-end; padding: 12px 24px 14px; }
+}
+/* Short landscape phones: use the portrait crop (skip baked-in title) so image title never collides with overlay copy */
+@media (max-height: 480px) and (orientation: landscape) {
+  .intro-slide img { object-position: 50% 50%; transform-origin: 50% 50%; }
+  .intro-slide.kb1.active img { animation-name: introKBp1; }
+  .intro-slide.kb2.active img { animation-name: introKBp2; }
+  .intro-slide.kb3.active img { animation-name: introKBp3; }
+  .intro-slide.kb4.active img { animation-name: introKBp4; }
 }
 
 /* ----- Header intro replay pill ----- */
@@ -2995,15 +3004,18 @@ body:has(#audioMix[open]) .onboard-hint { visibility: hidden; pointer-events: no
 
 /* ---- arrival glass card ---- */
 .arrival-card {
-  position: fixed; left: 50%; top: 60%; translate: -50% -100%; z-index: 40;
+  position: fixed; left: 0; top: 0; z-index: 40;
+  box-sizing: border-box;
   display: flex; align-items: center; gap: 12px;
   width: min(72vw, 400px); padding: 12px 16px 12px 13px;
+  max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: rgba(15, 27, 48, 0.88);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border: 1.5px solid rgba(255, 214, 100, 0.58);
   border-radius: 16px; text-align: left;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.32);
-  color: #fff; pointer-events: none; opacity: 0; visibility: hidden;
+  color: #fff; pointer-events: auto; opacity: 0; visibility: hidden;
   transform: scale(0.9);
 }
 .arrival-card.show { opacity: 1; visibility: visible; animation: acIn 0.34s cubic-bezier(0.18, 1.5, 0.4, 1) forwards; }
@@ -22314,6 +22326,63 @@ function arrivalEmblemHtml(t) {
   }
   return '<span class="ac-emoji">' + (t.icon || '⭐') + '</span>';
 }
+// v10.5.2-fix: viewport-clamped bottom-anchored arrival card (visualViewport aware)
+function arrivalViewportBox() {
+  const vv = window.visualViewport;
+  if (vv) return { left: vv.offsetLeft || 0, top: vv.offsetTop || 0, width: vv.width || window.innerWidth, height: vv.height || window.innerHeight };
+  return { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+}
+function positionArrivalCard(card) {
+  if (!card || card.dataset.tile == null) return;
+  const grid = document.getElementById('boardGrid');
+  if (!grid) return;
+  const vp = arrivalViewportBox();
+  const margin = 12;
+  const vw = Math.max(0, vp.width), vh = Math.max(0, vp.height);
+  const r = grid.getBoundingClientRect();
+  const dsEl = document.querySelector('.dice-stage');
+  const dsRect = dsEl ? dsEl.getBoundingClientRect() : null;
+  const anchorTop = dsRect ? Math.max(r.top + 40, dsRect.top - 8) : (r.top + r.height * 0.46);
+  // Preferred board-relative width, never wider than the visible viewport minus 12px gutters.
+  const maxW = Math.max(0, vw - margin * 2);
+  const wantedW = Math.max(232, Math.min(420, r.width * 0.74));
+  const w = Math.max(0, Math.min(wantedW, maxW));
+  card.style.width = w.toFixed(2) + 'px';
+  card.style.maxHeight = Math.max(0, vh - margin * 2).toFixed(2) + 'px';
+  // offsetWidth/offsetHeight are border-box metrics and ignore the scale() entrance animation.
+  const bw = card.offsetWidth;
+  const bh = card.offsetHeight;
+  const cx = r.left + r.width / 2;
+  let left = cx - bw / 2;
+  const minLeft = vp.left + margin;
+  const maxLeft = vp.left + vw - margin - bw;
+  left = maxLeft < minLeft ? minLeft : Math.min(Math.max(left, minLeft), maxLeft);
+  const desiredTop = anchorTop - bh;
+  const minTop = vp.top + margin;
+  const maxTop = vp.top + vh - margin - bh;
+  const top = maxTop < minTop ? minTop : Math.min(Math.max(desiredTop, minTop), maxTop);
+  card.style.left = left.toFixed(2) + 'px';
+  card.style.top = top.toFixed(2) + 'px';
+}
+let arrivalViewportBound = false;
+function bindArrivalViewportListeners() {
+  if (arrivalViewportBound) return;
+  arrivalViewportBound = true;
+  const reposition = () => {
+    const card = document.getElementById('arrivalCard');
+    if (card && card.classList.contains('show')) positionArrivalCard(card);
+  };
+  window.addEventListener('resize', reposition);
+  window.addEventListener('scroll', reposition, { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(reposition, 220));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', reposition);
+    window.visualViewport.addEventListener('scroll', reposition);
+  }
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(reposition).catch(() => {});
+  }
+}
 function showArrival(p, idx) {
   const t = TILES[idx], grid = document.getElementById('boardGrid');
   const tileEl = grid && grid.querySelector(`.tile[data-idx="${idx}"]`);
@@ -22330,13 +22399,6 @@ function showArrival(p, idx) {
   if (key === arrivalKey && card.classList.contains('show')) return;
   arrivalKey = key;
   card.dataset.pk = String(pk); card.dataset.tile = String(idx); card.dataset.city = currentCity;
-  const r = grid.getBoundingClientRect();
-  const dsEl = document.querySelector('.dice-stage');
-  const dsRect = dsEl ? dsEl.getBoundingClientRect() : null;
-  const anchorTop = dsRect ? Math.max(r.top + 40, dsRect.top - 8) : (r.top + r.height * 0.46);
-  card.style.left = (r.left + r.width / 2).toFixed(1) + 'px';
-  card.style.top = anchorTop.toFixed(1) + 'px';
-  card.style.width = Math.round(Math.max(232, Math.min(420, r.width * 0.74))) + 'px';
   card.innerHTML = `<div class="ac-emblem"><div class="ac-emblem-frame">${arrivalEmblemHtml(t)}</div></div>`
     + `<div class="ac-main">`
     + `<div class="ac-label">${esc(tr(arrivalLabelKey(t.type)))}</div>`
@@ -22345,6 +22407,8 @@ function showArrival(p, idx) {
     + `<div class="ac-meta">${esc(arrivalMetaText(p, t))}</div>`
     + `<div class="ac-desc">${esc(arrivalDescText(p, t))}</div>`
     + `</div>`;
+  bindArrivalViewportListeners();
+  positionArrivalCard(card);
   grid.querySelectorAll('.arrive-focus').forEach(el => el.classList.remove('arrive-focus'));
   tileEl.classList.add('arrive-focus');
   void card.offsetWidth;
