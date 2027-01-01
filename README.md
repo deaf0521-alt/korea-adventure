@@ -1,7 +1,7 @@
-# 한국 모두의 마블 — 웹 배포 패키지 (Flask + Gunicorn + SQLite)
+# 코리아 어드벤처 — 웹 배포 패키지 (Flask + Gunicorn + SQLite)
 
-`mini-apps/busan-marble/`의 v4.0 풀옵션 미니앱을 피클 런타임 없이 일반 웹 서버(Render 등 Linux + Python 3)에
-그대로 올릴 수 있도록 독립 구성한 배포 패키지입니다. 원본 `mini-apps/busan-marble/`은 건드리지 않았습니다.
+대한민국 30개 도시를 돌며 맛집·특산물 가게를 짓는 3D 여행 보드게임 **코리아 어드벤처**를 일반 웹 서버(Render 등 Linux + Python 3)에
+그대로 올릴 수 있도록 독립 구성한 배포 패키지입니다.
 
 > **v10.5 정밀·모험 업그레이드 (초대·주사위 윗면·연출)** — 3D 주사위 착지 면을 **윗면(+Y)**으로 수정(반대면 합 7 유지, 고도 24° 테이블톱 카메라 + 기울기 `TILT`, `qFinal(v) → qFromTo(f.n,[0,1,0])`), 굴림 티어별 VFX/SFX 5단계(normal·high·10+·double 1연속·2연속·3연속 무인도) + 보너스 굴림 오라, 120ms 정착 비트와 FX 레이어를 캔버스 뒤(z 2)로 내려 숫자를 절대 가리지 않음(입자 상한 60), 4개 언어 더블 콜아웃·마지막 굴림 텔레메트리·더블 1/3·2/3 배지, **친구 초대** `?room=CODE&lang=`(`makeInviteUrl`·`readInviteCode`·`normalizeInviteCode`, 로비 [친구 초대] → 공유/복사/직접복사 입력칸, `?room=` 진입 시 인트로 생략·코드 자동 입력, 형식 오류 시 방 코드 칸 포커스), 서버 오류 분리(`404 not_found` · `409 room_full` · `409 already_started`), 390px 헤더 비겹침(좁은 화면 보조 pill 숨김 + 브랜드 자동 맞춤 `fitHeaderBrand`), 여정 스탬프(도시·관광지 5/10곳 마일스톤 — 경제 수치 무변경), SW 캐시 `ka-pwa-v2`.
 
@@ -17,7 +17,7 @@
 ## 구성
 
 ```
-deploy/korea-marble/
+korea-adventure/
 ├── app.py             # Flask 서버 (정적 서빙 + /api/* + SQLite 방 상태 저장)
 ├── city_tiles.py      # 30개 도시 × 32칸 보드 데이터
 ├── index.html         # 프런트엔드 (원본과 동일)
@@ -27,7 +27,7 @@ deploy/korea-marble/
 ├── assets/icon-192.png, icon-512.png  # PWA 아이콘
 ├── manifest.json      # PWA 매니페스트
 ├── sw.js              # PWA 서비스 워커 (v10.5 · ka-pwa-v2)
-├── chars/*.webp       # 캐릭터 8종 (원본 PNG 백업: scratch/korea_marble_orig_backup/)
+├── chars/*.webp       # 캐릭터 8종
 ├── requirements.txt   # flask, gunicorn
 ├── render.yaml        # Render Blueprint (Web Service, Python 3)
 ├── test_deploy.py     # 자가검증 스크립트 (Flask test client)
@@ -40,7 +40,7 @@ deploy/korea-marble/
 ## 로컬 실행
 
 ```bash
-cd deploy/korea-marble
+cd korea-adventure
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -91,8 +91,8 @@ PORT=8080 gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
 
 ### 방법 A — Blueprint (render.yaml 사용)
 
-1. 이 `deploy/korea-marble/` 폴더를 Git 저장소 루트로 올립니다. (또는 저장소 루트 아래에 두었다면 `render.yaml`의 주석 처리된
-   `rootDir: deploy/korea-marble` 줄을 풀어 주소를 지정합니다.)
+1. 이 저장소 루트를 Git 저장소로 올립니다. (또는 저장소 루트 아래에 두었다면 `render.yaml`의 주석 처리된
+   `rootDir` 줄을 풀어 경로를 지정합니다.)
 2. Render 대시보드 → **New → Blueprint** → 저장소 선택 → `render.yaml` 자동 인식 → Apply.
 
 `render.yaml` 주요 설정:
@@ -126,7 +126,7 @@ PORT=8080 gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
 ## 자가검증
 
 ```bash
-cd deploy/korea-marble
+cd korea-adventure
 python3 test_deploy.py
 ```
 
